@@ -1,20 +1,27 @@
 import { ProjectCard } from "@/components/project-card";
 import { DATA } from "@/data/resume";
 import { ArrowLeft } from "lucide-react";
-import type { Metadata } from "next";
-import Link from "next/link";
+import { Link, createFileRoute } from "@tanstack/react-router";
 
-export const metadata: Metadata = {
-  title: "Projects",
-  description:
-    "A collection of side projects, open-source contributions, and experiments.",
-};
+export const Route = createFileRoute("/projects")({
+  head: () => ({
+    meta: [
+      { title: `Projects | ${DATA.name}` },
+      {
+        name: "description",
+        content:
+          "A collection of side projects, open-source contributions, and experiments.",
+      },
+    ],
+  }),
+  component: ProjectsPage,
+});
 
-export default function ProjectsPage() {
+function ProjectsPage() {
   return (
     <main className="mx-auto w-full max-w-6xl px-5 pb-28 pt-10 sm:px-8 sm:pt-16">
       <Link
-        href="/"
+        to="/"
         className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <ArrowLeft className="size-4" />
@@ -30,11 +37,11 @@ export default function ProjectsPage() {
         </h1>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <p className="max-w-2xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-            Side projects, experiments, and open-source contributions across
-            AI, crypto, infrastructure, and consumer products.
+            Side projects, experiments, and open-source contributions across AI,
+            crypto, infrastructure, and consumer products.
           </p>
           <p className="shrink-0 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
-            {DATA.projects.length}{" "}projects &amp; contributions
+            {DATA.projects.length} projects &amp; contributions
           </p>
         </div>
       </header>

@@ -1,68 +1,46 @@
 import { getPost } from "@/data/blog";
 import { DATA } from "@/data/resume";
 import { formatDate } from "@/lib/utils";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import Link from "next/link";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{
-    slug: string;
-  }>;
-}): Promise<Metadata | undefined> {
-  const { slug } = await params;
-  const post = await getPost(slug);
+export const Route = createFileRoute("/blog/$slug")({
+  loader: ({ params }) => getPost({ data: params.slug }),
+  head: ({ loaderData: post }) => {
+    if (!post) return {};
 
-  const {
-    title,
-    publishedAt: publishedTime,
-    summary: description,
-    image,
-  } = post.metadata;
-  const ogImage = image
-    ? `${DATA.url}${image}`
-    : `${DATA.url}/og?title=${title}`;
-
-  return {
-    title,
-    description,
-    openGraph: {
+    const {
       title,
-      description,
-      type: "article",
-      publishedTime,
-      url: `${DATA.url}/blog/${post.slug}`,
-      images: [
-        {
-          url: ogImage,
-        },
+      publishedAt: publishedTime,
+      summary: description,
+      image,
+    } = post.metadata;
+    const ogImage = image
+      ? `${DATA.url}${image}`
+      : `${DATA.url}/og?title=${title}`;
+
+    return {
+      meta: [
+        { title: `${title} | ${DATA.name}` },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "article" },
+        { property: "article:published_time", content: publishedTime },
+        { property: "og:url", content: `${DATA.url}/blog/${post.slug}` },
+        { property: "og:image", content: ogImage },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: ogImage },
       ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [ogImage],
-    },
-  };
-}
+    };
+  },
+  component: Blog,
+});
 
-export default async function Blog({
-  params,
-}: {
-  params: Promise<{
-    slug: string;
-  }>;
-}) {
-  const { slug } = await params;
-  const post = await getPost(slug);
-
-  if (!post) {
-    notFound();
-  }
+function Blog() {
+  const post = Route.useLoaderData();
 
   return (
     <main
@@ -70,7 +48,7 @@ export default async function Blog({
       className="mx-auto w-full max-w-4xl px-5 pb-28 pt-10 sm:px-8 sm:pt-16"
     >
       <Link
-        href="/blog"
+        to="/blog"
         className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <ArrowLeft className="size-4" />
@@ -124,7 +102,7 @@ export default async function Blog({
 
       <footer className="border-t border-border/70 pt-8">
         <Link
-          href="/blog"
+          to="/blog"
           className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <ArrowLeft className="size-4" />

@@ -1,11 +1,5 @@
-import fs from "fs";
-import matter from "gray-matter";
-import path from "path";
-import rehypePrettyCode from "rehype-pretty-code";
-import rehypeStringify from "rehype-stringify";
-import remarkParse from "remark-parse";
-import remarkRehype from "remark-rehype";
-import { unified } from "unified";
+import { notFound } from "@tanstack/react-router";
+import { createServerFn } from "@tanstack/react-start";
 
 type Metadata = {
   title: string;
@@ -14,54 +8,27 @@ type Metadata = {
   image?: string;
 };
 
-function getMDXFiles(dir: string) {
-  return fs.readdirSync(dir).filter((file) => path.extname(file) === ".mdx");
-}
+// The markdownPosts() plugin in vite.config.ts compiles each .mdx file to
+// { metadata, html } at build time, so the Worker never reads the filesystem.
+const files = import.meta.glob<{ metadata: Metadata; html: string }>(
+  "../content/*.mdx",
+  { eager: true }
+);
 
-export async function markdownToHTML(markdown: string) {
-  const p = await unified()
-    .use(remarkParse)
-    .use(remarkRehype)
-    .use(rehypePrettyCode, {
-      theme: {
-        light: "min-light",
-        dark: "min-dark",
-      },
-      keepBackground: false,
-    })
-    .use(rehypeStringify)
-    .process(markdown);
+const posts = Object.entries(files).map(([file, { metadata, html }]) => ({
+  slug: file.slice(file.lastIndexOf("/") + 1, -".mdx".length),
+  metadata,
+  source: html,
+}));
 
-  return p.toString();
-}
+export const getPost = createServerFn()
+  .validator((slug: string) => slug)
+  .handler(({ data: slug }) => {
+    const post = posts.find((post) => post.slug === slug);
+    if (!post) throw notFound();
+    return post;
+  });
 
-export async function getPost(slug: string) {
-  const filePath = path.join("content", `${slug}.mdx`);
-  let source = fs.readFileSync(filePath, "utf-8");
-  const { content: rawContent, data: metadata } = matter(source);
-  const content = await markdownToHTML(rawContent);
-  return {
-    source: content,
-    metadata,
-    slug,
-  };
-}
-
-async function getAllPosts(dir: string) {
-  let mdxFiles = getMDXFiles(dir);
-  return Promise.all(
-    mdxFiles.map(async (file) => {
-      let slug = path.basename(file, path.extname(file));
-      let { metadata, source } = await getPost(slug);
-      return {
-        metadata,
-        slug,
-        source,
-      };
-    })
-  );
-}
-
-export async function getBlogPosts() {
-  return getAllPosts(path.join(process.cwd(), "content"));
-}
+export const getBlogPosts = createServerFn().handler(() =>
+  posts.map(({ slug, metadata }) => ({ slug, metadata }))
+);

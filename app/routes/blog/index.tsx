@@ -1,26 +1,36 @@
 import { getBlogPosts } from "@/data/blog";
+import { DATA } from "@/data/resume";
 import { formatDate } from "@/lib/utils";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import type { Metadata } from "next";
-import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Writing",
-  description:
-    "Notes from Pepi Martinez on software, crypto, economics, and building trustworthy systems.",
-};
+export const Route = createFileRoute("/blog/")({
+  head: () => ({
+    meta: [
+      { title: `Writing | ${DATA.name}` },
+      {
+        name: "description",
+        content:
+          "Notes from Pepi Martinez on software, crypto, economics, and building trustworthy systems.",
+      },
+    ],
+  }),
+  loader: async () =>
+    (await getBlogPosts()).sort(
+      (a, b) =>
+        new Date(b.metadata.publishedAt).getTime() -
+        new Date(a.metadata.publishedAt).getTime()
+    ),
+  component: BlogPage,
+});
 
-export default async function BlogPage() {
-  const posts = (await getBlogPosts()).sort(
-    (a, b) =>
-      new Date(b.metadata.publishedAt).getTime() -
-      new Date(a.metadata.publishedAt).getTime()
-  );
+function BlogPage() {
+  const posts = Route.useLoaderData();
 
   return (
     <main className="mx-auto w-full max-w-4xl px-5 pb-28 pt-10 sm:px-8 sm:pt-16">
       <Link
-        href="/"
+        to="/"
         className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <ArrowLeft className="size-4" />
@@ -44,7 +54,8 @@ export default async function BlogPage() {
         {posts.map((post) => (
           <Link
             key={post.slug}
-            href={`/blog/${post.slug}`}
+            to="/blog/$slug"
+            params={{ slug: post.slug }}
             className="group grid gap-3 py-7 transition-colors duration-150 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:grid-cols-[7.5rem_minmax(0,1fr)_1.25rem] sm:gap-6 sm:py-9"
           >
             <time

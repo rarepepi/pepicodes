@@ -1,14 +1,15 @@
-# Pepi.codes Portfolio [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Frarepepi%2Fpepicodes)
+# Pepi.codes Portfolio
 
-Built with next.js, [shadcn/ui](https://ui.shadcn.com/), and [magic ui](https://magicui.design/), deployed on Vercel.
+Built with [TanStack Start](https://tanstack.com/start), [shadcn/ui](https://ui.shadcn.com/), and [magic ui](https://magicui.design/), deployed on Cloudflare Workers.
 
 # Features
 
-- Setup only takes a few minutes by editing the [single config file](./src/data/resume.tsx)
-- Built using Next.js 14, React, Typescript, Shadcn/UI, TailwindCSS, Framer Motion, Magic UI
-- Includes a blog
+- Setup only takes a few minutes by editing the [single config file](./data/resume.tsx)
+- Built using TanStack Start, React, Typescript, Shadcn/UI, TailwindCSS, Framer Motion, Magic UI
+- Includes a blog: posts are Markdown files in [`content/`](./content)
 - Responsive for different devices
-- Optimized for Next.js and Vercel
+- Pages are prerendered at build time and served from Cloudflare Workers
+- Project screenshots in `public/projects/` and the profile photo are resized and compressed at build time
 
 # Getting Started Locally
 
@@ -27,17 +28,35 @@ Built with next.js, [shadcn/ui](https://ui.shadcn.com/), and [magic ui](https://
 3. Install dependencies:
 
    ```bash
-   yarn
+   pnpm install
    ```
 
-4. Start the local Server:
+4. Start the local server at http://localhost:5173:
 
    ```bash
-   yarn dev
+   pnpm dev
    ```
 
-5. Open the [Config file](./src/data/resume.tsx) and make changes
+5. Open the [config file](./data/resume.tsx) and make changes
+
+# Scripts
+
+| Command           | What it does                                                   |
+| ----------------- | -------------------------------------------------------------- |
+| `pnpm dev`        | Start the dev server                                           |
+| `pnpm build`      | Build and prerender the site, then type-check                  |
+| `pnpm preview`    | Serve the production build locally in workerd                  |
+| `pnpm lint`       | Lint with [oxlint](https://oxc.rs/docs/guide/usage/linter)     |
+| `pnpm fmt`        | Format with [oxfmt](https://oxc.rs/docs/guide/usage/formatter) |
+| `pnpm run deploy` | Build and deploy to Cloudflare Workers                         |
+
+# Deploy
+
+```bash
+pnpm exec wrangler login
+pnpm run deploy
+```
 
 # License
 
-Licensed under the [MIT license](https://github.com/rarepepi/pepicodes/blob/main/LICENSE.md).
+Licensed under the [MIT license](./LICENSE).
