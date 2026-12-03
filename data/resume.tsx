@@ -85,7 +85,7 @@ export const DATA = {
   location: "New York, NY",
   locationLink: "https://www.google.com/maps/place/newyorkcity",
   description:
-    "Software engineer building verifiable systems, crypto infrastructure, and AI experiments.",
+    "Software engineer building verifiable systems, crypto infra, and AI consumer products.",
   summary:
     "At 5, I connected to dial-up internet and became fascinated with computers. By 9, I built my first computer to play video games. At 13, I started writing malware, finding joy in outsmarting antivirus software. At 15, I shifted my focus to full-stack web apps. By 16, I bought my first Bitcoin, discovering a passion for decentralized permissionless networks and I haven't looked back since.",
   avatarUrl: "/me.jpeg",
