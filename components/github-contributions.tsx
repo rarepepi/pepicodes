@@ -6,7 +6,6 @@ import {
   contributionsForYear,
   parseContributionData,
 } from "@/lib/github-contributions";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const USERNAME = "rarepepi";
@@ -40,23 +39,28 @@ export function GitHubContributions() {
   }, []);
 
   if (data === undefined) {
-    return <div className="h-80 rounded-2xl border border-border/70 bg-card/40" />;
+    return (
+      <div className="h-80 rounded-2xl border border-border/70 bg-card/40" />
+    );
   }
 
   if (data === null) {
     return (
-      <Link
+      <a
         href={`https://github.com/${USERNAME}`}
         target="_blank"
         className="block rounded-2xl border border-border/70 bg-card/50 p-4 text-sm text-muted-foreground hover:text-foreground"
       >
         Contribution history is taking a break. View it on GitHub ↗
-      </Link>
+      </a>
     );
   }
 
   const years = contributionYears(data).reverse();
-  const total = Object.values(data.total).reduce((sum, count) => sum + count, 0);
+  const total = Object.values(data.total).reduce(
+    (sum, count) => sum + count,
+    0
+  );
   const today = new Date().toISOString().slice(0, 10);
   const currentYear = today.slice(0, 4);
   const eras = [

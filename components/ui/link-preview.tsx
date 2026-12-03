@@ -1,9 +1,7 @@
 "use client";
 import * as HoverCardPrimitive from "@radix-ui/react-hover-card";
-import Image from "next/image";
 import { encode } from "qss";
 import React from "react";
-import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 type LinkPreviewProps = {
@@ -13,7 +11,6 @@ type LinkPreviewProps = {
   target?: string;
   width?: number;
   height?: number;
-  quality?: number;
 } & (
   | { isStatic: true; imageSrc: string }
   | { isStatic?: false; imageSrc?: never }
@@ -26,7 +23,6 @@ export const LinkPreview = ({
   target,
   width = 200,
   height = 125,
-  quality = 50,
   isStatic = false,
   imageSrc = "",
 }: LinkPreviewProps) => {
@@ -64,21 +60,20 @@ export const LinkPreview = ({
         align="center"
         sideOffset={10}
       >
-        <Link
+        <a
           href={url}
           className="block rounded-xl border-2 border-transparent bg-white p-1 shadow transition-colors duration-150 hover:border-neutral-200 dark:hover:border-neutral-800"
           style={{ fontSize: 0 }}
           target={target}
         >
-          <Image
+          <img
             src={isStatic ? imageSrc : src}
             width={width}
             height={height}
-            quality={quality}
             className="rounded-lg"
             alt="preview image"
           />
-        </Link>
+        </a>
       </HoverCardPrimitive.Content>
     </HoverCardPrimitive.Root>
   );

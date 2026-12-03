@@ -1,9 +1,12 @@
+@import "@fontsource-variable/inter";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
+    --font-sans: "Inter Variable";
     --background: 40 20% 97%;
     --foreground: 220 28% 9%;
 
@@ -77,10 +80,16 @@
   body {
     @apply bg-background text-foreground;
     background-image:
-      radial-gradient(circle at 50% -12rem, hsl(var(--primary) / 0.16), transparent 34rem),
+      radial-gradient(
+        circle at 50% -12rem,
+        hsl(var(--primary) / 0.16),
+        transparent 34rem
+      ),
       radial-gradient(hsl(var(--foreground) / 0.045) 1px, transparent 1px);
     background-attachment: fixed;
-    background-size: auto, 24px 24px;
+    background-size:
+      auto,
+      24px 24px;
   }
   ::selection {
     background: hsl(var(--primary) / 0.25);

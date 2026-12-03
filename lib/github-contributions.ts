@@ -17,7 +17,9 @@ export const parseContributionData = (value: unknown) => {
   const validTotals =
     typeof data.total === "object" &&
     totals.length > 0 &&
-    totals.every(([year, total]) => /^\d{4}$/.test(year) && Number.isFinite(total));
+    totals.every(
+      ([year, total]) => /^\d{4}$/.test(year) && Number.isFinite(total)
+    );
   const validDays =
     Array.isArray(data.contributions) &&
     data.contributions.every(

@@ -6,7 +6,6 @@ import { Card, CardHeader } from "./ui/card";
 import { cn } from "../lib/utils";
 import { motion } from "framer-motion";
 import { ChevronRightIcon } from "lucide-react";
-import Link from "next/link";
 import React from "react";
 
 interface ResumeCardProps {
@@ -39,7 +38,7 @@ export const ResumeCard = ({
   };
 
   return (
-    <Link
+    <a
       href={href || "#"}
       className="group block cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.99]"
       onClick={handleClick}
@@ -106,6 +105,6 @@ export const ResumeCard = ({
           )}
         </div>
       </Card>
-    </Link>
+    </a>
   );
 };

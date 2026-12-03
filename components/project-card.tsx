@@ -7,8 +7,6 @@ import {
   CardTitle,
 } from "./ui/card";
 import { cn } from "../lib/utils";
-import Image from "next/image";
-import Link from "next/link";
 import Markdown from "react-markdown";
 import { LinkPreview } from "./ui/link-preview";
 
@@ -56,12 +54,13 @@ export function ProjectCard({
         />
       )}
       {image && (
-        <Image
+        <img
           src={image}
           alt={title}
           width={500}
           height={300}
-          loading={priority ? "eager" : undefined}
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
           fetchPriority={priority ? "high" : undefined}
           className="fine-lift-media aspect-video h-auto w-full object-cover object-top"
         />
@@ -75,7 +74,7 @@ export function ProjectCard({
       className="fine-lift group flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card/60"
     >
       {href ? (
-        <Link
+        <a
           href={href}
           aria-label={title}
           className={cn(
@@ -84,9 +83,11 @@ export function ProjectCard({
           )}
         >
           {media}
-        </Link>
+        </a>
       ) : (
-        <div className={cn("overflow-hidden border-b border-border/70", className)}>
+        <div
+          className={cn("overflow-hidden border-b border-border/70", className)}
+        >
           {media}
         </div>
       )}
@@ -94,12 +95,12 @@ export function ProjectCard({
         <div className="space-y-1.5">
           <CardTitle className="text-base">
             {href ? (
-              <Link
+              <a
                 href={href}
                 className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {title}
-              </Link>
+              </a>
             ) : (
               title
             )}
@@ -143,7 +144,10 @@ export function ProjectCard({
             ))}
           </div>
         ) : !href ? (
-          <Badge variant="outline" className="px-2.5 py-1 text-[10px] text-muted-foreground">
+          <Badge
+            variant="outline"
+            className="px-2.5 py-1 text-[10px] text-muted-foreground"
+          >
             Private
           </Badge>
         ) : null}

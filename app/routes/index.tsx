@@ -7,10 +7,14 @@ import { buttonVariants } from "@/components/ui/button";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import Markdown from "react-markdown";
 
-export default function Page() {
+export const Route = createFileRoute("/")({
+  component: Page,
+});
+
+function Page() {
   return (
     <main className="mx-auto w-full max-w-6xl px-5 pb-28 pt-8 sm:px-8 sm:pt-14">
       <section
@@ -31,10 +35,10 @@ export default function Page() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="#projects" className={buttonVariants()}>
+            <a href="#projects" className={buttonVariants()}>
               Explore projects
               <ArrowUpRight className="ml-2 size-4" />
-            </Link>
+            </a>
           </div>
         </div>
         <div className="relative self-start pt-14 sm:self-center sm:pt-0">
@@ -213,7 +217,7 @@ export default function Page() {
         </div>
         <div className="flex justify-center">
           <Link
-            href="/projects"
+            to="/projects"
             className={buttonVariants({ variant: "outline" })}
           >
             Browse the archive
@@ -233,7 +237,8 @@ export default function Page() {
           {DATA.blog.map((blog) => (
             <Link
               key={blog.slug}
-              href={`/blog/${blog.slug}`}
+              to="/blog/$slug"
+              params={{ slug: blog.slug }}
               data-actionable="true"
               className="fine-lift group flex h-full flex-col rounded-2xl border border-border/70 bg-card/60 p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98] motion-reduce:transform-none"
             >
@@ -268,13 +273,13 @@ export default function Page() {
             Questions, collaborations, or just want to compare notes? My inbox
             is open.
           </p>
-          <Link
+          <a
             href={`mailto:${DATA.contact.email}`}
             className={cn(buttonVariants({ size: "lg" }), "mt-6")}
           >
             Say hello
             <ArrowUpRight className="ml-2 size-4" />
-          </Link>
+          </a>
         </div>
       </section>
 
@@ -282,14 +287,16 @@ export default function Page() {
         id="source"
         className="flex flex-col items-center justify-between gap-3 border-t border-border/70 pt-8 text-sm text-muted-foreground sm:flex-row"
       >
-        <p>© {new Date().getFullYear()} {DATA.name}</p>
-        <Link
+        <p>
+          © {new Date().getFullYear()} {DATA.name}
+        </p>
+        <a
           href="https://github.com/rarepepi/pepicodes"
           target="_blank"
           className="transition-colors duration-150 hover:text-foreground"
         >
           Source code ↗
-        </Link>
+        </a>
       </footer>
     </main>
   );

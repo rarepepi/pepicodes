@@ -1,9 +1,9 @@
 "use client";
 import { ExtendedDocument } from "@/types/extendedDocuments";
-import { useRouter } from "next/navigation";
+import { useNavigate } from "@tanstack/react-router";
 
 export default function useAnimatedRouter() {
-  const router = useRouter();
+  const navigate = useNavigate();
   const viewTransitionsStatus = () => {
     const extendedDocument = document as ExtendedDocument;
     let status = "Opss, Your browser doesn't support View Transitions API";
@@ -16,10 +16,10 @@ export default function useAnimatedRouter() {
   const animatedRoute = (url: string) => {
     const extendedDocument = document as ExtendedDocument;
     if (!extendedDocument.startViewTransition) {
-      return router.push(url);
+      return navigate({ to: url });
     } else {
       extendedDocument.startViewTransition(() => {
-        router.push(url);
+        navigate({ to: url });
       });
     }
   };

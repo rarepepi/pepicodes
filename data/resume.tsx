@@ -394,8 +394,9 @@ export const DATA = {
       href: "https://www.modality.org/",
       dates: "May 2024 - Present",
       active: true,
-      description: "Modality is an open source standard for verifiable contracts providing native formal verification.",
-      technologies: ["Typescript", "Rust",],
+      description:
+        "Modality is an open source standard for verifiable contracts providing native formal verification.",
+      technologies: ["Typescript", "Rust"],
       links: [
         {
           type: "Source",
