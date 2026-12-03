@@ -1,305 +1,429 @@
-import { ProjectCard } from "@/components/project-card";
+import { AsciiField } from "@/components/ascii-field";
+import { AsciiImage } from "@/components/ascii-image";
 import { GitHubContributions } from "@/components/github-contributions";
+import { HexGlobe } from "@/components/hex-globe";
+import { LocalTime } from "@/components/local-time";
+import { ProjectCard } from "@/components/project-card";
 import { ResumeCard } from "@/components/resume-card";
-import { Avatar } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
+import { TypedPrompt } from "@/components/typed-prompt";
 import { DATA } from "@/data/resume";
-import { cn } from "@/lib/utils";
-import { ArrowUpRight } from "lucide-react";
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import Markdown from "react-markdown";
 
 export const Route = createFileRoute("/")({
   component: Page,
 });
 
-function Page() {
+const BUTTON =
+  "press inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-sm border px-3.5 font-mono text-[13px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring";
+const PRIMARY_BUTTON = `${BUTTON} border-foreground/25 bg-muted hover:bg-foreground hover:text-background`;
+const GHOST_BUTTON = `${BUTTON} bg-background/60 text-muted-foreground hover:border-foreground/25 hover:text-foreground`;
+const TEXT_LINK =
+  "rounded-sm transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring";
+
+function SectionHeading({
+  index,
+  children,
+}: {
+  index: string;
+  children: string;
+}) {
   return (
-    <main className="mx-auto w-full max-w-6xl px-5 pb-28 pt-8 sm:px-8 sm:pt-14">
-      <section
-        id="hero"
-        className="grid min-h-[24rem] grid-cols-[minmax(0,1fr)_5.5rem] items-center gap-6 border-b border-border/70 pb-12 sm:grid-cols-[minmax(0,1fr)_9rem] sm:gap-10 sm:pb-16"
-      >
-        <div className="space-y-6">
-          <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
-            <span className="size-1.5 rounded-full bg-primary shadow-[0_0_12px_hsl(var(--primary))]" />
-            {DATA.location}
-          </p>
-          <div className="space-y-4">
-            <h1 className="text-balance text-4xl font-semibold tracking-[-0.05em] sm:text-6xl sm:leading-[1.02]">
-              Hi, I&apos;m {DATA.name.split(" ")[0]}.
-            </h1>
-            <p className="max-w-2xl text-pretty text-base leading-7 text-muted-foreground sm:text-xl sm:leading-8">
-              {DATA.description}
+    <h2 className="flex items-center gap-3 font-mono text-sm">
+      <span>
+        <span className="text-faint"># </span>
+        <span className="font-semibold">{children}</span>
+      </span>
+      <span aria-hidden className="h-px flex-1 border-t border-dashed" />
+      <span aria-hidden className="text-xs text-faint">
+        {index}
+      </span>
+    </h2>
+  );
+}
+
+// "https://www.x.com/rarepepi" -> "x.com/rarepepi", "/resume.pdf" -> "resume.pdf"
+function displayUrl(url: string) {
+  return url
+    .replace(/^(https?:\/\/|mailto:)/, "")
+    .replace(/^(www\.|\/)/, "")
+    .replace(/\/$/, "");
+}
+
+// The hero entrance plays once per visit, not on every client-side
+// navigation back to the home page.
+let introPlayed = false;
+let contactPrinted = false;
+
+function boot(delay: number, rise: number) {
+  return {
+    "--boot-delay": `${delay}ms`,
+    "--boot-rise": `${rise}px`,
+  } as CSSProperties;
+}
+
+const CONTACT = [
+  ...Object.values(DATA.contact.social).map((social) => ({
+    label: social.name.toLowerCase(),
+    href: social.url,
+  })),
+  { label: "résumé", href: "/resume.pdf" },
+];
+
+function line(index: number) {
+  return { "--line": index } as CSSProperties;
+}
+
+// The contact card's output prints once per visit, the first time it is on
+// screen. If it is already on screen when the page loads, it just shows.
+function usePrintOnView() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [stage, setStage] = useState<"" | "tty-wait" | "tty-print">("");
+
+  useEffect(() => {
+    const element = ref.current!;
+    if (contactPrinted) return;
+    if (element.getBoundingClientRect().top < window.innerHeight) {
+      contactPrinted = true;
+      return;
+    }
+    setStage("tty-wait");
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        contactPrinted = true;
+        setStage("tty-print");
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  return [ref, stage] as const;
+}
+
+function Page() {
+  const [intro] = useState(() => !introPlayed);
+  useEffect(() => {
+    introPlayed = true;
+  }, []);
+  const [contactRef, contactStage] = usePrintOnView();
+
+  return (
+    <main id="top" className="scroll-mt-12">
+      <section id="hero" className="relative overflow-hidden border-b">
+        <AsciiField className="absolute inset-0 size-full [mask-image:linear-gradient(to_bottom,black_55%,transparent)]" />
+        <div className="relative mx-auto grid max-w-5xl items-center gap-12 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[minmax(0,1fr)_22rem]">
+          <div className="space-y-7">
+            <p className="font-mono text-xs text-muted-foreground">
+              <span className="text-faint">~</span> whoami
             </p>
+            <h1 className="text-5xl font-semibold tracking-[-0.045em] sm:text-7xl">
+              {DATA.name.toLowerCase()}
+            </h1>
+            <p className="sr-only">{DATA.description}</p>
+            <div className={intro ? "boot-in" : undefined} style={boot(80, 8)}>
+              <p className="mb-2 font-mono text-xs text-faint">
+                software engineer, currently
+              </p>
+              <TypedPrompt phrases={DATA.prompts} />
+            </div>
+            <div
+              className={`flex flex-wrap gap-2 pt-1 ${intro ? "boot-in" : ""}`}
+              style={boot(200, 6)}
+            >
+              <a href="#projects" className={PRIMARY_BUTTON}>
+                view projects <span aria-hidden>↓</span>
+              </a>
+              <a
+                href={DATA.contact.social.GitHub.url}
+                target="_blank"
+                className={GHOST_BUTTON}
+              >
+                github <span aria-hidden>↗</span>
+              </a>
+              <a href={`mailto:${DATA.contact.email}`} className={GHOST_BUTTON}>
+                email <span aria-hidden>↗</span>
+              </a>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <a href="#projects" className={buttonVariants()}>
-              Explore projects
-              <ArrowUpRight className="ml-2 size-4" />
+
+          <div
+            className={`mx-auto w-full max-w-[22rem] overflow-hidden rounded-sm border bg-background/85 ${intro ? "boot-in" : ""}`}
+            style={boot(140, 14)}
+          >
+            <div className="flex items-center justify-between border-b px-3 py-1.5 font-mono text-[11px] text-faint">
+              <span>40.71°n 74.01°w</span>
+              <span>drag to spin</span>
+            </div>
+            <HexGlobe className="aspect-square w-full" />
+            <dl className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-y-1.5 border-t border-dashed p-4 font-mono text-xs">
+              <dt className="text-faint">based in</dt>
+              <dd>{DATA.location.toLowerCase()}</dd>
+              <dt className="text-faint">local time</dt>
+              <dd>
+                <LocalTime />
+              </dd>
+              <dt className="text-faint">currently</dt>
+              <dd>
+                {DATA.work[0].title.toLowerCase()} @{" "}
+                <a
+                  href={DATA.work[0].href}
+                  target="_blank"
+                  className={`underline decoration-border underline-offset-4 ${TEXT_LINK}`}
+                >
+                  {DATA.work[0].company}
+                </a>
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-5xl space-y-20 px-5 py-16 sm:space-y-24 sm:px-8 sm:py-20">
+        <section id="about" className="scroll-mt-20 space-y-8">
+          <SectionHeading index="01">about</SectionHeading>
+          <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_15rem]">
+            <div className="space-y-8">
+              <Markdown className="prose max-w-none text-pretty leading-7 text-foreground dark:prose-invert">
+                {DATA.summary}
+              </Markdown>
+              <div className="space-y-3">
+                <p className="font-mono text-xs text-faint">favorite tools</p>
+                <ul className="flex flex-wrap gap-1.5">
+                  {DATA.skills.map((skill) => (
+                    <li
+                      key={skill.name}
+                      className="inline-flex items-center gap-1.5 rounded-sm border px-2 py-1 font-mono text-xs [&_svg]:size-3.5 [&_svg]:text-muted-foreground"
+                    >
+                      {skill.icon}
+                      {skill.name.toLowerCase()}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <details className="experience-details">
+                <summary className="w-fit cursor-pointer font-mono text-xs text-muted-foreground transition-colors duration-150 hover:text-foreground">
+                  ls ./broader-experience
+                </summary>
+                <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {DATA.skillGroups.map((group) => (
+                    <div key={group.name} className="space-y-2">
+                      <h3 className="font-mono text-xs text-faint">
+                        {group.name.toLowerCase()}/
+                      </h3>
+                      <ul className="space-y-1 font-mono text-xs text-muted-foreground">
+                        {group.skills.map((skill) => (
+                          <li key={skill.name}>{skill.name.toLowerCase()}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </details>
+            </div>
+            <figure className="group h-fit overflow-hidden rounded-sm border bg-card">
+              <figcaption className="flex items-center justify-between border-b px-3 py-1.5 font-mono text-[11px] text-faint">
+                ~/me.jpeg
+                <span className="hidden [@media(hover:hover)]:inline">
+                  hover
+                </span>
+              </figcaption>
+              <AsciiImage
+                src={DATA.avatarUrl}
+                alt={DATA.name}
+                className="aspect-[4/5] w-full"
+              />
+            </figure>
+          </div>
+        </section>
+
+        <section id="work" className="scroll-mt-20 space-y-8">
+          <SectionHeading index="02">experience</SectionHeading>
+          <div className="divide-y divide-dashed">
+            {DATA.work.map((work) => (
+              <ResumeCard
+                key={work.company}
+                logoUrl={work.logoUrl}
+                altText={work.company}
+                title={work.company}
+                subtitle={work.title}
+                href={work.href}
+                badges={work.badges}
+                period={`${work.start} — ${work.end ?? "Present"}`}
+                description={work.description}
+              />
+            ))}
+          </div>
+          <div className="grid gap-8 pt-2 sm:grid-cols-2">
+            <div id="education" className="scroll-mt-20 space-y-2">
+              <h3 className="font-mono text-xs text-faint">education/</h3>
+              {DATA.education.map((education) => (
+                <ResumeCard
+                  key={education.school}
+                  href={education.href}
+                  logoUrl={education.logoUrl}
+                  altText={education.school}
+                  title={education.school}
+                  subtitle={education.degree}
+                  period={`${education.start} — ${education.end}`}
+                />
+              ))}
+            </div>
+            <div id="publication" className="scroll-mt-20 space-y-2">
+              <h3 className="font-mono text-xs text-faint">publication/</h3>
+              {DATA.publication.map((publication) => (
+                <ResumeCard
+                  key={publication.title}
+                  href={publication.href}
+                  logoUrl={publication.logoUrl}
+                  altText={publication.title}
+                  title={publication.title}
+                  subtitle={publication.topics}
+                  period={publication.date}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="activity" className="scroll-mt-20 space-y-8">
+          <SectionHeading index="03">activity</SectionHeading>
+          <GitHubContributions />
+        </section>
+
+        <section id="projects" className="scroll-mt-20 space-y-8">
+          <SectionHeading index="04">projects</SectionHeading>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {DATA.projects.slice(0, 6).map((project) => (
+              <ProjectCard
+                href={project.href}
+                key={project.title}
+                title={project.title}
+                description={project.description}
+                dates={project.dates}
+                tags={project.technologies}
+                image={project.image}
+                video={project.video}
+                links={project.links}
+              />
+            ))}
+          </div>
+          <Link
+            to="/projects"
+            className={`ml-auto flex w-fit font-mono text-[13px] text-muted-foreground ${TEXT_LINK}`}
+          >
+            all {DATA.projects.length} projects →
+          </Link>
+        </section>
+
+        <section id="blogs" className="scroll-mt-20 space-y-8">
+          <SectionHeading index="05">writing</SectionHeading>
+          <ul className="divide-y divide-dashed">
+            {DATA.blog.map((blog) => (
+              <li key={blog.slug}>
+                <Link
+                  to="/blog/$slug"
+                  params={{ slug: blog.slug }}
+                  className="group grid items-baseline gap-1 py-4 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:gap-6"
+                >
+                  <time className="font-mono text-xs text-faint">
+                    {blog.publishedAt}
+                  </time>
+                  <span className="text-pretty font-medium decoration-border underline-offset-4 group-hover:underline">
+                    {blog.title}
+                  </span>
+                  <span
+                    aria-hidden
+                    className="hidden font-mono text-sm text-faint transition-[color,transform] duration-150 group-hover:translate-x-0.5 group-hover:text-foreground sm:block"
+                  >
+                    →
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="contact" className="scroll-mt-20 space-y-8">
+          <SectionHeading index="06">contact</SectionHeading>
+          <div className="overflow-hidden rounded-sm border bg-card">
+            <div className="flex items-center gap-1.5 border-b px-3 py-2">
+              <span className="size-2 rounded-full bg-border" />
+              <span className="size-2 rounded-full bg-border" />
+              <span className="size-2 rounded-full bg-border" />
+              <span className="ml-2 font-mono text-[11px] text-faint">
+                pepi@nyc: ~
+              </span>
+            </div>
+            <div
+              ref={contactRef}
+              className={`space-y-4 p-5 font-mono text-[13px] sm:p-6 ${contactStage}`}
+            >
+              <p>
+                <span className="text-faint">$</span> cat contact.txt
+              </p>
+              <p
+                className="tty-line max-w-xl text-pretty leading-6 text-muted-foreground"
+                style={line(1)}
+              >
+                Questions, collaborations, or just want to compare notes? My
+                inbox is open.
+              </p>
+              <dl className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-y-1.5">
+                {CONTACT.map((row, index) => (
+                  <div key={row.label} className="contents">
+                    <dt className="tty-line text-faint" style={line(index + 2)}>
+                      {row.label}
+                    </dt>
+                    <dd className="tty-line truncate" style={line(index + 2)}>
+                      <a
+                        href={row.href}
+                        target={
+                          row.href.startsWith("mailto:") ? undefined : "_blank"
+                        }
+                        className={`underline decoration-border underline-offset-4 ${TEXT_LINK}`}
+                      >
+                        {displayUrl(row.href)}
+                      </a>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p
+                aria-hidden
+                className="tty-line"
+                style={line(CONTACT.length + 2)}
+              >
+                <span className="text-faint">$</span>{" "}
+                <span className="inline-block h-[1.1em] w-[0.55em] translate-y-[0.2em] animate-blink bg-foreground motion-reduce:animate-none" />
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer className="border-t">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-6 font-mono text-xs text-faint sm:px-8">
+          <p>
+            © {new Date().getFullYear()} {DATA.name.toLowerCase()}
+          </p>
+          <div className="flex gap-5">
+            <a
+              href="https://github.com/rarepepi/pepicodes"
+              target="_blank"
+              className={TEXT_LINK}
+            >
+              source ↗
+            </a>
+            <a href="#top" className={TEXT_LINK}>
+              top ↑
             </a>
           </div>
         </div>
-        <div className="relative self-start pt-14 sm:self-center sm:pt-0">
-          <div className="absolute -inset-3 rounded-full bg-primary/15 blur-2xl" />
-          <Avatar className="relative size-[5.5rem] border border-white/10 ring-4 ring-background sm:size-36">
-            {/* A plain <img> so it's in the prerendered HTML. Radix's
-                AvatarImage only starts loading after hydration. */}
-            <img
-              alt={DATA.name}
-              src={DATA.avatarUrl}
-              width={144}
-              height={144}
-              className="aspect-square h-full w-full object-cover"
-            />
-          </Avatar>
-        </div>
-      </section>
-
-      <section
-        id="about"
-        className="scroll-mt-16 space-y-6 border-b border-border/70 py-12 sm:py-16"
-      >
-        <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-          About
-        </h2>
-        <div className="space-y-6">
-          <Markdown className="prose max-w-none text-pretty font-sans leading-7 text-foreground dark:prose-invert">
-            {DATA.summary}
-          </Markdown>
-          <div id="skills" className="scroll-mt-20 space-y-3">
-            <div className="space-y-2">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                Favorite technologies
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {DATA.skills.map((skill) => (
-                  <Badge
-                    key={skill.name}
-                    variant="outline"
-                    className="gap-1.5 border-primary/35 bg-primary/10 px-2.5 py-1 text-xs font-medium text-foreground [&_svg]:size-4 [&_svg]:text-primary"
-                  >
-                    {skill.icon}
-                    {skill.name}
-                  </Badge>
-                ))}
-              </div>
-            </div>
-            <details className="experience-details">
-              <summary className="w-fit cursor-pointer text-sm font-medium text-muted-foreground marker:text-primary transition-colors duration-150 hover:text-foreground">
-                Broader experience
-              </summary>
-              <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {DATA.skillGroups.map((group) => (
-                  <div key={group.name} className="space-y-2">
-                    <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                      {group.name}
-                    </h3>
-                    <div className="flex flex-wrap gap-2">
-                      {group.skills.map((skill) => (
-                        <Badge
-                          key={skill.name}
-                          variant="outline"
-                          className="gap-1.5 border-border/70 bg-card/40 px-2.5 py-1 text-xs font-medium text-muted-foreground [&_svg]:size-4"
-                        >
-                          {skill.icon}
-                          {skill.name}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="work"
-        className="scroll-mt-16 space-y-6 border-b border-border/70 py-12 sm:py-16"
-      >
-        <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-          Experience
-        </h2>
-        <div className="space-y-2">
-          {DATA.work.map((work) => (
-            <ResumeCard
-              key={work.company}
-              logoUrl={work.logoUrl}
-              altText={work.company}
-              title={work.company}
-              subtitle={work.title}
-              href={work.href}
-              badges={work.badges}
-              period={`${work.start} — ${work.end ?? "Present"}`}
-              description={work.description}
-            />
-          ))}
-        </div>
-
-        <div className="grid gap-8 pt-5 sm:grid-cols-2">
-          <div id="education" className="scroll-mt-20 space-y-4">
-            <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-              Education
-            </h3>
-            {DATA.education.map((education) => (
-              <ResumeCard
-                key={education.school}
-                href={education.href}
-                logoUrl={education.logoUrl}
-                altText={education.school}
-                title={education.school}
-                subtitle={education.degree}
-                period={`${education.start} — ${education.end}`}
-              />
-            ))}
-          </div>
-          <div id="publication" className="scroll-mt-20 space-y-4">
-            <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-              Publication
-            </h3>
-            {DATA.publication.map((publication) => (
-              <ResumeCard
-                key={publication.title}
-                href={publication.href}
-                logoUrl={publication.logoUrl}
-                altText={publication.title}
-                title={publication.title}
-                subtitle={publication.topics}
-                period={publication.date}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="activity"
-        className="scroll-mt-16 space-y-6 border-b border-border/70 py-12 sm:py-16"
-      >
-        <div className="space-y-2">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-            GitHub
-          </h2>
-          <p className="text-sm leading-6 text-muted-foreground sm:text-base">
-            A public record of commits, pull requests, issues, and reviews.
-          </p>
-        </div>
-        <GitHubContributions />
-      </section>
-
-      <section
-        id="projects"
-        className="scroll-mt-16 space-y-6 border-b border-border/70 py-12 sm:py-16"
-      >
-        <div className="space-y-2">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-            Projects
-          </h2>
-          <p className="max-w-2xl text-pretty text-sm leading-6 text-muted-foreground sm:text-base">
-            A mix of side projects, experiments, and open-source contributions
-            across AI, crypto, and infrastructure.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {DATA.projects.slice(0, 6).map((project) => (
-            <ProjectCard
-              href={project.href}
-              key={project.title}
-              title={project.title}
-              description={project.description}
-              dates={project.dates}
-              tags={project.technologies}
-              image={project.image}
-              video={project.video}
-              links={project.links}
-            />
-          ))}
-        </div>
-        <div className="flex justify-center">
-          <Link
-            to="/projects"
-            className={buttonVariants({ variant: "outline" })}
-          >
-            Browse the archive
-            <ArrowUpRight className="ml-2 size-4" />
-          </Link>
-        </div>
-      </section>
-
-      <section
-        id="blogs"
-        className="scroll-mt-16 space-y-6 border-b border-border/70 py-12 sm:py-16"
-      >
-        <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-          Writing
-        </h2>
-        <div className="grid gap-4 md:grid-cols-3">
-          {DATA.blog.map((blog) => (
-            <Link
-              key={blog.slug}
-              to="/blog/$slug"
-              params={{ slug: blog.slug }}
-              data-actionable="true"
-              className="fine-lift group flex h-full flex-col rounded-2xl border border-border/70 bg-card/60 p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98] motion-reduce:transform-none"
-            >
-              <time className="text-xs font-medium uppercase tracking-[0.14em] text-primary">
-                {blog.publishedAt}
-              </time>
-              <h3 className="mt-3 text-base font-semibold leading-snug tracking-tight">
-                {blog.title}
-              </h3>
-              <p className="mt-3 line-clamp-2 text-sm leading-6 text-muted-foreground">
-                {blog.summary}
-              </p>
-              <span className="mt-auto flex items-center pt-4 text-sm font-medium">
-                Read article
-                <ArrowUpRight className="fine-lift-arrow ml-1.5 size-4" />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section id="contact" className="scroll-mt-16 py-12 sm:py-16">
-        <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-card/80 px-6 py-10 text-center shadow-2xl shadow-black/10 sm:px-12 sm:py-12">
-          <div className="absolute left-1/2 top-0 -z-10 size-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15 blur-3xl" />
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-            Have an idea?
-          </p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
-            Let&apos;s build something good.
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-pretty leading-7 text-muted-foreground sm:text-base">
-            Questions, collaborations, or just want to compare notes? My inbox
-            is open.
-          </p>
-          <a
-            href={`mailto:${DATA.contact.email}`}
-            className={cn(buttonVariants({ size: "lg" }), "mt-6")}
-          >
-            Say hello
-            <ArrowUpRight className="ml-2 size-4" />
-          </a>
-        </div>
-      </section>
-
-      <footer
-        id="source"
-        className="flex flex-col items-center justify-between gap-3 border-t border-border/70 pt-8 text-sm text-muted-foreground sm:flex-row"
-      >
-        <p>
-          © {new Date().getFullYear()} {DATA.name}
-        </p>
-        <a
-          href="https://github.com/rarepepi/pepicodes"
-          target="_blank"
-          className="transition-colors duration-150 hover:text-foreground"
-        >
-          Source code ↗
-        </a>
       </footer>
     </main>
   );

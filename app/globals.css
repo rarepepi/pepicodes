@@ -1,4 +1,5 @@
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
 
 @tailwind base;
 @tailwind components;
@@ -7,66 +8,31 @@
 @layer base {
   :root {
     --font-sans: "Inter Variable";
-    --background: 40 20% 97%;
-    --foreground: 220 28% 9%;
+    --font-mono: "JetBrains Mono Variable";
 
+    --background: 0 0% 98%;
+    --foreground: 0 0% 7%;
     --card: 0 0% 100%;
-    --card-foreground: 220 28% 9%;
+    --muted: 0 0% 93%;
+    --muted-foreground: 0 0% 36%;
+    --faint: 0 0% 55%;
+    --border: 0 0% 87%;
+    --ring: 0 0% 7%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 210 11.1% 3.53%;
-
-    --primary: 158 62% 28%;
-    --primary-foreground: 0 0% 98%;
-
-    --secondary: 40 14% 92%;
-    --secondary-foreground: 220 28% 9%;
-
-    --muted: 40 14% 92%;
-    --muted-foreground: 218 10% 42%;
-
-    --accent: 158 30% 91%;
-    --accent-foreground: 158 62% 22%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 40 8% 84%;
-    --input: 40 8% 84%;
-    --ring: 158 62% 28%;
-
-    --radius: 0.75rem;
+    --radius: 0.5rem;
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   }
 
   .dark {
-    --background: 222 28% 5%;
-    --foreground: 210 20% 96%;
-
-    --card: 222 23% 8%;
-    --card-foreground: 210 20% 96%;
-
-    --popover: 222 23% 8%;
-    --popover-foreground: 210 20% 96%;
-
-    --primary: 157 78% 62%;
-    --primary-foreground: 222 28% 7%;
-
-    --secondary: 220 18% 12%;
-    --secondary-foreground: 210 20% 96%;
-
-    --muted: 220 18% 12%;
-    --muted-foreground: 215 14% 66%;
-
-    --accent: 157 30% 14%;
-    --accent-foreground: 157 78% 72%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 220 15% 18%;
-    --input: 220 15% 18%;
-    --ring: 157 78% 62%;
+    --background: 0 0% 4%;
+    --foreground: 0 0% 93%;
+    --card: 0 0% 6%;
+    --muted: 0 0% 11%;
+    --muted-foreground: 0 0% 64%;
+    --faint: 0 0% 42%;
+    --border: 0 0% 15%;
+    --ring: 0 0% 93%;
   }
 }
 
@@ -79,20 +45,10 @@
   }
   body {
     @apply bg-background text-foreground;
-    background-image:
-      radial-gradient(
-        circle at 50% -12rem,
-        hsl(var(--primary) / 0.16),
-        transparent 34rem
-      ),
-      radial-gradient(hsl(var(--foreground) / 0.045) 1px, transparent 1px);
-    background-attachment: fixed;
-    background-size:
-      auto,
-      24px 24px;
   }
   ::selection {
-    background: hsl(var(--primary) / 0.25);
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
   }
 }
 
@@ -116,123 +72,128 @@
     opacity: 1;
   }
 
-  .fine-lift {
-    transition:
-      transform 200ms var(--ease-out),
-      border-color 200ms ease,
-      background-color 200ms ease,
-      box-shadow 200ms ease;
+  /* Press feedback: colours ease, the press itself snaps. */
+  .press {
+    transition-property: color, background-color, border-color, transform;
+    transition-duration: 150ms, 150ms, 150ms, 160ms;
+    transition-timing-function: ease, ease, ease, var(--ease-out);
   }
 
-  .fine-lift-media {
-    transition: transform 300ms var(--ease-out);
+  .press:active {
+    transform: scale(0.97);
   }
 
-  .fine-lift-arrow {
-    transition:
-      color 200ms ease,
-      transform 200ms var(--ease-out);
+  /* The hero's first-load entrance. Each piece sets its own --boot-delay
+     and --boot-rise. */
+  .boot-in {
+    animation: boot-in 600ms var(--ease-out) var(--boot-delay, 0ms) both;
   }
 
-  .tooltip-content {
-    transform-origin: var(--radix-tooltip-content-transform-origin);
+  /* Hovering an ASCII image wipes it away top to bottom like a scan line,
+     showing the photo underneath. Without hover, the same happens while the
+     image crosses the middle of the screen (see ascii-image.tsx). */
+  .scan {
+    clip-path: inset(0);
+    transition: clip-path 180ms var(--ease-out);
   }
 
-  .tooltip-content[data-state="delayed-open"] {
-    animation: tooltip-in 150ms var(--ease-out) both;
+  .scan[data-revealed] {
+    clip-path: inset(100% 0 0 0);
+    transition-duration: 280ms;
   }
 
-  .tooltip-content[data-state="instant-open"] {
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .scan {
+      clip-path: inset(100% 0 0 0);
+      transition-duration: 280ms;
+    }
+  }
+
+  /* The contribution lawn prints in left to right, one year after another,
+     the first time it is on screen (see github-contributions.tsx). Linear,
+     because the sweep is a year of time passing at a steady rate. */
+  .lawn-wait .lawn-row {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .lawn-print .lawn-row {
+    animation: lawn-print 700ms linear calc(var(--row) * 80ms) both;
+  }
+
+  /* Terminal output prints a line at a time with a hard cut, like a real
+     terminal (the contact card and the 404 page). Each line sets --line. */
+  .tty-wait .tty-line {
+    opacity: 0;
+  }
+
+  .tty-print .tty-line {
+    animation: fade-in 1ms step-end calc(var(--line) * 60ms) both;
+  }
+
+  /* Blog posts: a hairline under the navbar fills as you read. It is tied to
+     scroll, so it only moves when the reader does. */
+  .read-progress {
+    display: none;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .read-progress {
+      display: block;
+      transform-origin: left;
+      animation: read-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes read-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes lawn-print {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes boot-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--boot-rise, 8px));
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Theme switch (see mode-toggle.tsx): the new theme scans in from the top of
+   the screen over the old one, in place of the browser's crossfade. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
     animation: none;
+    mix-blend-mode: normal;
   }
 
-  .tooltip-content[data-state="closed"] {
-    animation: tooltip-out 100ms ease both;
-  }
-
-  .link-preview-content {
-    transform-origin: var(--radix-hover-card-content-transform-origin);
-  }
-
-  .link-preview-content[data-state="open"] {
-    animation: link-preview-in 180ms var(--ease-out) both;
-  }
-
-  .link-preview-content[data-state="closed"] {
-    animation: link-preview-out 140ms ease both;
-  }
-
-  .theme-icon {
-    position: absolute;
-    transition:
-      opacity 120ms ease,
-      transform 160ms var(--ease-out);
-  }
-
-  .theme-icon-sun {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-  }
-
-  .theme-icon-moon {
-    opacity: 0;
-    transform: scale(0.92) rotate(-20deg);
-  }
-
-  .dark .theme-icon-sun {
-    opacity: 0;
-    transform: scale(0.92) rotate(20deg);
-  }
-
-  .dark .theme-icon-moon {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
+  ::view-transition-new(root) {
+    animation: theme-scan 450ms var(--ease-out);
   }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .fine-lift[data-actionable="true"]:hover {
-    transform: translateY(-0.25rem);
-    border-color: hsl(var(--primary) / 0.4);
-    background-color: hsl(var(--card));
-    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.1);
-  }
-
-  .fine-lift[data-actionable="true"]:hover .fine-lift-media {
-    transform: scale(1.025);
-  }
-
-  .fine-lift[data-actionable="true"]:hover .fine-lift-arrow {
-    color: hsl(var(--primary));
-    transform: translate(0.125rem, -0.125rem);
-  }
-}
-
-@keyframes tooltip-in {
+@keyframes theme-scan {
   from {
-    opacity: 0;
-    transform: scale(0.97);
+    clip-path: inset(0 0 100% 0);
   }
-}
-
-@keyframes tooltip-out {
   to {
-    opacity: 0;
-    transform: scale(0.97);
-  }
-}
-
-@keyframes link-preview-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.96);
-  }
-}
-
-@keyframes link-preview-out {
-  to {
-    opacity: 0;
-    transform: translateY(8px) scale(0.96);
+    clip-path: inset(0);
   }
 }
 
@@ -313,53 +274,42 @@ code[data-line-numbers-max-digits="3"] > [data-line]::before {
     transition: opacity 150ms ease;
   }
 
-  .fine-lift,
-  .fine-lift-media,
-  .fine-lift-arrow {
-    transform: none !important;
+  .press:active {
+    transform: none;
   }
 
-  .fine-lift {
-    transition-property: border-color, background-color, box-shadow, opacity;
-    transition-duration: 150ms;
+  .boot-in {
+    animation: fade-in 200ms ease both;
   }
 
-  .fine-lift-media,
-  .fine-lift-arrow {
-    transition-property: color, opacity;
-    transition-duration: 150ms;
+  /* Crossfade instead of wiping. */
+  .scan {
+    clip-path: none !important;
+    transition: opacity 200ms ease;
   }
 
-  .tooltip-content[data-state="delayed-open"] {
-    animation: fade-in 150ms ease both;
-  }
-
-  .tooltip-content[data-state="closed"] {
-    animation: fade-out 100ms ease both;
-  }
-
-  .link-preview-content[data-state="open"] {
-    animation: fade-in 150ms ease both;
-  }
-
-  .link-preview-content[data-state="closed"] {
-    animation: fade-out 100ms ease both;
-  }
-
-  .theme-icon {
-    transform: none !important;
-    transition: opacity 150ms ease;
-  }
-}
-
-@keyframes fade-in {
-  from {
+  .scan[data-revealed] {
     opacity: 0;
   }
-}
 
-@keyframes fade-out {
-  to {
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .scan {
+      opacity: 0;
+    }
+  }
+
+  /* The lawn fades in instead of printing. */
+  .lawn-wait .lawn-row {
+    clip-path: none;
     opacity: 0;
+  }
+
+  .lawn-print .lawn-row {
+    animation: fade-in 300ms ease both;
+  }
+
+  /* Terminal output fades in at once instead of line by line. */
+  .tty-print .tty-line {
+    animation: fade-in 300ms ease both;
   }
 }

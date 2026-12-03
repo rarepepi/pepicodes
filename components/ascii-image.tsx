@@ -1,0 +1,215 @@
+import {
+  MONO,
+  fitCanvas,
+  onThemeChange,
+  reducedMotion,
+  themeColor,
+} from "@/lib/ascii";
+import { useEffect, useRef } from "react";
+
+const CELL_W = 6;
+const CELL_H = 10;
+const FONT_SIZE = 9;
+const RAMP = " .:-=+*#%@";
+const SCRAMBLE_MS = 700;
+
+// Each image scrambles once per visit, so coming back to a page just shows it.
+const scrambled = new Set<string>();
+
+interface Props {
+  src: string;
+  alt: string;
+  priority?: boolean;
+  className?: string;
+}
+
+// Shows an image as ASCII. On hover the ASCII wipes away to the real image.
+// Without hover, it wipes away while the image crosses the middle of the
+// screen.
+//
+// Each cell's density is how far its brightness is from the image's median,
+// so a screenshot's background drops out and its content stays, in either
+// theme.
+export function AsciiImage({
+  src,
+  alt,
+  priority = false,
+  className = "",
+}: Props) {
+  const imageRef = useRef<HTMLImageElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const image = imageRef.current!;
+    const canvas = canvasRef.current!;
+    let values: Float32Array | undefined;
+    let ctx: CanvasRenderingContext2D | undefined;
+    let color = "";
+    let width = 0;
+    let height = 0;
+    let cols = 0;
+    let rows = 0;
+    let raf = 0;
+    let played = reducedMotion() || scrambled.has(src);
+
+    const sample = () => {
+      ({ width, height } = canvas.getBoundingClientRect());
+      ctx = fitCanvas(canvas, width, height);
+      color = themeColor("foreground");
+      cols = Math.floor(width / CELL_W);
+      rows = Math.floor(height / CELL_H);
+      if (!cols || !rows) return;
+      // Crop like object-cover with object-top.
+      const scale = Math.max(
+        width / image.naturalWidth,
+        height / image.naturalHeight
+      );
+      const sw = width / scale;
+      const sh = height / scale;
+      const small = document.createElement("canvas");
+      small.width = cols;
+      small.height = rows;
+      const sctx = small.getContext("2d", { willReadFrequently: true })!;
+      sctx.imageSmoothingQuality = "high";
+      sctx.drawImage(
+        image,
+        (image.naturalWidth - sw) / 2,
+        0,
+        sw,
+        sh,
+        0,
+        0,
+        cols,
+        rows
+      );
+      const pixels = sctx.getImageData(0, 0, cols, rows).data;
+      const luma = new Float32Array(cols * rows);
+      for (let i = 0; i < luma.length; i++) {
+        luma[i] =
+          (0.2126 * pixels[i * 4] +
+            0.7152 * pixels[i * 4 + 1] +
+            0.0722 * pixels[i * 4 + 2]) /
+          255;
+      }
+      const median = luma.slice().sort()[luma.length >> 1];
+      const spread = luma.map((l) => Math.abs(l - median));
+      const top = spread.slice().sort()[Math.floor(spread.length * 0.97)] || 1;
+      values = spread.map((d) => Math.min(1, d / top));
+    };
+
+    const draw = (progress = 1) => {
+      if (!values || !ctx) return;
+      ctx.clearRect(0, 0, width, height);
+      ctx.font = `${FONT_SIZE}px ${MONO}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = color;
+      const ox = (width - cols * CELL_W) / 2 + CELL_W / 2;
+      const oy = (height - rows * CELL_H) / 2 + CELL_H / 2;
+      for (let row = 0; row < rows; row++) {
+        for (let col = 0; col < cols; col++) {
+          const value = values[row * cols + col];
+          let glyph = RAMP[Math.round(value * (RAMP.length - 1))];
+          if (glyph === " ") continue;
+          let alpha = 0.18 + value * 0.82;
+          // While scrambling, each cell settles at its own random moment.
+          if (progress < 1 && Math.random() * 0.6 + 0.4 > progress) {
+            glyph = RAMP[1 + Math.floor(Math.random() * (RAMP.length - 1))];
+            alpha *= 0.5;
+          }
+          ctx.globalAlpha = alpha;
+          ctx.fillText(glyph, ox + col * CELL_W, oy + row * CELL_H);
+        }
+      }
+    };
+
+    const render = () => {
+      if (!image.complete || !image.naturalWidth) return;
+      sample();
+      if (played) return draw();
+      played = true;
+      scrambled.add(src);
+      const start = performance.now();
+      const step = (now: number) => {
+        const progress = Math.min(1, (now - start) / SCRAMBLE_MS);
+        draw(progress);
+        if (progress < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+
+    // Wait for the font, and for the card to scroll into view so the
+    // scramble is seen.
+    let fontReady = false;
+    let seen = false;
+    const tryRender = () => {
+      if (fontReady && seen) render();
+    };
+    const resizeObserver = new ResizeObserver(tryRender);
+    const viewObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        seen = true;
+        viewObserver.disconnect();
+        tryRender();
+      },
+      { threshold: 0.2 }
+    );
+    // Touch screens get the reveal from scrolling instead of hovering. This
+    // watches the wrapper, because the canvas's own clip-path would hide it
+    // from the observer once revealed.
+    const revealObserver = new IntersectionObserver(
+      ([entry]) =>
+        canvas.toggleAttribute("data-revealed", entry.isIntersecting),
+      { rootMargin: "-40% 0px -40% 0px" }
+    );
+    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      revealObserver.observe(canvas.parentElement!);
+    }
+    let cancelled = false;
+    document.fonts.load(`${FONT_SIZE}px ${MONO}`).finally(() => {
+      if (cancelled) return;
+      fontReady = true;
+      resizeObserver.observe(canvas);
+      viewObserver.observe(canvas);
+    });
+    image.addEventListener("load", tryRender);
+    const stopTheme = onThemeChange(() => {
+      color = themeColor("foreground");
+      draw();
+    });
+
+    return () => {
+      cancelled = true;
+      resizeObserver.disconnect();
+      viewObserver.disconnect();
+      revealObserver.disconnect();
+      image.removeEventListener("load", tryRender);
+      stopTheme();
+      cancelAnimationFrame(raf);
+    };
+  }, [src]);
+
+  return (
+    <div className={`relative overflow-hidden ${className}`}>
+      {/* The photo sits under the canvas, never clipped, so lazy loading
+          still sees it on screen. */}
+      <img
+        ref={imageRef}
+        src={src}
+        alt={alt}
+        width={500}
+        height={300}
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+        fetchPriority={priority ? "high" : undefined}
+        className="absolute inset-0 size-full object-cover object-top"
+      />
+      <canvas
+        ref={canvasRef}
+        aria-hidden
+        className="scan absolute inset-0 size-full bg-background"
+      />
+    </div>
+  );
+}

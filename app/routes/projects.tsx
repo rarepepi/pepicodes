@@ -1,6 +1,5 @@
 import { ProjectCard } from "@/components/project-card";
 import { DATA } from "@/data/resume";
-import { ArrowLeft } from "lucide-react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/projects")({
@@ -19,28 +18,27 @@ export const Route = createFileRoute("/projects")({
 
 function ProjectsPage() {
   return (
-    <main className="mx-auto w-full max-w-6xl px-5 pb-28 pt-10 sm:px-8 sm:pt-16">
+    <main className="mx-auto w-full max-w-5xl px-5 pb-20 pt-8 sm:px-8 sm:pt-12">
       <Link
         to="/"
-        className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="rounded-sm font-mono text-[13px] text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
       >
-        <ArrowLeft className="size-4" />
-        Home
+        ← cd ~
       </Link>
 
-      <header className="border-b border-border/70 pb-10 pt-12 sm:pb-14 sm:pt-16">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-          Archive
+      <header className="border-b border-dashed pb-10 pt-10 sm:pb-14 sm:pt-14">
+        <p className="font-mono text-xs">
+          <span className="text-faint"># </span>archive
         </p>
-        <h1 className="mt-4 text-balance text-4xl font-semibold tracking-[-0.05em] sm:text-6xl sm:leading-[1.02]">
-          Projects
+        <h1 className="mt-4 text-balance text-5xl font-semibold tracking-[-0.045em] sm:text-7xl">
+          projects
         </h1>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <p className="max-w-2xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
             Side projects, experiments, and open-source contributions across AI,
             crypto, infrastructure, and consumer products.
           </p>
-          <p className="shrink-0 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+          <p className="shrink-0 font-mono text-xs text-faint">
             {DATA.projects.length} projects &amp; contributions
           </p>
         </div>

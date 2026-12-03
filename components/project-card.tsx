@@ -1,14 +1,5 @@
-import { Badge } from "./ui/badge";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "./ui/card";
-import { cn } from "../lib/utils";
+import { AsciiImage } from "./ascii-image";
 import Markdown from "react-markdown";
-import { LinkPreview } from "./ui/link-preview";
 
 interface Props {
   title: string;
@@ -28,6 +19,9 @@ interface Props {
   className?: string;
 }
 
+const FOCUS =
+  "rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring";
+
 export function ProjectCard({
   title,
   href,
@@ -39,119 +33,92 @@ export function ProjectCard({
   video,
   priority = false,
   links,
-  className,
+  className = "",
 }: Props) {
-  const media = (
-    <>
-      {video && (
-        <video
-          src={video}
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="fine-lift-media pointer-events-none aspect-video w-full object-cover object-top"
-        />
-      )}
-      {image && (
-        <img
-          src={image}
-          alt={title}
-          width={500}
-          height={300}
-          loading={priority ? "eager" : "lazy"}
-          decoding="async"
-          fetchPriority={priority ? "high" : undefined}
-          className="fine-lift-media aspect-video h-auto w-full object-cover object-top"
-        />
-      )}
-    </>
-  );
+  const media = video ? (
+    <video
+      src={video}
+      autoPlay
+      loop
+      muted
+      playsInline
+      className="pointer-events-none aspect-video w-full object-cover object-top grayscale"
+    />
+  ) : image ? (
+    <AsciiImage
+      src={image}
+      alt={title}
+      priority={priority}
+      className="aspect-video w-full"
+    />
+  ) : null;
 
   return (
-    <Card
-      data-actionable={Boolean(href || links?.length)}
-      className="fine-lift group flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card/60"
-    >
+    <article className="group flex h-full flex-col overflow-hidden rounded-sm border bg-card/40 transition-colors duration-200 hover:border-foreground/25">
       {href ? (
         <a
           href={href}
           aria-label={title}
-          className={cn(
-            "block cursor-pointer overflow-hidden border-b border-border/70 transition-transform duration-150 ease-[var(--ease-out)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring active:scale-[0.99] motion-reduce:transform-none",
-            className
-          )}
+          tabIndex={-1}
+          className={`block border-b ${className}`}
         >
           {media}
         </a>
       ) : (
-        <div
-          className={cn("overflow-hidden border-b border-border/70", className)}
-        >
-          {media}
-        </div>
+        <div className={`border-b ${className}`}>{media}</div>
       )}
-      <CardHeader className="p-4 pb-0">
-        <div className="space-y-1.5">
-          <CardTitle className="text-base">
+      <div className="flex flex-1 flex-col gap-2 p-4">
+        <div className="space-y-0.5">
+          <h3 className="font-mono text-sm font-semibold">
             {href ? (
-              <a
-                href={href}
-                className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
+              <a href={href} className={FOCUS}>
                 {title}
               </a>
             ) : (
               title
             )}
-          </CardTitle>
-          <time className="font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-primary">
+          </h3>
+          <time className="block font-mono text-[11px] text-faint">
             {dates}
           </time>
-          <div className="hidden font-sans text-xs underline print:visible">
-            {link?.replace("https://", "").replace("www.", "").replace("/", "")}
-          </div>
-          <Markdown className="prose max-w-full text-pretty font-sans text-xs leading-5 text-muted-foreground dark:prose-invert">
-            {description}
-          </Markdown>
         </div>
-      </CardHeader>
-      <CardContent className="mt-auto flex flex-col px-4">
-        {tags && tags.length > 0 && (
-          <div className="mt-2 flex flex-wrap gap-1">
-            {tags?.map((tag) => (
-              <Badge
-                className="border-border/70 bg-transparent px-2 py-0.5 text-[10px] font-medium text-muted-foreground"
-                variant="outline"
-                key={tag}
-              >
-                {tag}
-              </Badge>
-            ))}
-          </div>
-        )}
-      </CardContent>
-      <CardFooter className="px-4 pb-4">
-        {links && links.length > 0 ? (
-          <div className="flex flex-row flex-wrap items-start gap-1">
-            {links?.map((link, idx) => (
-              <LinkPreview url={link?.href} key={idx} target="_blank">
-                <Badge key={idx} className="flex gap-2 px-2.5 py-1 text-[10px]">
-                  {link.icon}
-                  {link.type}
-                </Badge>
-              </LinkPreview>
-            ))}
-          </div>
-        ) : !href ? (
-          <Badge
-            variant="outline"
-            className="px-2.5 py-1 text-[10px] text-muted-foreground"
-          >
-            Private
-          </Badge>
-        ) : null}
-      </CardFooter>
-    </Card>
+        <div className="hidden text-xs underline print:visible">
+          {link?.replace("https://", "").replace("www.", "").replace("/", "")}
+        </div>
+        <Markdown className="prose max-w-full text-pretty text-xs leading-5 text-muted-foreground dark:prose-invert">
+          {description}
+        </Markdown>
+        <div className="mt-auto space-y-3 pt-2">
+          {tags.length > 0 && (
+            <ul className="flex flex-wrap gap-1">
+              {tags.map((tag) => (
+                <li
+                  key={tag}
+                  className="rounded-sm border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground"
+                >
+                  {tag.toLowerCase()}
+                </li>
+              ))}
+            </ul>
+          )}
+          {links && links.length > 0 ? (
+            <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs">
+              {links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  className={`text-muted-foreground transition-colors duration-150 hover:text-foreground ${FOCUS}`}
+                >
+                  {link.type.toLowerCase()} <span aria-hidden>↗</span>
+                </a>
+              ))}
+            </div>
+          ) : !href ? (
+            <p className="font-mono text-xs text-faint">private</p>
+          ) : null}
+        </div>
+      </div>
+    </article>
   );
 }

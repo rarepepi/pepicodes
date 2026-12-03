@@ -1,79 +1,48 @@
-import { Dock, DockIcon } from "./magicui/dock";
 import { ModeToggle } from "./mode-toggle";
-import { buttonVariants } from "./ui/button";
-import { Separator } from "./ui/separator";
-import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
 import { DATA } from "../data/resume";
-import { cn } from "../lib/utils";
 import { Link } from "@tanstack/react-router";
+
+const LINK =
+  "rounded-sm text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring data-[status=active]:text-foreground";
+
+function Divider() {
+  return <span className="hidden h-4 w-px bg-border sm:block" />;
+}
 
 export default function Navbar() {
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 mx-auto mb-4 flex h-full max-h-14 origin-bottom">
-      <div className="fixed inset-x-0 bottom-0 h-20 w-full bg-gradient-to-t from-background via-background/80 to-transparent" />
-      <Dock
-        magnification={52}
-        distance={120}
-        className="pointer-events-auto relative z-50 mx-auto flex h-full min-h-full items-center border-border/70 bg-background/80 px-1 shadow-2xl shadow-black/20 backdrop-blur-xl"
-      >
-        {DATA.navbar.map((item) => (
-          <DockIcon key={item.href}>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Link
-                  to={item.href}
-                  aria-label={item.label}
-                  className={cn(
-                    buttonVariants({ variant: "ghost", size: "icon" }),
-                    "size-11"
-                  )}
-                >
-                  <item.icon className="size-4" />
-                </Link>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>{item.label}</p>
-              </TooltipContent>
-            </Tooltip>
-          </DockIcon>
-        ))}
-        <Separator orientation="vertical" className="h-full" />
-        {Object.entries(DATA.contact.social)
-          .filter(([_, social]) => social.navbar)
-          .map(([name, social]) => (
-            <DockIcon key={name}>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <a
-                    href={social.url}
-                    target="_blank"
-                    aria-label={name}
-                    className={cn(
-                      buttonVariants({ variant: "ghost", size: "icon" }),
-                      "size-11"
-                    )}
-                  >
-                    <social.icon className="size-4" />
-                  </a>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>{name}</p>
-                </TooltipContent>
-              </Tooltip>
-            </DockIcon>
+    <header className="sticky top-0 z-30 border-b bg-background/80 backdrop-blur">
+      <nav className="mx-auto flex h-12 max-w-5xl items-center justify-between gap-4 px-5 font-mono text-[13px] sm:px-8">
+        <Link
+          to="/"
+          className="rounded-sm font-semibold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+        >
+          pepi<span className="text-faint">.codes</span>
+        </Link>
+        <div className="flex items-center gap-4 sm:gap-5">
+          {DATA.navbar.map((item) => (
+            <Link key={item.href} to={item.href} className={LINK}>
+              {item.label}
+            </Link>
           ))}
-        <Separator orientation="vertical" className="h-full py-2" />
-        <DockIcon>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <ModeToggle />
-            </TooltipTrigger>
-            <TooltipContent>
-              <p>Theme</p>
-            </TooltipContent>
-          </Tooltip>
-        </DockIcon>
-      </Dock>
-    </div>
+          <Divider />
+          {Object.entries(DATA.contact.social)
+            .filter(([, social]) => social.navbar)
+            .map(([name, social]) => (
+              <a
+                key={name}
+                href={social.url}
+                target="_blank"
+                aria-label={name}
+                className={`hidden sm:block ${LINK}`}
+              >
+                <social.icon className="size-3.5" />
+              </a>
+            ))}
+          <Divider />
+          <ModeToggle className={LINK} />
+        </div>
+      </nav>
+    </header>
   );
 }
