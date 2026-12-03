@@ -107,7 +107,7 @@ it probably doesn't belong.
 | **boot**     | The first-load entrance: fade and a 6 to 14px rise, staggered. The field behind it sweeps in as a bright diagonal band | `--ease-out` (`easeOutCubic` on canvas)                        | 600ms, delays 80 to 200ms. Field sweep 1300ms                                                                            | Hero prompt, buttons and globe card (`.boot-in`), hero field                                       |
 | **decode**   | Random glyphs settle into the real content. The glyph set comes from the content                                       | `easeOutCubic` or per-cell random settle                       | 500 to 1100ms                                                                                                            | Globe boot (1100ms), thumbnail scramble (700ms), contribution digits (150ms roll + 70ms per digit) |
 | **print**    | Output written at a steady rate: left to right, or a line at a time with a hard cut                                    | **linear** or `step-end`, because it stands for time or output | Lawn rows 700ms with an 80ms stagger. Typing 55ms per character plus up to 60ms of jitter. Terminal output 60ms per line | Contribution lawn (`.lawn-print`), typed prompt, contact card and 404 (`.tty-print`)               |
-| **scan**     | A hard-edged clip-path wipe between two states                                                                         | `--ease-out`                                                   | 280ms in, 180ms out. 450ms full screen, mostly across by 250ms                                                           | Thumbnail hover, or mid-screen on touch (`.scan`). Theme switch, top to bottom (`theme-scan`)      |
+| **scan**     | A hard-edged clip-path wipe between two states                                                                         | `--ease-out`                                                   | 280ms in, 180ms out. 450ms full screen, mostly across by 250ms                                                           | Thumbnail hover, or press and hold on touch (`.scan`). Theme switch, top to bottom (`theme-scan`)  |
 | **cursor**   | A block cursor that stays solid while busy and blinks while idle                                                       | `steps(1)`                                                     | 1.1s period                                                                                                              | Typed prompt, contact card, 404                                                                    |
 | **ambient**  | Slow, continuous life in the canvases                                                                                  | n/a (simulation)                                               | Field drift, globe spin 0.22 rad/s, 5 globe digits rewritten per frame, ping every 2.6s, orbit 0.45 rad/s                | Hero field and globe only                                                                          |
 | **expand**   | A disclosure opens in place: height grows, content fades                                                               | `--ease-out` for height, `ease` for opacity                    | Height 200 to 220ms, opacity 160 to 200ms                                                                                | `ls ./broader-experience`, work entries' `+`/`−`                                                   |
@@ -145,8 +145,10 @@ indicators (the blog's read progress hairline). Never use `ease-in`.
 - **Hover is a bonus.** Hover effects are gated with
   `future.hoverOnlyWhenSupported` or `(hover: hover) and (pointer: fine)`. On
   touch, the resting state has to stand on its own. The ASCII images are the
-  one exception, because the photo is the payoff: without hover, the scan
-  plays while the image crosses the middle fifth of the screen.
+  one exception, because the photo is the payoff: on touch, pressing and
+  holding for 120ms plays the scan and letting go reverses it. The wait keeps
+  a scroll that starts on an image from flashing the photo, and a hold never
+  opens the link or the long-press menu.
 - **Physics only where you touch.** The globe's fling decays with momentum
   because you threw it. Nothing else overshoots, bounces or springs.
 - **Reduced motion keeps meaning and drops movement:**

@@ -12,6 +12,7 @@ const CELL_H = 10;
 const FONT_SIZE = 9;
 const RAMP = " .:-=+*#%@";
 const SCRAMBLE_MS = 700;
+const HOLD_MS = 120;
 
 // Each image scrambles once per visit, so coming back to a page just shows it.
 const scrambled = new Set<string>();
@@ -24,8 +25,7 @@ interface Props {
 }
 
 // Shows an image as ASCII. On hover the ASCII wipes away to the real image.
-// Without hover, it wipes away while the image crosses the middle of the
-// screen.
+// On touch, pressing and holding does the same.
 //
 // Each cell's density is how far its brightness is from the image's median,
 // so a screenshot's background drops out and its content stays, in either
@@ -155,17 +155,34 @@ export function AsciiImage({
       },
       { threshold: 0.2 }
     );
-    // Touch screens get the reveal from scrolling instead of hovering. This
-    // watches the wrapper, because the canvas's own clip-path would hide it
-    // from the observer once revealed.
-    const revealObserver = new IntersectionObserver(
-      ([entry]) =>
-        canvas.toggleAttribute("data-revealed", entry.isIntersecting),
-      { rootMargin: "-40% 0px -40% 0px" }
-    );
-    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      revealObserver.observe(canvas.parentElement!);
-    }
+    // Touch has no hover, so pressing and holding shows the photo and letting
+    // go brings the ASCII back. The reveal waits HOLD_MS so a scroll that
+    // starts on the image doesn't flash the photo (the browser cancels the
+    // pointer once the scroll starts). A hold doesn't open the link or the
+    // long-press menu.
+    const wrapper = canvas.parentElement!;
+    let holdTimer = 0;
+    let held = false;
+    const hold = (event: PointerEvent) => {
+      held = false;
+      if (event.pointerType === "mouse") return;
+      holdTimer = window.setTimeout(() => {
+        held = true;
+        canvas.setAttribute("data-revealed", "");
+      }, HOLD_MS);
+    };
+    const release = () => {
+      clearTimeout(holdTimer);
+      canvas.removeAttribute("data-revealed");
+    };
+    const swallow = (event: Event) => {
+      if (held) event.preventDefault();
+    };
+    wrapper.addEventListener("pointerdown", hold);
+    wrapper.addEventListener("pointerup", release);
+    wrapper.addEventListener("pointercancel", release);
+    wrapper.addEventListener("contextmenu", swallow);
+    wrapper.addEventListener("click", swallow);
     let cancelled = false;
     document.fonts.load(`${FONT_SIZE}px ${MONO}`).finally(() => {
       if (cancelled) return;
@@ -183,7 +200,12 @@ export function AsciiImage({
       cancelled = true;
       resizeObserver.disconnect();
       viewObserver.disconnect();
-      revealObserver.disconnect();
+      clearTimeout(holdTimer);
+      wrapper.removeEventListener("pointerdown", hold);
+      wrapper.removeEventListener("pointerup", release);
+      wrapper.removeEventListener("pointercancel", release);
+      wrapper.removeEventListener("contextmenu", swallow);
+      wrapper.removeEventListener("click", swallow);
       image.removeEventListener("load", tryRender);
       stopTheme();
       cancelAnimationFrame(raf);
@@ -191,7 +213,9 @@ export function AsciiImage({
   }, [src]);
 
   return (
-    <div className={`relative overflow-hidden ${className}`}>
+    <div
+      className={`relative select-none overflow-hidden [-webkit-touch-callout:none] ${className}`}
+    >
       {/* The photo sits under the canvas, never clipped, so lazy loading
           still sees it on screen. */}
       <img

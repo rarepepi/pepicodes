@@ -231,6 +231,7 @@ function Page() {
                 <span className="hidden [@media(hover:hover)]:inline">
                   hover
                 </span>
+                <span className="[@media(hover:hover)]:hidden">hold</span>
               </figcaption>
               <AsciiImage
                 src={DATA.avatarUrl}

@@ -90,8 +90,8 @@
   }
 
   /* Hovering an ASCII image wipes it away top to bottom like a scan line,
-     showing the photo underneath. Without hover, the same happens while the
-     image crosses the middle of the screen (see ascii-image.tsx). */
+     showing the photo underneath. On touch, pressing and holding does the same
+     (see ascii-image.tsx). */
   .scan {
     clip-path: inset(0);
     transition: clip-path 180ms var(--ease-out);
