@@ -6,21 +6,105 @@ import {
   contributionsForYear,
   parseContributionData,
 } from "@/lib/github-contributions";
-import { useEffect, useState } from "react";
+import { reducedMotion } from "@/lib/ascii";
+import {
+  type CSSProperties,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 
 const USERNAME = "rarepepi";
 const LEVELS = [
   "bg-muted",
-  "bg-primary/25",
-  "bg-primary/45",
-  "bg-primary/70",
-  "bg-primary",
+  "bg-foreground/20",
+  "bg-foreground/40",
+  "bg-foreground/65",
+  "bg-foreground",
 ];
+const CARD = "rounded-sm border bg-card/40 p-4 sm:p-5";
+// Before the numbers settle, each digit rolls for ROLL_MS, then they settle
+// one at a time from the left.
+const ROLL_MS = 150;
+const SETTLE_MS = 70;
+
+// The lawn prints in once per visit, the first time it is on screen. The data
+// is kept so coming back to the page shows it straight away.
+let cache: ContributionData | undefined;
+let printed = false;
+
+type Stage = "wait" | "print" | "done";
+
+// Digits show as dots while waiting, then roll through random values and
+// settle left to right. Screen readers only ever get the real text.
+function Decode({ text, stage }: { text: string; stage: Stage }) {
+  const [shown, setShown] = useState<string>();
+  const [done, setDone] = useState(false);
+
+  // A layout effect, so the first rolled frame replaces the dots before paint.
+  useLayoutEffect(() => {
+    if (stage !== "print") return;
+    const still = reducedMotion();
+    const start = performance.now();
+    let raf = 0;
+    const step = (now: number) => {
+      const settled = still
+        ? Infinity
+        : Math.floor((now - start - ROLL_MS) / SETTLE_MS) + 1;
+      let digit = 0;
+      setShown(
+        text.replace(/\d/g, (d) =>
+          digit++ < settled ? d : String(Math.floor(Math.random() * 10))
+        )
+      );
+      if (digit > settled) raf = requestAnimationFrame(step);
+      else setDone(true);
+    };
+    step(start);
+    return () => cancelAnimationFrame(raf);
+  }, [stage, text]);
+
+  // Once settled, plain text again, so copying the header gets it once.
+  if (stage === "done" || done) return text;
+  return (
+    <>
+      <span aria-hidden>{shown ?? text.replace(/\d/g, "·")}</span>
+      <span className="sr-only">{text}</span>
+    </>
+  );
+}
 
 export function GitHubContributions() {
-  const [data, setData] = useState<ContributionData | null>();
+  const [data, setData] = useState<ContributionData | null | undefined>(
+    () => cache
+  );
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [print] = useState(() => !printed);
+  const [seen, setSeen] = useState(false);
+  const stage: Stage = !print ? "done" : seen && data ? "print" : "wait";
 
   useEffect(() => {
+    if (!print) return;
+    // Start once a fifth of the card is on screen, like the ASCII images.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setSeen(true);
+        observer.disconnect();
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(cardRef.current!);
+    return () => observer.disconnect();
+  }, [print]);
+
+  useEffect(() => {
+    if (stage === "print") printed = true;
+  }, [stage]);
+
+  useEffect(() => {
+    if (cache) return;
     const controller = new AbortController();
 
     fetch(`https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=all`, {
@@ -30,7 +114,11 @@ export function GitHubContributions() {
         if (!response.ok) throw new Error("GitHub contributions unavailable");
         return response.json();
       })
-      .then((value) => setData(parseContributionData(value)))
+      .then((value) => {
+        const parsed = parseContributionData(value);
+        if (parsed) cache = parsed;
+        setData(parsed);
+      })
       .catch((error) => {
         if (error.name !== "AbortError") setData(null);
       });
@@ -38,9 +126,39 @@ export function GitHubContributions() {
     return () => controller.abort();
   }, []);
 
+  const header = (total: string, summary: string) => (
+    <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 font-mono">
+      <p className="text-sm">
+        <Decode text={total} stage={stage} />{" "}
+        <span className="text-muted-foreground">public contributions</span>
+      </p>
+      <p className="text-xs text-muted-foreground">
+        <Decode text={summary} stage={stage} />
+      </p>
+    </div>
+  );
+
+  const legend = (
+    <div className="mt-1 flex items-center justify-end gap-1 font-mono text-[10px] text-muted-foreground">
+      <span>less</span>
+      {LEVELS.map((level) => (
+        <span key={level} className={`size-2.5 rounded-full ${level}`} />
+      ))}
+      <span>more</span>
+    </div>
+  );
+
+  // Same shape and height as the loaded card, so nothing below it moves when
+  // the data lands.
   if (data === undefined) {
     return (
-      <div className="h-80 rounded-2xl border border-border/70 bg-card/40" />
+      <div ref={cardRef} className={CARD}>
+        <div aria-hidden>{header("00,000", "0 chapters · 00 years")}</div>
+        <p className="h-[30rem] font-mono text-xs text-faint">
+          fetching contributions…
+        </p>
+        {legend}
+      </div>
     );
   }
 
@@ -49,7 +167,7 @@ export function GitHubContributions() {
       <a
         href={`https://github.com/${USERNAME}`}
         target="_blank"
-        className="block rounded-2xl border border-border/70 bg-card/50 p-4 text-sm text-muted-foreground hover:text-foreground"
+        className="block rounded-sm border bg-card/40 p-4 font-mono text-xs text-muted-foreground hover:text-foreground"
       >
         Contribution history is taking a break. View it on GitHub ↗
       </a>
@@ -84,15 +202,11 @@ export function GitHubContributions() {
   ].filter((era) => era.years.length > 0);
 
   return (
-    <div className="rounded-2xl border border-border/70 bg-card/50 p-4 sm:p-5">
-      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-        <p className="text-sm font-medium">
-          {total.toLocaleString()} public contributions
-        </p>
-        <p className="text-xs text-muted-foreground">
-          {eras.length} chapters · {years.length} years
-        </p>
-      </div>
+    <div ref={cardRef} className={`${CARD} lawn-${stage}`}>
+      {header(
+        total.toLocaleString(),
+        `${eras.length} chapters · ${years.length} years`
+      )}
 
       <div
         tabIndex={0}
@@ -109,22 +223,24 @@ export function GitHubContributions() {
             return (
               <section
                 key={era.name}
-                className="grid gap-3 border-t border-border/70 py-5 first:border-0 first:pt-0 last:pb-0 lg:grid-cols-[minmax(0,48rem)_minmax(10rem,1fr)] lg:gap-8"
+                className="grid gap-3 border-t border-dashed py-5 first:border-0 first:pt-0 last:pb-0 lg:grid-cols-[minmax(0,48rem)_minmax(10rem,1fr)] lg:gap-8"
               >
-                <div className="relative border-l border-primary/30 pl-4 lg:order-2 lg:pl-6">
-                  <span className="absolute -left-1 top-1 size-2 rounded-full bg-primary shadow-[0_0_10px_hsl(var(--primary)/0.45)]" />
+                <div className="relative border-l border-border pl-4 lg:order-2 lg:pl-6">
+                  <span className="absolute -left-1 top-1 size-2 rounded-full bg-foreground" />
                   <div className="lg:sticky lg:top-3">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
                       {era.range}
                     </p>
-                    <h3 className="mt-1 text-sm font-medium">{era.name}</h3>
-                    <p className="mt-1 text-xs text-muted-foreground">
+                    <h3 className="mt-1 font-mono text-sm">
+                      {era.name.toLowerCase()}
+                    </h3>
+                    <p className="mt-1 font-mono text-xs text-muted-foreground">
                       {eraTotal.toLocaleString()} contributions
                     </p>
                   </div>
                 </div>
 
-                <div className="divide-y divide-border/60 lg:order-1">
+                <div className="divide-y divide-dashed lg:order-1">
                   {era.years.map((year) => {
                     const isCurrent = year === currentYear;
                     const days = contributionsForYear(
@@ -138,11 +254,11 @@ export function GitHubContributions() {
                         key={year}
                         className="grid gap-2 py-3 first:pt-0 last:pb-0 sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-4"
                       >
-                        <div className="flex items-baseline justify-between gap-3 text-xs sm:block">
+                        <div className="flex items-baseline justify-between gap-3 font-mono text-xs sm:block">
                           <div className="flex items-center gap-1.5">
                             <span className="font-medium">{year}</span>
                             {isCurrent && (
-                              <span className="text-[9px] font-semibold uppercase tracking-wider text-primary">
+                              <span className="text-[9px] uppercase tracking-wider text-muted-foreground">
                                 YTD
                               </span>
                             )}
@@ -151,24 +267,35 @@ export function GitHubContributions() {
                             {data.total[year].toLocaleString()}
                           </span>
                         </div>
-                        <div className="grid w-max grid-flow-col grid-rows-7 gap-[clamp(1px,0.25vw,3px)] [grid-auto-columns:clamp(3px,1vw,10px)]">
-                          {days.map((day, index) => (
-                            <span
-                              key={day.date}
-                              title={`${day.date}: ${day.count} contributions`}
-                              className={`aspect-square w-full rounded-[1px] sm:rounded-[2px] ${LEVELS[day.level]}`}
-                              style={
-                                index === 0
-                                  ? {
-                                      gridRowStart:
-                                        new Date(
-                                          `${day.date}T00:00:00Z`
-                                        ).getUTCDay() + 1,
-                                    }
-                                  : undefined
-                              }
-                            />
-                          ))}
+                        {/* Dots are sized from this column's width (cqw), so
+                            a full 54-week year always fits beside the timeline. */}
+                        <div className="[container-type:inline-size]">
+                          <div
+                            className="lawn-row grid w-max grid-flow-col grid-rows-7 gap-[min(3px,0.4cqw)] [grid-auto-columns:min(10px,1.4cqw)]"
+                            style={
+                              {
+                                "--row": Math.min(years.indexOf(year), 5),
+                              } as CSSProperties
+                            }
+                          >
+                            {days.map((day, index) => (
+                              <span
+                                key={day.date}
+                                title={`${day.date}: ${day.count} contributions`}
+                                className={`aspect-square w-full rounded-full ${LEVELS[day.level]}`}
+                                style={
+                                  index === 0
+                                    ? {
+                                        gridRowStart:
+                                          new Date(
+                                            `${day.date}T00:00:00Z`
+                                          ).getUTCDay() + 1,
+                                      }
+                                    : undefined
+                                }
+                              />
+                            ))}
+                          </div>
                         </div>
                       </div>
                     );
@@ -180,13 +307,7 @@ export function GitHubContributions() {
         </div>
       </div>
 
-      <div className="mt-1 flex items-center justify-end gap-1 text-[10px] text-muted-foreground">
-        <span>Less</span>
-        {LEVELS.map((level) => (
-          <span key={level} className={`size-2.5 rounded-[2px] ${level}`} />
-        ))}
-        <span>More</span>
-      </div>
+      {legend}
     </div>
   );
 }

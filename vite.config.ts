@@ -10,9 +10,9 @@ import { markdownToHTML } from "./lib/markdown.ts";
 
 // Project cards are at most ~600px wide, so this covers 2x screens.
 const PROJECT_IMAGE_MAX_WIDTH = 1200;
-// The hero photo (DATA.avatarUrl) is shown at most 144px wide.
+// The about photo (DATA.avatarUrl) is shown at most 240px wide.
 const AVATAR_PATH = "me.jpeg";
-const AVATAR_WIDTH = 288;
+const AVATAR_WIDTH = 480;
 
 // Compiles content/*.mdx into { metadata, html } modules at build time.
 function markdownPosts(): Plugin {
@@ -77,12 +77,14 @@ export default defineConfig({
     tanstackStart({
       srcDirectory: "app",
       // Flat .html files (and no "/blog/" copy) so Cloudflare serves /blog
-      // and redirects /blog/ to it, like Next did.
+      // and redirects /blog/ to it, like Next did. Links to files in public/
+      // (like /resume.pdf) are skipped: prerendering one rewrites it as text.
       prerender: {
         enabled: true,
         crawlLinks: true,
         autoSubfolderIndex: false,
-        filter: ({ path }) => path === "/" || !path.endsWith("/"),
+        filter: ({ path }) =>
+          path === "/" || !(path.endsWith("/") || /\.\w+$/.test(path)),
       },
     }),
     viteReact(),

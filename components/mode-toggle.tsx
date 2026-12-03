@@ -1,23 +1,29 @@
-"use client";
-
-import { Button } from "./ui/button";
-import { MoonIcon, SunIcon } from "@radix-ui/react-icons";
 import { useTheme } from "next-themes";
+import { flushSync } from "react-dom";
 
-export function ModeToggle() {
-  const { theme, setTheme } = useTheme();
+// The label comes from the html element's class, which next-themes sets
+// before the page paints, so it is right on first render.
+export function ModeToggle({ className = "" }: { className?: string }) {
+  const { resolvedTheme, setTheme } = useTheme();
+
+  // The new theme scans in from the top of the screen (see globals.css). With
+  // reduced motion the browser's default crossfade plays instead.
+  const toggle = () => {
+    const next = resolvedTheme === "dark" ? "light" : "dark";
+    if (!document.startViewTransition) return setTheme(next);
+    document.startViewTransition(() => flushSync(() => setTheme(next)));
+  };
 
   return (
-    <Button
-      variant="ghost"
+    <button
       type="button"
-      size="icon"
-      className="relative px-2 motion-reduce:transform-none"
+      className={`flex items-center gap-1.5 ${className}`}
       aria-label="Toggle Theme"
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      onClick={toggle}
     >
-      <SunIcon className="theme-icon theme-icon-sun h-[1.2rem] w-[1.2rem] text-neutral-800 dark:text-neutral-200" />
-      <MoonIcon className="theme-icon theme-icon-moon h-[1.2rem] w-[1.2rem] text-neutral-800 dark:text-neutral-200" />
-    </Button>
+      <span className="size-2 rounded-full border border-current dark:bg-current" />
+      <span className="hidden dark:inline">dark</span>
+      <span className="dark:hidden">light</span>
+    </button>
   );
 }

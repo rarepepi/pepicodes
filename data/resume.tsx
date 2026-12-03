@@ -1,10 +1,4 @@
-import {
-  ActivityIcon,
-  CpuIcon,
-  DatabaseIcon,
-  HomeIcon,
-  NotebookIcon,
-} from "lucide-react";
+import { ActivityIcon, CpuIcon, DatabaseIcon } from "lucide-react";
 import { DiRedis } from "react-icons/di";
 import { IoIosAppstore, IoLogoGithub, IoMdGlobe } from "react-icons/io";
 import {
@@ -86,6 +80,12 @@ export const DATA = {
   locationLink: "https://www.google.com/maps/place/newyorkcity",
   description:
     "Software engineer building verifiable systems, crypto infra, and AI consumer products.",
+  // Typed out one after another in the hero's shell prompt.
+  prompts: [
+    "building verifiable systems",
+    "shipping crypto infra",
+    "making ai consumer products",
+  ],
   summary:
     "At 5, I connected to dial-up internet and became fascinated with computers. By 9, I built my first computer to play video games. At 13, I started writing malware, finding joy in outsmarting antivirus software. At 15, I shifted my focus to full-stack web apps. By 16, I bought my first Bitcoin, discovering a passion for decentralized permissionless networks and I haven't looked back since.",
   avatarUrl: "/me.jpeg",
@@ -95,7 +95,6 @@ export const DATA = {
     { name: "Bun", icon: <SiBun size={24} /> },
     { name: "React", icon: <SiReact size={24} /> },
     { name: "React Native", icon: <TbBrandReactNative size={24} /> },
-    { name: "Next.js", icon: <TbBrandNextjs size={24} /> },
     { name: "PostgreSQL", icon: <SiPostgresql size={24} /> },
     { name: "Redis", icon: <DiRedis size={24} /> },
     { name: "ClickHouse", icon: <SiClickhouse size={24} /> },
@@ -131,6 +130,7 @@ export const DATA = {
       name: "Frontend & clients",
       skills: [
         { name: "Expo", icon: <SiExpo size={24} /> },
+        { name: "Next.js", icon: <TbBrandNextjs size={24} /> },
         { name: "Tailwind CSS", icon: <TbBrandTailwind size={24} /> },
         { name: "Vite", icon: <SiVite size={24} /> },
         { name: "TanStack Query", icon: <SiReact size={24} /> },
@@ -250,8 +250,8 @@ export const DATA = {
     },
   ],
   navbar: [
-    { href: "/", icon: HomeIcon, label: "Home" },
-    { href: "/blog", icon: NotebookIcon, label: "Blog" },
+    { href: "/projects", label: "projects" },
+    { href: "/blog", label: "writing" },
   ],
   contact: {
     email: "pepimartinez@protonmail.com",

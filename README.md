@@ -1,11 +1,13 @@
 # Pepi.codes Portfolio
 
-Built with [TanStack Start](https://tanstack.com/start), [shadcn/ui](https://ui.shadcn.com/), and [magic ui](https://magicui.design/), deployed on Cloudflare Workers.
+Built with [TanStack Start](https://tanstack.com/start) and [Tailwind CSS](https://tailwindcss.com/), deployed on Cloudflare Workers.
 
 # Features
 
 - Setup only takes a few minutes by editing the [single config file](./data/resume.tsx)
-- Built using TanStack Start, React, Typescript, Shadcn/UI, TailwindCSS, Framer Motion, Magic UI
+- Built using TanStack Start, React, TypeScript, and Tailwind CSS, with no component library
+- ASCII visuals (hero field, hex globe, project thumbnails) are drawn on canvas
+- The brand, theme and motion rules are written down in [`DESIGN.md`](./DESIGN.md)
 - Includes a blog: posts are Markdown files in [`content/`](./content)
 - Responsive for different devices
 - Pages are prerendered at build time and served from Cloudflare Workers
