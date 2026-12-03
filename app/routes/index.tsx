@@ -1,7 +1,7 @@
 import { ProjectCard } from "@/components/project-card";
 import { GitHubContributions } from "@/components/github-contributions";
 import { ResumeCard } from "@/components/resume-card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { DATA } from "@/data/resume";
@@ -44,12 +44,15 @@ function Page() {
         <div className="relative self-start pt-14 sm:self-center sm:pt-0">
           <div className="absolute -inset-3 rounded-full bg-primary/15 blur-2xl" />
           <Avatar className="relative size-[5.5rem] border border-white/10 ring-4 ring-background sm:size-36">
-            <AvatarImage
+            {/* A plain <img> so it's in the prerendered HTML. Radix's
+                AvatarImage only starts loading after hydration. */}
+            <img
               alt={DATA.name}
               src={DATA.avatarUrl}
-              className="object-cover"
+              width={144}
+              height={144}
+              className="aspect-square h-full w-full object-cover"
             />
-            <AvatarFallback>{DATA.initials}</AvatarFallback>
           </Avatar>
         </div>
       </section>

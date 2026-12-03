@@ -10,6 +10,9 @@ import { markdownToHTML } from "./lib/markdown.ts";
 
 // Project cards are at most ~600px wide, so this covers 2x screens.
 const PROJECT_IMAGE_MAX_WIDTH = 1200;
+// The hero photo (DATA.avatarUrl) is shown at most 144px wide.
+const AVATAR_PATH = "me.jpeg";
+const AVATAR_WIDTH = 288;
 
 // Compiles content/*.mdx into { metadata, html } modules at build time.
 function markdownPosts(): Plugin {
@@ -29,11 +32,12 @@ export const html = ${JSON.stringify(html)};`,
   };
 }
 
-// Resizes and recompresses the build's copies of public/projects/*.png.
-// The originals in public/ are untouched and the dev server serves them as-is.
-function shrinkProjectImages(): Plugin {
+// Resizes and recompresses the build's copies of public/projects/*.png and
+// the hero photo. The originals in public/ are untouched and the dev server
+// serves them as-is.
+function shrinkImages(): Plugin {
   return {
-    name: "shrink-project-images",
+    name: "shrink-images",
     apply: "build",
     async writeBundle({ dir }) {
       if (this.environment.name !== "client" || !dir) return;
@@ -54,6 +58,12 @@ function shrinkProjectImages(): Plugin {
           await writeFile(filePath, image);
         })
       );
+      const avatarPath = path.join(dir, AVATAR_PATH);
+      const avatar = await sharp(avatarPath)
+        .resize({ width: AVATAR_WIDTH })
+        .jpeg({ quality: 85, mozjpeg: true })
+        .toBuffer();
+      await writeFile(avatarPath, avatar);
     },
   };
 }
@@ -62,7 +72,7 @@ export default defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [
     markdownPosts(),
-    shrinkProjectImages(),
+    shrinkImages(),
     cloudflare({ viteEnvironment: { name: "ssr" } }),
     tanstackStart({
       srcDirectory: "app",

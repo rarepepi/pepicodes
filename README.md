@@ -9,7 +9,7 @@ Built with [TanStack Start](https://tanstack.com/start), [shadcn/ui](https://ui.
 - Includes a blog: posts are Markdown files in [`content/`](./content)
 - Responsive for different devices
 - Pages are prerendered at build time and served from Cloudflare Workers
-- Project screenshots in `public/projects/` are resized and compressed at build time
+- Project screenshots in `public/projects/` and the profile photo are resized and compressed at build time
 
 # Getting Started Locally
 
