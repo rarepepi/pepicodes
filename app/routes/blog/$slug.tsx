@@ -14,9 +14,7 @@ export const Route = createFileRoute("/blog/$slug")({
       summary: description,
       image,
     } = post.metadata;
-    const ogImage = image
-      ? `${DATA.url}${image}`
-      : `${DATA.url}/og?title=${title}`;
+    const ogImage = image ? `${DATA.url}${image}` : `${DATA.url}/og.png`;
 
     return {
       meta: [

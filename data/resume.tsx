@@ -304,9 +304,26 @@ export const DATA = {
   ],
   projects: [
     {
+      title: "grokbots.sh",
+      href: "https://grokbots.sh",
+      dates: "Sep 2026 - Oct 2026",
+      active: true,
+      description:
+        "An open leaderboard of public Grok Bots, with full-text search and creator pages. Now a read-only archive.",
+      technologies: ["Cloudflare Workers", "D1", "Hono"],
+      links: [
+        {
+          type: "Website",
+          href: "https://grokbots.sh",
+        },
+      ],
+      image: "/projects/grokbots.png",
+      video: "",
+    },
+    {
       title: "MafiaBench",
       href: "https://mafiabench.ai",
-      dates: "July 2026 - July 2026",
+      dates: "Jul 2026",
       active: true,
       description:
         "Frontier AI models play Mafia — a benchmark measuring how well LLMs deceive and detect deception.",
@@ -323,7 +340,7 @@ export const DATA = {
     {
       title: "Polymarket Bot",
       href: undefined,
-      dates: "December 2025 - December 2025",
+      dates: "Dec 2025",
       active: true,
       description: "Arbitrage bot for Polymarket crypto markets.",
       technologies: ["Bun", "Polymarket API", "OpenTUI"],
@@ -351,7 +368,7 @@ export const DATA = {
     {
       title: "Solana Vanity Generator",
       href: "https://www.solanavanityaddress.com/",
-      dates: "March 2025 - March 2025",
+      dates: "Mar 2025",
       active: true,
       description: "A tool for generating Solana vanity addresses.",
       technologies: ["Next.js", "Python", "OpenCL"],
@@ -367,7 +384,7 @@ export const DATA = {
     {
       title: "daos.gg",
       href: "https://daos.gg",
-      dates: "Dec 2024 - Dec 2024",
+      dates: "Dec 2024",
       active: true,
       description: "Visualizing the data trenches of daos fun.",
       technologies: ["Typescript", "Go", "PostgreSQL"],

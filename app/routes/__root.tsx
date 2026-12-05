@@ -39,6 +39,13 @@ export const Route = createRootRoute({
       { property: "og:site_name", content: DATA.name },
       { property: "og:locale", content: "en_US" },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: `${DATA.url}/og.png` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content: `${DATA.name.toLowerCase()}, software engineer, currently building verifiable systems`,
+      },
       { name: "robots", content: "index, follow" },
       {
         name: "googlebot",
@@ -47,6 +54,7 @@ export const Route = createRootRoute({
       },
       { name: "twitter:title", content: DATA.name },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: `${DATA.url}/og.png` },
     ],
     links: [
       ...fontPreloads,
