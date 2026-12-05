@@ -9,7 +9,13 @@ import { TypedPrompt } from "@/components/typed-prompt";
 import { useData } from "@/data/use-data";
 import { count } from "@/lib/utils";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 export const Route = createFileRoute("/")({
   component: Page,
@@ -112,6 +118,19 @@ function Page() {
     introPlayed = true;
   }, []);
   const [contactRef, contactStage] = usePrintOnView();
+  // The broader-experience logos load once the page has, so they stay out of
+  // the HTML and the entry bundle and don't compete with the first paint.
+  // Each item already holds its logo's space, so nothing shifts.
+  const [skillIcons, setSkillIcons] = useState<Record<string, ReactNode>>();
+  useEffect(() => {
+    const load = () =>
+      import("@/components/skill-icons").then((module) =>
+        setSkillIcons(module.SKILL_ICONS)
+      );
+    if (document.readyState === "complete") load();
+    else window.addEventListener("load", load, { once: true });
+    return () => window.removeEventListener("load", load);
+  }, []);
 
   return (
     <main id="top" className="scroll-mt-12">
@@ -220,9 +239,21 @@ function Page() {
                       <h3 className="font-mono text-xs text-faint">
                         {group.name.toLowerCase()}/
                       </h3>
-                      <ul className="space-y-1 font-mono text-xs text-muted-foreground">
+                      {/* Each item's padding holds its logo's space (14px
+                          and an 8px gap), so the HTML carries no empty slots. */}
+                      <ul className="space-y-1 font-mono text-xs text-muted-foreground *:relative *:pl-[22px]">
                         {group.skills.map((skill) => (
-                          <li key={skill.name}>{skill.name.toLowerCase()}</li>
+                          <li key={skill.name}>
+                            {skillIcons && (
+                              <span
+                                aria-hidden
+                                className="absolute inset-y-0 left-0 my-auto flex size-3.5 [&_svg]:size-full"
+                              >
+                                {skillIcons[skill.name]}
+                              </span>
+                            )}
+                            {skill.name.toLowerCase()}
+                          </li>
                         ))}
                       </ul>
                     </div>
