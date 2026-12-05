@@ -312,7 +312,8 @@ export function HexGlobe({ className = "" }: { className?: string }) {
       yaw += dx * 0.009;
       // Tilting stiffens toward the poles instead of stopping dead there.
       // Squared, so the middle of the range still moves freely.
-      const room = Math.sign(dy) === Math.sign(tilt) ? 1 - (tilt / MAX_TILT) ** 2 : 1;
+      const room =
+        Math.sign(dy) === Math.sign(tilt) ? 1 - (tilt / MAX_TILT) ** 2 : 1;
       tilt = Math.max(-MAX_TILT, Math.min(MAX_TILT, tilt + dy * 0.006 * room));
       // Average over recent moves so one jittery event can't set the fling.
       const instant = (dx * 0.009) / dt;

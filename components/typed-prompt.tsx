@@ -43,7 +43,8 @@ export function TypedPrompt({ phrases }: { phrases: readonly string[] }) {
   }, [phrases]);
 
   const longest = phrases.reduce((a, b) => (b.length > a.length ? b : a), "");
-  const cursor = "ml-0.5 inline-block h-[1.15em] w-[0.55em] translate-y-[0.2em]";
+  const cursor =
+    "ml-0.5 inline-block h-[1.15em] w-[0.55em] translate-y-[0.2em]";
 
   // A phrase too long for the line wraps. The longest phrase sits invisibly
   // in the same cell, so the prompt keeps its height while phrases change

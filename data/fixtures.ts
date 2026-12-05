@@ -279,9 +279,7 @@ function build(): Partial<Record<string, Fixture>> {
         active: true,
         description: "This site, v2: a monochrome terminal.",
         technologies: ["TanStack Start", "Cloudflare Workers"],
-        links: [
-          { type: "Source", href: "https://example.com/portfolio/src" },
-        ],
+        links: [{ type: "Source", href: "https://example.com/portfolio/src" }],
         image: "/projects/modality.png",
         video: "/projects/portfolio-demo.mp4",
       },
@@ -361,7 +359,12 @@ function build(): Partial<Record<string, Fixture>> {
       ...DATA,
       prompts: DATA.prompts.slice(0, 1),
       skills: DATA.skills.slice(0, 1),
-      skillGroups: [{ ...DATA.skillGroups[0], skills: DATA.skillGroups[0].skills.slice(0, 1) }],
+      skillGroups: [
+        {
+          ...DATA.skillGroups[0],
+          skills: DATA.skillGroups[0].skills.slice(0, 1),
+        },
+      ],
       blog: DATA.blog.slice(0, 1),
       work: DATA.work.slice(0, 1),
       education: DATA.education.slice(0, 1),
@@ -375,8 +378,14 @@ function build(): Partial<Record<string, Fixture>> {
   const huge: Fixture = {
     resume: {
       ...DATA,
-      blog: many(DATA.blog, HUGE, (blog, i) => ({ ...blog, slug: `${blog.slug}-${i}` })),
-      work: many(DATA.work, 40, (work, i) => ({ ...work, company: `${work.company} ${i + 1}` })),
+      blog: many(DATA.blog, HUGE, (blog, i) => ({
+        ...blog,
+        slug: `${blog.slug}-${i}`,
+      })),
+      work: many(DATA.work, 40, (work, i) => ({
+        ...work,
+        company: `${work.company} ${i + 1}`,
+      })),
       projects: many(DATA.projects, HUGE, (project, i) => ({
         ...project,
         title: `${project.title} ${i + 1}`,
