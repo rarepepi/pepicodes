@@ -1,5 +1,7 @@
 import { ProjectCard } from "@/components/project-card";
 import { DATA } from "@/data/resume";
+import { useData } from "@/data/use-data";
+import { count } from "@/lib/utils";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/projects")({
@@ -17,11 +19,13 @@ export const Route = createFileRoute("/projects")({
 });
 
 function ProjectsPage() {
+  const DATA = useData();
+
   return (
     <main className="mx-auto w-full max-w-5xl px-5 pb-20 pt-8 sm:px-8 sm:pt-12">
       <Link
         to="/"
-        className="rounded-sm font-mono text-[13px] text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+        className="rounded-sm font-mono text-[13px] text-muted-foreground transition-colors duration-150 hover:text-foreground active:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
       >
         ← cd ~
       </Link>
@@ -39,7 +43,11 @@ function ProjectsPage() {
             crypto, infrastructure, and consumer products.
           </p>
           <p className="shrink-0 font-mono text-xs text-faint">
-            {DATA.projects.length} projects &amp; contributions
+            {count(
+              DATA.projects.length,
+              "project & contribution",
+              "projects & contributions"
+            )}
           </p>
         </div>
       </header>
@@ -51,7 +59,7 @@ function ProjectsPage() {
         {DATA.projects.map((project, index) => (
           <ProjectCard
             href={project.href}
-            key={project.title}
+            key={`${project.title}-${project.dates}`}
             title={project.title}
             description={project.description}
             dates={project.dates}

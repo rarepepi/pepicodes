@@ -6,6 +6,8 @@ import {
   contributionsForYear,
   parseContributionData,
 } from "@/lib/github-contributions";
+import { useFixture } from "@/data/use-data";
+import { count } from "@/lib/utils";
 import { reducedMotion } from "@/lib/ascii";
 import {
   type CSSProperties,
@@ -76,8 +78,9 @@ function Decode({ text, stage }: { text: string; stage: Stage }) {
 }
 
 export function GitHubContributions() {
-  const [data, setData] = useState<ContributionData | null | undefined>(
-    () => cache
+  const fixture = useFixture();
+  const [data, setData] = useState<ContributionData | null | undefined>(() =>
+    fixture ? undefined : cache
   );
   const cardRef = useRef<HTMLDivElement>(null);
   const [print] = useState(() => !printed);
@@ -104,6 +107,14 @@ export function GitHubContributions() {
   }, [stage]);
 
   useEffect(() => {
+    // Dev only: a ?data= fixture stands in for the API's answer.
+    if (fixture) {
+      const timer = setTimeout(() => setData(fixture.contributions), 400);
+      return () => {
+        clearTimeout(timer);
+        setData(cache);
+      };
+    }
     if (cache) return;
     const controller = new AbortController();
 
@@ -124,13 +135,15 @@ export function GitHubContributions() {
       });
 
     return () => controller.abort();
-  }, []);
+  }, [fixture]);
 
   const header = (total: string, summary: string) => (
     <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 font-mono">
       <p className="text-sm">
         <Decode text={total} stage={stage} />{" "}
-        <span className="text-muted-foreground">public contributions</span>
+        <span className="text-muted-foreground">
+          public {total === "1" ? "contribution" : "contributions"}
+        </span>
       </p>
       <p className="text-xs text-muted-foreground">
         <Decode text={summary} stage={stage} />
@@ -148,29 +161,27 @@ export function GitHubContributions() {
     </div>
   );
 
-  // Same shape and height as the loaded card, so nothing below it moves when
-  // the data lands.
-  if (data === undefined) {
+  // Loading and failing keep the loaded card's shape and height, so nothing
+  // below it moves when the answer lands.
+  if (!data) {
     return (
       <div ref={cardRef} className={CARD}>
         <div aria-hidden>{header("00,000", "0 chapters · 00 years")}</div>
         <p className="h-[30rem] font-mono text-xs text-faint">
-          fetching contributions…
+          {data === null ? (
+            <a
+              href={`https://github.com/${USERNAME}`}
+              target="_blank"
+              className="rounded-sm text-muted-foreground transition-colors duration-150 hover:text-foreground active:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            >
+              Contribution history is taking a break. View it on GitHub ↗
+            </a>
+          ) : (
+            "fetching contributions…"
+          )}
         </p>
         {legend}
       </div>
-    );
-  }
-
-  if (data === null) {
-    return (
-      <a
-        href={`https://github.com/${USERNAME}`}
-        target="_blank"
-        className="block rounded-sm border bg-card/40 p-4 font-mono text-xs text-muted-foreground hover:text-foreground"
-      >
-        Contribution history is taking a break. View it on GitHub ↗
-      </a>
     );
   }
 
@@ -205,12 +216,12 @@ export function GitHubContributions() {
     <div ref={cardRef} className={`${CARD} lawn-${stage}`}>
       {header(
         total.toLocaleString(),
-        `${eras.length} chapters · ${years.length} years`
+        `${count(eras.length, "chapter")} · ${count(years.length, "year")}`
       )}
 
       <div
         tabIndex={0}
-        aria-label={`${total.toLocaleString()} GitHub contributions from ${years.at(-1)} through ${years[0]}`}
+        aria-label={`${count(total, "GitHub contribution")} from ${years.at(-1)} through ${years[0]}`}
         className="max-h-[30rem] overflow-y-auto overscroll-contain pr-2 [scrollbar-gutter:stable] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <div>
@@ -235,7 +246,7 @@ export function GitHubContributions() {
                       {era.name.toLowerCase()}
                     </h3>
                     <p className="mt-1 font-mono text-xs text-muted-foreground">
-                      {eraTotal.toLocaleString()} contributions
+                      {count(eraTotal, "contribution")}
                     </p>
                   </div>
                 </div>
@@ -281,7 +292,7 @@ export function GitHubContributions() {
                             {days.map((day, index) => (
                               <span
                                 key={day.date}
-                                title={`${day.date}: ${day.count} contributions`}
+                                title={`${day.date}: ${count(day.count, "contribution")}`}
                                 className={`aspect-square w-full rounded-full ${LEVELS[day.level]}`}
                                 style={
                                   index === 0

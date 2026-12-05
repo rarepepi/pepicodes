@@ -52,7 +52,7 @@ function Blog() {
       />
       <Link
         to="/blog"
-        className="rounded-sm font-mono text-[13px] text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+        className="rounded-sm font-mono text-[13px] text-muted-foreground transition-colors duration-150 hover:text-foreground active:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
       >
         ← cd ../writing
       </Link>
@@ -104,7 +104,7 @@ function Blog() {
       <footer className="border-t border-dashed pt-8">
         <Link
           to="/blog"
-          className="rounded-sm font-mono text-[13px] text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          className="rounded-sm font-mono text-[13px] text-muted-foreground transition-colors duration-150 hover:text-foreground active:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
         >
           ← back to all writing
         </Link>

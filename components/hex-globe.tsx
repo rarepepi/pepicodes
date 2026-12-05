@@ -33,6 +33,7 @@ const ORBIT_SPEED = 0.45; // rad/s
 // Drag release: the fling speed is capped, and a pointer that rested this
 // long before letting go doesn't fling at all.
 const MAX_FLING = 6; // rad/s
+const MAX_TILT = 1.1; // rad
 const FLING_WINDOW_MS = 80;
 // On first load the globe assembles from the core outward while spinning up
 // fast, then settles to SPIN.
@@ -98,7 +99,7 @@ export function HexGlobe({ className = "" }: { className?: string }) {
     let boot = intro ? 0 : 1;
     let bootStart = 0;
     let pingFrom = 0;
-    const drag = { active: false, x: 0, y: 0, time: 0 };
+    const drag = { active: false, pointer: 0, x: 0, y: 0, time: 0 };
 
     const draw = (t: number) => {
       if (!ctx) return;
@@ -291,8 +292,12 @@ export function HexGlobe({ className = "" }: { className?: string }) {
     };
 
     const onDown = (event: PointerEvent) => {
+      // One finger drives the drag. A second one landing mid-drag would
+      // otherwise jump the globe to wherever it touched.
+      if (drag.active) return;
       // Grabbing the globe stops it.
       drag.active = true;
+      drag.pointer = event.pointerId;
       velocity = 0;
       drag.x = event.clientX;
       drag.y = event.clientY;
@@ -300,12 +305,15 @@ export function HexGlobe({ className = "" }: { className?: string }) {
       canvas.setPointerCapture(event.pointerId);
     };
     const onMove = (event: PointerEvent) => {
-      if (!drag.active) return;
+      if (!drag.active || event.pointerId !== drag.pointer) return;
       const dx = event.clientX - drag.x;
       const dy = event.clientY - drag.y;
       const dt = Math.max(1, event.timeStamp - drag.time) / 1000;
       yaw += dx * 0.009;
-      tilt = Math.max(-1.1, Math.min(1.1, tilt + dy * 0.006));
+      // Tilting stiffens toward the poles instead of stopping dead there.
+      // Squared, so the middle of the range still moves freely.
+      const room = Math.sign(dy) === Math.sign(tilt) ? 1 - (tilt / MAX_TILT) ** 2 : 1;
+      tilt = Math.max(-MAX_TILT, Math.min(MAX_TILT, tilt + dy * 0.006 * room));
       // Average over recent moves so one jittery event can't set the fling.
       const instant = (dx * 0.009) / dt;
       velocity += (instant - velocity) * 0.5;
@@ -315,6 +323,7 @@ export function HexGlobe({ className = "" }: { className?: string }) {
       draw(last);
     };
     const onUp = (event: PointerEvent) => {
+      if (!drag.active || event.pointerId !== drag.pointer) return;
       drag.active = false;
       velocity = Math.max(-MAX_FLING, Math.min(MAX_FLING, velocity));
       if (still || event.timeStamp - drag.time > FLING_WINDOW_MS) velocity = 0;

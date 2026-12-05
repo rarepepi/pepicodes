@@ -6,7 +6,8 @@ import { LocalTime } from "@/components/local-time";
 import { ProjectCard } from "@/components/project-card";
 import { ResumeCard } from "@/components/resume-card";
 import { TypedPrompt } from "@/components/typed-prompt";
-import { DATA } from "@/data/resume";
+import { useData } from "@/data/use-data";
+import { count } from "@/lib/utils";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import Markdown from "react-markdown";
@@ -18,9 +19,9 @@ export const Route = createFileRoute("/")({
 const BUTTON =
   "press inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-sm border px-3.5 font-mono text-[13px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring";
 const PRIMARY_BUTTON = `${BUTTON} border-foreground/25 bg-muted hover:bg-foreground hover:text-background`;
-const GHOST_BUTTON = `${BUTTON} bg-background/60 text-muted-foreground hover:border-foreground/25 hover:text-foreground`;
+const GHOST_BUTTON = `${BUTTON} bg-background/60 text-muted-foreground hover:border-foreground/25 active:border-foreground/25 hover:text-foreground active:text-foreground`;
 const TEXT_LINK =
-  "rounded-sm transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring";
+  "rounded-sm transition-colors duration-150 hover:text-foreground active:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring";
 
 function SectionHeading({
   index,
@@ -63,14 +64,6 @@ function boot(delay: number, rise: number) {
   } as CSSProperties;
 }
 
-const CONTACT = [
-  ...Object.values(DATA.contact.social).map((social) => ({
-    label: social.name.toLowerCase(),
-    href: social.url,
-  })),
-  { label: "résumé", href: "/resume.pdf" },
-];
-
 function line(index: number) {
   return { "--line": index } as CSSProperties;
 }
@@ -106,6 +99,15 @@ function usePrintOnView() {
 }
 
 function Page() {
+  const DATA = useData();
+  const CONTACT = [
+    ...Object.values(DATA.contact.social).map((social) => ({
+      label: social.name.toLowerCase(),
+      href: social.url,
+    })),
+    { label: "résumé", href: "/resume.pdf" },
+  ];
+  const current = DATA.work.at(0);
   const [intro] = useState(() => !introPlayed);
   useEffect(() => {
     introPlayed = true;
@@ -116,12 +118,12 @@ function Page() {
     <main id="top" className="scroll-mt-12">
       <section id="hero" className="relative overflow-hidden border-b">
         <AsciiField className="absolute inset-0 size-full [mask-image:linear-gradient(to_bottom,black_55%,transparent)]" />
-        <div className="relative mx-auto grid max-w-5xl items-center gap-12 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="relative mx-auto grid max-w-5xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <div className="space-y-7">
             <p className="font-mono text-xs text-muted-foreground">
               <span className="text-faint">~</span> whoami
             </p>
-            <h1 className="text-5xl font-semibold tracking-[-0.045em] sm:text-7xl">
+            <h1 className="text-5xl font-semibold tracking-[-0.045em] [overflow-wrap:anywhere] sm:text-7xl">
               {DATA.name.toLowerCase()}
             </h1>
             <p className="sr-only">{DATA.description}</p>
@@ -167,17 +169,21 @@ function Page() {
               <dd>
                 <LocalTime />
               </dd>
-              <dt className="text-faint">currently</dt>
-              <dd>
-                {DATA.work[0].title.toLowerCase()} @{" "}
-                <a
-                  href={DATA.work[0].href}
-                  target="_blank"
-                  className={`underline decoration-border underline-offset-4 ${TEXT_LINK}`}
-                >
-                  {DATA.work[0].company}
-                </a>
-              </dd>
+              {current && (
+                <>
+                  <dt className="text-faint">currently</dt>
+                  <dd>
+                    {current.title.toLowerCase()} @{" "}
+                    <a
+                      href={current.href}
+                      target="_blank"
+                      className={`underline decoration-border underline-offset-4 ${TEXT_LINK}`}
+                    >
+                      {current.company}
+                    </a>
+                  </dd>
+                </>
+              )}
             </dl>
           </div>
         </div>
@@ -206,7 +212,7 @@ function Page() {
                 </ul>
               </div>
               <details className="experience-details">
-                <summary className="w-fit cursor-pointer font-mono text-xs text-muted-foreground transition-colors duration-150 hover:text-foreground">
+                <summary className="w-fit cursor-pointer font-mono text-xs text-muted-foreground transition-colors duration-150 hover:text-foreground active:text-foreground">
                   ls ./broader-experience
                 </summary>
                 <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -228,10 +234,10 @@ function Page() {
             <figure className="group h-fit overflow-hidden rounded-sm border bg-card">
               <figcaption className="flex items-center justify-between border-b px-3 py-1.5 font-mono text-[11px] text-faint">
                 ~/me.jpeg
-                <span className="hidden [@media(hover:hover)]:inline">
+                <span className="hidden [@media(hover:hover)_and_(pointer:fine)]:inline">
                   hover
                 </span>
-                <span className="[@media(hover:hover)]:hidden">hold</span>
+                <span className="[@media(hover:hover)_and_(pointer:fine)]:hidden">hold</span>
               </figcaption>
               <AsciiImage
                 src={DATA.avatarUrl}
@@ -247,7 +253,7 @@ function Page() {
           <div className="divide-y divide-dashed">
             {DATA.work.map((work) => (
               <ResumeCard
-                key={work.company}
+                key={`${work.company}-${work.start}`}
                 logoUrl={work.logoUrl}
                 altText={work.company}
                 title={work.company}
@@ -302,7 +308,7 @@ function Page() {
             {DATA.projects.slice(0, 6).map((project) => (
               <ProjectCard
                 href={project.href}
-                key={project.title}
+                key={`${project.title}-${project.dates}`}
                 title={project.title}
                 description={project.description}
                 dates={project.dates}
@@ -317,7 +323,7 @@ function Page() {
             to="/projects"
             className={`ml-auto flex w-fit font-mono text-[13px] text-muted-foreground ${TEXT_LINK}`}
           >
-            all {DATA.projects.length} projects →
+            all {count(DATA.projects.length, "project")} →
           </Link>
         </section>
 
@@ -334,12 +340,12 @@ function Page() {
                   <time className="font-mono text-xs text-faint">
                     {blog.publishedAt}
                   </time>
-                  <span className="text-pretty font-medium decoration-border underline-offset-4 group-hover:underline">
+                  <span className="text-pretty font-medium decoration-border underline-offset-4 [overflow-wrap:anywhere] group-hover:underline group-active:underline">
                     {blog.title}
                   </span>
                   <span
                     aria-hidden
-                    className="hidden font-mono text-sm text-faint transition-[color,transform] duration-150 group-hover:translate-x-0.5 group-hover:text-foreground sm:block"
+                    className="hidden font-mono text-sm text-faint transition-[color,transform] duration-150 [transition-timing-function:ease,var(--ease-out)] group-hover:translate-x-0.5 group-hover:text-foreground group-active:text-foreground sm:block"
                   >
                     →
                   </span>
@@ -380,7 +386,10 @@ function Page() {
                     <dt className="tty-line text-faint" style={line(index + 2)}>
                       {row.label}
                     </dt>
-                    <dd className="tty-line truncate" style={line(index + 2)}>
+                    <dd
+                      className="tty-line [overflow-wrap:anywhere]"
+                      style={line(index + 2)}
+                    >
                       <a
                         href={row.href}
                         target={
@@ -408,7 +417,7 @@ function Page() {
       </div>
 
       <footer className="border-t">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-6 font-mono text-xs text-faint sm:px-8">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-5 py-6 font-mono text-xs text-faint sm:px-8">
           <p>
             © {new Date().getFullYear()} {DATA.name.toLowerCase()}
           </p>

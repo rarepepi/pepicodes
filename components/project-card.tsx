@@ -54,22 +54,23 @@ export function ProjectCard({
   ) : null;
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-sm border bg-card/40 transition-colors duration-200 hover:border-foreground/25">
-      {href ? (
-        <a
-          href={href}
-          aria-label={title}
-          tabIndex={-1}
-          className={`block border-b ${className}`}
-        >
-          {media}
-        </a>
-      ) : (
-        <div className={`border-b ${className}`}>{media}</div>
-      )}
+    <article className="group flex h-full flex-col overflow-hidden rounded-sm border bg-card/40 transition-colors duration-200 hover:border-foreground/25 active:border-foreground/25">
+      {media &&
+        (href ? (
+          <a
+            href={href}
+            aria-label={title}
+            tabIndex={-1}
+            className={`block border-b ${className}`}
+          >
+            {media}
+          </a>
+        ) : (
+          <div className={`border-b ${className}`}>{media}</div>
+        ))}
       <div className="flex flex-1 flex-col gap-2 p-4">
         <div className="space-y-0.5">
-          <h3 className="font-mono text-sm font-semibold">
+          <h3 className="font-mono text-sm font-semibold [overflow-wrap:anywhere]">
             {href ? (
               <a href={href} className={FOCUS}>
                 {title}
@@ -79,13 +80,14 @@ export function ProjectCard({
             )}
           </h3>
           <time className="block font-mono text-[11px] text-faint">
-            {dates}
+            {/* "March 2025 - March 2025" reads as "March 2025". */}
+            {dates.replace(/^(.+) - \1$/, "$1")}
           </time>
         </div>
         <div className="hidden text-xs underline print:visible">
           {link?.replace("https://", "").replace("www.", "").replace("/", "")}
         </div>
-        <Markdown className="prose max-w-full text-pretty text-xs leading-5 text-muted-foreground dark:prose-invert">
+        <Markdown className="prose max-w-full text-pretty text-xs leading-5 text-muted-foreground [overflow-wrap:anywhere] dark:prose-invert">
           {description}
         </Markdown>
         <div className="mt-auto space-y-3 pt-2">
@@ -108,7 +110,7 @@ export function ProjectCard({
                   key={link.href}
                   href={link.href}
                   target="_blank"
-                  className={`text-muted-foreground transition-colors duration-150 hover:text-foreground ${FOCUS}`}
+                  className={`text-muted-foreground transition-colors duration-150 hover:text-foreground active:text-foreground ${FOCUS}`}
                 >
                   {link.type.toLowerCase()} <span aria-hidden>↗</span>
                 </a>

@@ -1,5 +1,6 @@
 import { getBlogPosts } from "@/data/blog";
 import { DATA } from "@/data/resume";
+import { useFixture } from "@/data/use-data";
 import { formatDate } from "@/lib/utils";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
@@ -24,13 +25,14 @@ export const Route = createFileRoute("/blog/")({
 });
 
 function BlogPage() {
-  const posts = Route.useLoaderData();
+  const loaded = Route.useLoaderData();
+  const posts = useFixture()?.posts ?? loaded;
 
   return (
     <main className="mx-auto w-full max-w-4xl px-5 pb-20 pt-8 sm:px-8 sm:pt-12">
       <Link
         to="/"
-        className="rounded-sm font-mono text-[13px] text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+        className="rounded-sm font-mono text-[13px] text-muted-foreground transition-colors duration-150 hover:text-foreground active:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
       >
         ← cd ~
       </Link>
@@ -54,7 +56,7 @@ function BlogPage() {
             key={post.slug}
             to="/blog/$slug"
             params={{ slug: post.slug }}
-            className="group grid gap-3 py-7 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring sm:grid-cols-[8.5rem_minmax(0,1fr)_1.25rem] sm:gap-6 sm:py-9"
+            className="group grid grid-cols-[minmax(0,1fr)] gap-3 py-7 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring sm:grid-cols-[8.5rem_minmax(0,1fr)_1.25rem] sm:gap-6 sm:py-9"
           >
             <time
               dateTime={post.metadata.publishedAt}
@@ -63,16 +65,18 @@ function BlogPage() {
               {formatDate(post.metadata.publishedAt)}
             </time>
             <div>
-              <h2 className="text-balance text-xl font-semibold leading-snug tracking-[-0.025em] text-foreground decoration-border underline-offset-4 group-hover:underline sm:text-2xl">
+              <h2 className="text-balance text-xl font-semibold leading-snug tracking-[-0.025em] text-foreground decoration-border underline-offset-4 [overflow-wrap:anywhere] group-hover:underline group-active:underline sm:text-2xl">
                 {post.metadata.title}
               </h2>
-              <p className="mt-3 line-clamp-2 text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
-                {post.metadata.summary}
-              </p>
+              {post.metadata.summary && (
+                <p className="mt-3 line-clamp-2 text-sm leading-6 text-muted-foreground [overflow-wrap:anywhere] sm:text-base sm:leading-7">
+                  {post.metadata.summary}
+                </p>
+              )}
             </div>
             <span
               aria-hidden
-              className="hidden font-mono text-faint transition-[color,transform] duration-150 group-hover:translate-x-0.5 group-hover:text-foreground sm:block"
+              className="hidden font-mono text-faint transition-[color,transform] duration-150 [transition-timing-function:ease,var(--ease-out)] group-hover:translate-x-0.5 group-hover:text-foreground group-active:text-foreground sm:block"
             >
               →
             </span>

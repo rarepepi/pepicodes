@@ -1,14 +1,35 @@
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/jetbrains-mono";
 
+/* Local fonts scaled to the web fonts' metrics, so text keeps its line breaks
+   and height when the web fonts swap in. Generated from the font files with
+   @capsizecss/metrics. */
+@font-face {
+  font-family: "Inter Variable Fallback";
+  src: local("Arial"), local("ArialMT");
+  ascent-override: 90.4365%;
+  descent-override: 22.518%;
+  line-gap-override: 0%;
+  size-adjust: 107.1194%;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Variable Fallback";
+  src: local("Courier New"), local("CourierNewPSMT");
+  ascent-override: 102.0166%;
+  descent-override: 30.0049%;
+  line-gap-override: 0%;
+  size-adjust: 99.9837%;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --font-sans: "Inter Variable";
-    --font-mono: "JetBrains Mono Variable";
+    --font-sans: "Inter Variable", "Inter Variable Fallback";
+    --font-mono: "JetBrains Mono Variable", "JetBrains Mono Variable Fallback";
 
     --background: 0 0% 98%;
     --foreground: 0 0% 7%;
@@ -42,6 +63,28 @@
   }
   html {
     scroll-behavior: smooth;
+    /* No gray flash on tap. Links and buttons show their own press state. */
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Keyboard focus jumps. Smooth scrolling would also animate every Tab to
+     an off-screen link and every anchor opened with Enter, so it is kept for
+     clicks and taps. */
+  html:has(:focus-visible) {
+    scroll-behavior: auto;
+  }
+  /* Taps fire at once instead of waiting to see if they are a double-tap
+     zoom. Pinch zoom still works. */
+  a,
+  button,
+  summary {
+    touch-action: manipulation;
+  }
+  /* Holding a control doesn't select its label. Links stay selectable and
+     keep their long-press menu. */
+  button,
+  summary {
+    user-select: none;
+    -webkit-user-select: none;
   }
   body {
     @apply bg-background text-foreground;
@@ -195,6 +238,11 @@
   to {
     clip-path: inset(0);
   }
+}
+
+/* Blog post links: pressing one fills its underline, as hovering does. */
+.prose a:active {
+  text-decoration-color: currentColor;
 }
 
 h3 code {

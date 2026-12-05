@@ -42,15 +42,27 @@ export function TypedPrompt({ phrases }: { phrases: readonly string[] }) {
     return () => clearTimeout(timer);
   }, [phrases]);
 
+  const longest = phrases.reduce((a, b) => (b.length > a.length ? b : a), "");
+  const cursor = "ml-0.5 inline-block h-[1.15em] w-[0.55em] translate-y-[0.2em]";
+
+  // A phrase too long for the line wraps. The longest phrase sits invisibly
+  // in the same cell, so the prompt keeps its height while phrases change
+  // and the buttons below never move.
   return (
     <p
       aria-hidden
-      className="whitespace-nowrap font-mono text-sm min-[360px]:text-base sm:text-lg"
+      className="grid font-mono text-sm [overflow-wrap:anywhere] min-[360px]:text-base sm:text-lg"
     >
-      <span className="text-faint">$</span> {text}
-      <span
-        className={`ml-0.5 inline-block h-[1.15em] w-[0.55em] translate-y-[0.2em] bg-foreground ${typing ? "" : "animate-blink motion-reduce:animate-none"}`}
-      />
+      <span className="invisible col-start-1 row-start-1">
+        $ {longest}
+        <span className={cursor} />
+      </span>
+      <span className="col-start-1 row-start-1">
+        <span className="text-faint">$</span> {text}
+        <span
+          className={`${cursor} bg-foreground ${typing ? "" : "animate-blink motion-reduce:animate-none"}`}
+        />
+      </span>
     </p>
   );
 }

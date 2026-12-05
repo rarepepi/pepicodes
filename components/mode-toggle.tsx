@@ -22,8 +22,14 @@ export function ModeToggle({ className = "" }: { className?: string }) {
       onClick={toggle}
     >
       <span className="size-2 rounded-full border border-current dark:bg-current" />
-      <span className="hidden dark:inline">dark</span>
-      <span className="dark:hidden">light</span>
+      {/* Both labels share one cell, so the button keeps the wider one's
+          width and the links beside it don't move on toggle. */}
+      <span className="inline-grid">
+        <span className="invisible col-start-1 row-start-1 dark:visible">
+          dark
+        </span>
+        <span className="col-start-1 row-start-1 dark:invisible">light</span>
+      </span>
     </button>
   );
 }

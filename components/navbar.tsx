@@ -1,25 +1,26 @@
 import { ModeToggle } from "./mode-toggle";
-import { DATA } from "../data/resume";
+import { useData } from "../data/use-data";
 import { Link } from "@tanstack/react-router";
 
 const LINK =
-  "rounded-sm text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring data-[status=active]:text-foreground";
+  "rounded-sm text-muted-foreground transition-colors duration-150 hover:text-foreground active:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring data-[status=active]:text-foreground";
 
 function Divider() {
   return <span className="hidden h-4 w-px bg-border sm:block" />;
 }
 
 export default function Navbar() {
+  const DATA = useData();
   return (
     <header className="sticky top-0 z-30 border-b bg-background/80 backdrop-blur">
-      <nav className="mx-auto flex h-12 max-w-5xl items-center justify-between gap-4 px-5 font-mono text-[13px] sm:px-8">
+      <nav className="mx-auto flex min-h-12 max-w-5xl flex-wrap items-center justify-between gap-x-4 px-5 font-mono text-[13px] sm:px-8">
         <Link
           to="/"
           className="rounded-sm font-semibold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
         >
           pepi<span className="text-faint">.codes</span>
         </Link>
-        <div className="flex items-center gap-4 sm:gap-5">
+        <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-5">
           {DATA.navbar.map((item) => (
             <Link key={item.href} to={item.href} className={LINK}>
               {item.label}

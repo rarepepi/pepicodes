@@ -191,6 +191,11 @@ export function AsciiImage({
       viewObserver.observe(canvas);
     });
     image.addEventListener("load", tryRender);
+    // A photo that fails to load (even before hydration) is hidden, so the
+    // wipe shows an empty frame instead of a broken-image icon.
+    const fail = () => (image.hidden = true);
+    if (image.complete && !image.naturalWidth) fail();
+    image.addEventListener("error", fail);
     const stopTheme = onThemeChange(() => {
       color = themeColor("foreground");
       draw();
@@ -207,6 +212,7 @@ export function AsciiImage({
       wrapper.removeEventListener("contextmenu", swallow);
       wrapper.removeEventListener("click", swallow);
       image.removeEventListener("load", tryRender);
+      image.removeEventListener("error", fail);
       stopTheme();
       cancelAnimationFrame(raf);
     };

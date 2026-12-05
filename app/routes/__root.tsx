@@ -1,5 +1,6 @@
+import { DataToggle } from "@/components/data-toggle";
 import Navbar from "@/components/navbar";
-import { ThemeProvider } from "@/components/theme-provider";
+import { THEME_COLORS, ThemeProvider } from "@/components/theme-provider";
 import { DATA } from "@/data/resume";
 import {
   HeadContent,
@@ -8,14 +9,28 @@ import {
   createRootRoute,
   useLocation,
 } from "@tanstack/react-router";
+import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import monoLatin from "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url";
 import type { CSSProperties } from "react";
 import appCss from "../globals.css?url";
+
+// Both fonts are on every page, so they load alongside the stylesheet instead
+// of after it, and most visits never show the fallback.
+const fontPreloads = [interLatin, monoLatin].map((href) => ({
+  rel: "preload",
+  as: "font",
+  type: "font/woff2",
+  href,
+  crossOrigin: "anonymous" as const,
+}));
 
 export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      // The dark theme is the default; ThemeProvider updates it on toggle.
+      { name: "theme-color", content: THEME_COLORS.dark },
       { title: DATA.name },
       { name: "description", content: DATA.description },
       { property: "og:title", content: DATA.name },
@@ -34,6 +49,7 @@ export const Route = createRootRoute({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      ...fontPreloads,
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico" },
     ],
@@ -55,7 +71,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body className="min-h-screen overflow-x-hidden bg-background font-sans antialiased">
+      <body className="min-h-svh overflow-x-hidden bg-background font-sans antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
@@ -63,6 +79,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         >
           <Navbar />
           {children}
+          {import.meta.env.DEV && <DataToggle />}
         </ThemeProvider>
         <Scripts />
       </body>
@@ -79,7 +96,7 @@ function NotFound() {
     <main className="mx-auto w-full max-w-5xl px-5 pb-20 pt-8 sm:px-8 sm:pt-12">
       <Link
         to="/"
-        className="rounded-sm font-mono text-[13px] text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+        className="rounded-sm font-mono text-[13px] text-muted-foreground transition-colors duration-150 hover:text-foreground active:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
       >
         ← cd ~
       </Link>
