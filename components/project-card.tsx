@@ -1,5 +1,4 @@
 import { AsciiImage } from "./ascii-image";
-import Markdown from "react-markdown";
 
 interface Props {
   title: string;
@@ -12,7 +11,6 @@ interface Props {
   video?: string;
   priority?: boolean;
   links?: readonly {
-    icon: React.ReactNode;
     type: string;
     href: string;
   }[];
@@ -21,6 +19,13 @@ interface Props {
 
 const FOCUS =
   "rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring";
+
+// The build writes an AVIF copy next to each public/projects/*.png (see
+// shrinkImages in vite.config.ts). The dev server has none.
+function avifCopy(image: string) {
+  if (import.meta.env.DEV || !/^\/projects\/[^/]+\.png$/.test(image)) return;
+  return image.replace(/\.png$/, ".avif");
+}
 
 export function ProjectCard({
   title,
@@ -47,6 +52,7 @@ export function ProjectCard({
   ) : image ? (
     <AsciiImage
       src={image}
+      avifSrc={avifCopy(image)}
       alt={title}
       priority={priority}
       className="aspect-video w-full"
@@ -87,9 +93,9 @@ export function ProjectCard({
         <div className="hidden text-xs underline print:visible">
           {link?.replace("https://", "").replace("www.", "").replace("/", "")}
         </div>
-        <Markdown className="prose max-w-full text-pretty text-xs leading-5 text-muted-foreground [overflow-wrap:anywhere] dark:prose-invert">
-          {description}
-        </Markdown>
+        <div className="prose max-w-full text-pretty text-xs leading-5 text-muted-foreground [overflow-wrap:anywhere] dark:prose-invert">
+          <p>{description}</p>
+        </div>
         <div className="mt-auto space-y-3 pt-2">
           {tags.length > 0 && (
             <ul className="flex flex-wrap gap-1">

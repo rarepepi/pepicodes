@@ -38,8 +38,6 @@ export function getFixtures() {
 
 function build(): Partial<Record<string, Fixture>> {
   const ICON = DATA.skills[0].icon;
-  const WEBSITE = DATA.projects[0].links[0].icon;
-  const SOURCE = DATA.projects[2].links[0].icon;
 
   const LONG_URL =
     "https://example.com/workspaces/acme/projects/q3-launch/docs/9f8e7d6c5b4a?tab=comments&filter=unresolved";
@@ -241,13 +239,12 @@ function build(): Partial<Record<string, Fixture>> {
           "Solana Web3.js",
         ],
         links: [
-          { type: "Website", href: "https://example.com/vanity", icon: WEBSITE },
-          { type: "Source", href: "https://example.com/vanity/src", icon: SOURCE },
-          { type: "iOS App", href: "https://example.com/vanity/ios", icon: WEBSITE },
+          { type: "Website", href: "https://example.com/vanity" },
+          { type: "Source", href: "https://example.com/vanity/src" },
+          { type: "iOS App", href: "https://example.com/vanity/ios" },
           {
             type: "Kernel tuning write-up",
             href: "https://example.com/vanity/write-up",
-            icon: WEBSITE,
           },
         ],
         image: "/projects/solanavanity.png",
@@ -283,7 +280,7 @@ function build(): Partial<Record<string, Fixture>> {
         description: "This site, v2: a monochrome terminal.",
         technologies: ["TanStack Start", "Cloudflare Workers"],
         links: [
-          { type: "Source", href: "https://example.com/portfolio/src", icon: SOURCE },
+          { type: "Source", href: "https://example.com/portfolio/src" },
         ],
         image: "/projects/modality.png",
         video: "/projects/portfolio-demo.mp4",
@@ -299,7 +296,6 @@ function build(): Partial<Record<string, Fixture>> {
           {
             type: "Source",
             href: "https://example.com/portfolio-v1/src",
-            icon: SOURCE,
           },
         ],
         image: "/projects/arbx.png",

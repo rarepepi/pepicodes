@@ -19,6 +19,8 @@ const scrambled = new Set<string>();
 
 interface Props {
   src: string;
+  // An AVIF copy of src, for browsers that support it.
+  avifSrc?: string;
   alt: string;
   priority?: boolean;
   className?: string;
@@ -32,6 +34,7 @@ interface Props {
 // theme.
 export function AsciiImage({
   src,
+  avifSrc,
   alt,
   priority = false,
   className = "",
@@ -218,23 +221,34 @@ export function AsciiImage({
     };
   }, [src]);
 
+  const img = (
+    <img
+      ref={imageRef}
+      src={src}
+      alt={alt}
+      width={500}
+      height={300}
+      loading={priority ? "eager" : "lazy"}
+      decoding="async"
+      fetchPriority={priority ? "high" : undefined}
+      className="absolute inset-0 size-full object-cover object-top"
+    />
+  );
+
   return (
     <div
       className={`relative select-none overflow-hidden [-webkit-touch-callout:none] ${className}`}
     >
       {/* The photo sits under the canvas, never clipped, so lazy loading
           still sees it on screen. */}
-      <img
-        ref={imageRef}
-        src={src}
-        alt={alt}
-        width={500}
-        height={300}
-        loading={priority ? "eager" : "lazy"}
-        decoding="async"
-        fetchPriority={priority ? "high" : undefined}
-        className="absolute inset-0 size-full object-cover object-top"
-      />
+      {avifSrc ? (
+        <picture>
+          <source type="image/avif" srcSet={avifSrc} />
+          {img}
+        </picture>
+      ) : (
+        img
+      )}
       <canvas
         ref={canvasRef}
         aria-hidden

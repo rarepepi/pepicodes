@@ -66,7 +66,8 @@ function ProjectsPage() {
             tags={project.technologies}
             image={project.image}
             video={project.video}
-            priority={index === 0}
+            // The first row, three cards at its widest.
+            priority={index < 3}
             links={project.links}
           />
         ))}

@@ -10,7 +10,6 @@ import { useData } from "@/data/use-data";
 import { count } from "@/lib/utils";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
-import Markdown from "react-markdown";
 
 export const Route = createFileRoute("/")({
   component: Page,
@@ -194,9 +193,9 @@ function Page() {
           <SectionHeading index="01">about</SectionHeading>
           <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_15rem]">
             <div className="space-y-8">
-              <Markdown className="prose max-w-none text-pretty leading-7 text-foreground dark:prose-invert">
-                {DATA.summary}
-              </Markdown>
+              <div className="prose max-w-none text-pretty leading-7 text-foreground dark:prose-invert">
+                <p>{DATA.summary}</p>
+              </div>
               <div className="space-y-3">
                 <p className="font-mono text-xs text-faint">favorite tools</p>
                 <ul className="flex flex-wrap gap-1.5">
