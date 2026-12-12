@@ -1,3 +1,4 @@
+import coastlines from "@/data/land.json";
 import {
   MONO,
   animateWhileVisible,
@@ -10,26 +11,18 @@ import {
 } from "@/lib/ascii";
 import { useEffect, useRef } from "react";
 
-const CELL_W = 7;
-const CELL_H = 12;
-const FONT_SIZE = 11;
 const FPS = 30;
-const HEX = "0123456789abcdef";
-// Surface texture: one hex digit per 2.5° of latitude and longitude.
-const TEX_LAT = 72;
-const TEX_LON = 144;
-const BLANK = 255;
-const BLANK_SHARE = 0.3;
-// Digits rewritten per frame. Each flashes, then fades back.
-const MUTATIONS = 5;
-const SPIN = 0.22; // rad/s
-const TILT = 0.42;
-const LIGHT = normalize([-0.5, 0.55, 0.67]);
+const SPIN = 0.12;
+const TILT = 0.32;
 const PIN = { label: "nyc", lat: 40.71, lon: -74.01 };
-const PING_EVERY = 2.6; // s
-const ORBIT_RADIUS = 1.34;
-const ORBIT_INCLINE = 0.42;
-const ORBIT_SPEED = 0.45; // rad/s
+const PING_EVERY = 2.6;
+const ORBIT_RADIUS = 1.38;
+const ORBIT_INCLINE = 0.41;
+const ORBIT_SPEED = 0.45;
+const FONT_SIZE = 11;
+const CELL_W = 7;
+const CELL_H = 11;
+const HEX = "0123456789abcdef";
 // Drag release: the fling speed is capped, and a pointer that rested this
 // long before letting go doesn't fling at all.
 const MAX_FLING = 6; // rad/s
@@ -45,11 +38,6 @@ const SETTLE = 1.5; // 1/s, how quickly speed returns to SPIN
 let booted = false;
 
 type Vec = [number, number, number];
-
-function normalize([x, y, z]: Vec): Vec {
-  const length = Math.hypot(x, y, z);
-  return [x / length, y / length, z / length];
-}
 
 // Sphere space (y up, z toward the viewer at yaw 0) to view space.
 function toView([x, y, z]: Vec, yaw: number, tilt: number): Vec {
@@ -72,25 +60,31 @@ function fromLatLon(latDeg: number, lonDeg: number): Vec {
   ];
 }
 
-// A globe of hex digits that spins, rewrites itself, and can be dragged.
-export function HexGlobe({ className = "" }: { className?: string }) {
+// Natural Earth 1:110m land, sampled along parallels at one degree
+// intervals. Each row holds pairs of start/end columns west to east.
+// https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/
+const land = coastlines.map((edges) => {
+  const row = new Uint8Array(360);
+  for (let i = 0; i < edges.length; i += 2) row.fill(1, edges[i], edges[i + 1]);
+  return row;
+});
+
+export function HexGlobe({ className }: { className: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = ref.current!;
     const still = reducedMotion();
-    const texture = new Uint8Array(TEX_LAT * TEX_LON).map(() =>
-      Math.random() < BLANK_SHARE ? BLANK : Math.floor(Math.random() * 16)
-    );
-    const heat = new Float32Array(TEX_LAT * TEX_LON);
+
     let ctx: CanvasRenderingContext2D | undefined;
-    let size = 0;
+    let width = 0;
+    let height = 0;
     let fg = "";
     let bg = "";
     const intro = !still && !booted;
     // Start behind by the extra turn the boot spin adds, so the globe
     // settles on the same view either way.
-    let yaw = 1.2 - (intro ? (BOOT_SPIN - SPIN) / SETTLE : 0);
+    let yaw = 0.96 - (intro ? (BOOT_SPIN - SPIN) / SETTLE : 0);
     let tilt = TILT;
     let velocity = still ? 0 : intro ? BOOT_SPIN : SPIN;
     let last = 0;
@@ -102,90 +96,68 @@ export function HexGlobe({ className = "" }: { className?: string }) {
     const drag = { active: false, pointer: 0, x: 0, y: 0, time: 0 };
 
     const draw = (t: number) => {
-      if (!ctx) return;
-      const R = size * 0.34;
-      const cx = size / 2;
-      const cy = size / 2;
-      const cols = Math.floor(size / CELL_W);
-      const rows = Math.floor(size / CELL_H);
-      const ox = (size - cols * CELL_W) / 2;
-      const oy = (size - rows * CELL_H) / 2;
+      if (!ctx || !width || !height) return;
+      const R = Math.min(width * 0.355, height * 0.45);
+      const cx = width / 2;
+      const cy = height / 2;
       const project = (v: Vec) => [cx + v[0] * R, cy - v[1] * R] as const;
-
-      // Mark the cells that the 30° graticule passes through.
-      const lines = new Uint8Array(cols * rows);
-      const mark = (latDeg: number, lonDeg: number) => {
-        const v = toView(fromLatLon(latDeg, lonDeg), yaw, tilt);
-        if (v[2] <= 0) return;
-        const [x, y] = project(v);
-        const col = Math.floor((x - ox) / CELL_W);
-        const row = Math.floor((y - oy) / CELL_H);
-        if (col >= 0 && col < cols && row >= 0 && row < rows)
-          lines[row * cols + col] = 1;
-      };
-      for (let lat = -60; lat <= 60; lat += 30)
-        for (let lon = -180; lon < 180; lon += 1) mark(lat, lon);
-      for (let lon = -180; lon < 180; lon += 30)
-        for (let lat = -75; lat <= 75; lat += 1) mark(lat, lon);
-
-      ctx.clearRect(0, 0, size, size);
+      ctx.clearRect(0, 0, width, height);
       ctx.font = `${FONT_SIZE}px ${MONO}`;
+      ctx.fillStyle = fg;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillStyle = fg;
       const cosT = Math.cos(tilt);
       const sinT = Math.sin(tilt);
       const cosY = Math.cos(yaw);
       const sinY = Math.sin(yaw);
 
-      for (let row = 0; row < rows; row++) {
-        for (let col = 0; col < cols; col++) {
-          const px = ox + col * CELL_W + CELL_W / 2;
-          const py = oy + row * CELL_H + CELL_H / 2;
-          const nx = (px - cx) / R;
-          const ny = (cy - py) / R;
+      // Trace each fixed terminal cell back to its point on the rotating
+      // sphere. Land, grid lines, light and shadow all use the same type.
+      const cols = Math.floor(R / CELL_W);
+      const rows = Math.floor(R / CELL_H);
+      for (let row = -rows; row <= rows; row++) {
+        for (let col = -cols; col <= cols; col++) {
+          const x = col * CELL_W;
+          const y = row * CELL_H;
+          const nx = x / R;
+          const ny = -y / R;
           const d2 = nx * nx + ny * ny;
           if (d2 >= 1) continue;
           const nz = Math.sqrt(1 - d2);
-          // View space back to sphere space.
-          const y1 = ny * cosT + nz * sinT;
-          const z1 = -ny * sinT + nz * cosT;
-          const sx = nx * cosY - z1 * sinY;
-          const sz = nx * sinY + z1 * cosY;
-          const lat = Math.asin(Math.max(-1, Math.min(1, y1)));
-          const lon = Math.atan2(sx, sz);
-          const ti =
-            Math.min(TEX_LAT - 1, Math.floor((lat / Math.PI + 0.5) * TEX_LAT)) *
-              TEX_LON +
-            (Math.floor((lon / (2 * Math.PI) + 0.5) * TEX_LON) % TEX_LON);
-          const line = lines[row * cols + col] === 1;
-          let glyph = texture[ti];
-          // While booting, cells appear from the core outward with a flash,
-          // show random digits for a moment, then lock to the real one.
-          let flash = 0;
-          let scramble = false;
-          if (boot < 1) {
-            const appear = Math.sqrt(d2) * 0.45 + hash(col, row) * 0.2;
-            if (boot < appear) continue;
-            flash = Math.max(0, 1 - (boot - appear) / 0.12);
-            scramble = boot < appear + 0.3;
-            if (scramble) glyph = Math.floor(Math.random() * 16);
-          }
-          if (glyph === BLANK && !line) continue;
-          const light = Math.max(
-            0,
-            nx * LIGHT[0] + ny * LIGHT[1] + nz * LIGHT[2]
-          );
+          const z = nz * cosT - ny * sinT;
+          const lat =
+            (Math.asin(Math.max(-1, Math.min(1, ny * cosT + nz * sinT))) *
+              180) /
+            Math.PI;
+          const lon =
+            (Math.atan2(nx * cosY - z * sinY, nx * sinY + z * cosY) * 180) /
+            Math.PI;
+          const u = (lon + 180) % 360;
+          const v = 90 - lat;
+          const solid = land[Math.min(179, Math.floor(v))][Math.floor(u)];
+          const grid = (u + 1.5) % 30 < 3 || (v + 2) % 30 < 4;
+          const seed = hash(Math.floor(u / 3), Math.floor(v / 3));
+          const age = boot - 0.5 * Math.sqrt(d2) - hash(col, row) * 0.2;
+          if (age < 0) continue;
+          const decode = age < 0.25;
+          const phase = t * 0.32 + seed * 32;
+          const digit = HEX[(Math.floor(seed * 256) + Math.floor(phase)) % 16];
+          const light = Math.max(0, -0.55 * nx + 0.48 * ny + 0.68 * nz);
+          const value = solid ? 0.95 : grid ? 0.68 : 0.34;
+          const flash = Math.max(0, 1 - age * 7);
+          const flicker = still ? 0 : Math.max(0, 1 - (phase % 1) * 25);
           ctx.globalAlpha = Math.min(
             1,
-            (0.1 + 0.9 * light) * (line ? 1 : 0.45) * (scramble ? 0.6 : 1) +
-              heat[ti] * 0.7 +
-              flash * 0.6
+            value * (0.26 + 0.84 * light) + flash * 0.65 + flicker * 0.36
           );
-          ctx.fillText(glyph === BLANK ? "·" : HEX[glyph], px, py);
+          const glyph = decode
+            ? HEX[Math.floor(Math.random() * 16)]
+            : !solid && !grid && seed < 0.33
+              ? "·"
+              : digit;
+          ctx.fillText(glyph, cx + x, cy + y);
         }
       }
-
       // Orbit ring and satellite, hidden where they pass behind the globe.
       const orbit = (theta: number): Vec => {
         const x = ORBIT_RADIUS * Math.cos(theta);
@@ -201,12 +173,12 @@ export function HexGlobe({ className = "" }: { className?: string }) {
       const hidden = (v: Vec) => v[2] < 0 && v[0] * v[0] + v[1] * v[1] < 1;
       // The ring draws itself around during the boot.
       const ring = easeOutCubic(Math.min(1, Math.max(0, (boot - 0.25) / 0.6)));
-      ctx.globalAlpha = 0.35;
-      for (let i = 0; i < 160 * ring; i++) {
-        const v = orbit((i / 160) * Math.PI * 2);
+      ctx.globalAlpha = 0.42;
+      for (let i = 0; i < 116 * ring; i++) {
+        const v = orbit((i / 116) * Math.PI * 2);
         if (hidden(v)) continue;
         const [x, y] = project(v);
-        ctx.fillRect(x - 0.75, y - 0.75, 1.5, 1.5);
+        ctx.fillText("·", x, y);
       }
       const satellite = t * ORBIT_SPEED;
       const late = Math.min(1, Math.max(0, (boot - 0.75) / 0.25));
@@ -242,11 +214,11 @@ export function HexGlobe({ className = "" }: { className?: string }) {
         ctx.strokeStyle = fg;
         ctx.stroke();
         ctx.textAlign = "left";
-        const width = ctx.measureText(PIN.label).width;
+        const labelWidth = ctx.measureText(PIN.label).width;
         ctx.fillStyle = bg;
-        ctx.fillRect(x + 24, y - 21, width + 6, 14);
+        ctx.fillRect(x + 22, y - 24, labelWidth + 12, 20);
         ctx.fillStyle = fg;
-        ctx.fillText(PIN.label, x + 27, y - 14);
+        ctx.fillText(PIN.label, x + 28, y - 14);
       }
       ctx.globalAlpha = 1;
     };
@@ -270,22 +242,13 @@ export function HexGlobe({ className = "" }: { className?: string }) {
           tilt += (TILT - tilt) * Math.min(1, dt * SETTLE);
         }
       }
-      if (!still) {
-        for (let i = 0; i < MUTATIONS; i++) {
-          const index = Math.floor(Math.random() * texture.length);
-          if (texture[index] === BLANK) continue;
-          texture[index] = Math.floor(Math.random() * 16);
-          heat[index] = 1;
-        }
-        for (let i = 0; i < heat.length; i++) heat[i] *= 0.93;
-      }
       last = time / 1000;
       draw(last);
     };
 
     const resize = () => {
-      size = canvas.getBoundingClientRect().width;
-      ctx = fitCanvas(canvas, size, size);
+      ({ width, height } = canvas.getBoundingClientRect());
+      ctx = fitCanvas(canvas, width, height);
       fg = themeColor("foreground");
       bg = themeColor("background");
       draw(last);

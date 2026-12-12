@@ -41,10 +41,10 @@ function BlogPage() {
         <p className="font-mono text-xs">
           <span className="text-faint"># </span>writing
         </p>
-        <h1 className="mt-4 max-w-3xl text-balance text-4xl font-semibold tracking-[-0.045em] sm:text-6xl sm:leading-[1.02]">
+        <h1 className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.045em] sm:text-5xl sm:leading-[1.02]">
           Ideas worth working through.
         </h1>
-        <p className="mt-5 max-w-2xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+        <p className="mt-5 max-w-2xl text-pretty text-base leading-7 text-muted-foreground">
           Notes on software, crypto, economics, and building systems that
           deserve trust.
         </p>
@@ -65,7 +65,7 @@ function BlogPage() {
               {formatDate(post.metadata.publishedAt)}
             </time>
             <div>
-              <h2 className="text-balance text-xl font-semibold leading-snug tracking-[-0.025em] text-foreground decoration-border underline-offset-4 [overflow-wrap:anywhere] group-hover:underline group-active:underline sm:text-2xl">
+              <h2 className="text-balance text-lg font-semibold leading-snug tracking-[-0.025em] text-foreground decoration-border underline-offset-4 [overflow-wrap:anywhere] group-hover:underline group-active:underline sm:text-xl">
                 {post.metadata.title}
               </h2>
               {post.metadata.summary && (

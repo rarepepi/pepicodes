@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" fill="#0b0b0b">
+  <defs>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path fill="#eee" d="M0 0h1.5v5H0z"/>
+    </pattern>
+    <pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="#070707" d="M0 0h1.5v1.5H0zm2 2h1.5v1.5H2z"/>
+    </pattern>
+    <g id="frame">
+      <path fill="#111" stroke="#ddd" stroke-width="5" d="M-78-59H78V59H-78z"/>
+      <path fill="url(#hatch)" d="M-73-54H73V54H-73z"/>
+      <path fill="#bbb" stroke="#111" stroke-width="6" d="M-62-43H62V43H-62z"/>
+      <circle cx="26" cy="-18" r="13" fill="#fff"/>
+      <path d="M-59 5l23-29 27 35L8-8l26 31 25-11v28H-59z"/>
+    </g>
+    <g id="eye">
+      <circle r="48" fill="#fff" stroke="#0b0b0b" stroke-width="8"/>
+      <ellipse cx="-16" cy="8" rx="23" ry="28"/>
+      <circle cx="-22" cy="-2" r="9" fill="#fff"/>
+    </g>
+  </defs>
+  <path fill="#333" d="M0 0h640v360H0z"/>
+  <path fill="url(#shade)" d="M0 0h640v360H0z"/>
+  <path fill="#111" d="M0 285h640v75H0z"/>
+  <path stroke="#888" stroke-width="2" d="M0 273h640M0 309h640M0 346h640M15 360l115-75m20 75 65-75m250 75-65-75m210 75-95-75"/>
+  <g opacity=".45"><use href="#frame" x="55" y="121"/><use href="#frame" x="580" y="108"/></g>
+  <path stroke="#ddd" stroke-width="4" d="M175 360q-32-35 12-48 14-8 9-49l-11-92q-9-60 58-95 28-18 88-6 55-34 121 7 42 29 29 121-4 41 31 37 51-19 65 14 12 45-66 71l62 40z"/>
+  <path fill="url(#hatch)" d="M456 112q26 50 7 96-5 72 85 42-6 31-85 26l-45 49z"/>
+  <path fill="#eee" d="M208 174Q319 141 449 159Q465 295 348 313Q226 330 208 174"/>
+  <path d="M225 192Q311 157 438 171L403 226l-21-44-33 46-26-48-25 48-32-37-16 38z"/>
+  <path d="M237 217l24 10 27-32 32 38 25-37 32 35 30-42 30 33-10 51-26-20-23 38-18-31-32 43-26-38-34 19z"/>
+  <use href="#eye" transform="translate(271 93) rotate(11) scale(1.22)"/>
+  <use href="#eye" x="391" y="85"/>
+  <path fill="#eee" d="M373 44l-18-35 28 22 11-28 8 33z"/>
+  <use href="#frame" transform="translate(194 232) rotate(18)"/>
+  <path fill="#fff" d="M284 195l55 3-36 37 8-21zm-7 90 19-33 30 42-29-18z"/>
+  <path fill="none" stroke="#eee" stroke-width="7" d="M66 210l-42-8m55 38-23 7m66-88-21-24"/>
+</svg>

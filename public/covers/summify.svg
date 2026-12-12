@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" fill="#0b0b0b">
+  <defs>
+    <pattern id="dot" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path fill="#eee" d="M0 0h2v2H0zm3 3h2v2H3z"/>
+    </pattern>
+    <pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="#070707" d="M0 0h1.5v1.5H0zm2 2h1.5v1.5H2z"/>
+    </pattern>
+    <path id="glint" fill="#fff" d="M0-20L3-4 17 0 3 3 0 20-3 3-17 0-3-4z"/>
+    <g id="thread">
+      <path fill="#191919" stroke="#999" stroke-width="2" d="M0 0h163v12h12v60h-12v10H42L19 103V82H0v-9h-11V12H0z"/>
+      <circle cx="22" cy="39" r="17" fill="url(#dot)"/>
+      <path stroke="#ddd" stroke-width="6" d="M53 26h98m-98 14h69M53 54h86"/>
+    </g>
+    <g id="side">
+      <path stroke="#888" fill="none" stroke-width="2" stroke-dasharray="5 5" d="M0 95h130l58 85h78M0 265h130l58-85M0 180h188"/>
+      <use href="#thread" transform="translate(-15 23) scale(.82)"/>
+      <use href="#thread" transform="translate(-36 122) scale(1.12)"/>
+      <use href="#thread" transform="translate(-12 253) scale(.88)"/>
+      <path fill="#eee" d="M124 91h9v9h-9zm60 85h9v9h-9zm-59 85h9v9h-9z"/>
+    </g>
+  </defs>
+  <path fill="#141414" d="M0 0h640v360H0z"/>
+  <path fill="url(#dot)" opacity=".27" d="M0 0h640v360H0z"/>
+  <use href="#side"/><use href="#side" transform="translate(640) scale(-1 1)"/>
+  <g transform="translate(320 166)">
+    <path fill="#888" stroke="#111" stroke-width="9" d="M-109-76h219v15h18V90h-18v14H33l-57 57v-57h-85V89h-16V-62h16z"/>
+    <path fill="#fff" stroke="#111" stroke-width="6" d="M-113-97h218v14h17V69h-17v15H25l-52 53V84h-86V69h-17V-83h17z"/>
+    <path fill="url(#shade)" d="M-126 43h243v24h-15v13H22l-46 47V80h-86V67h-16z"/>
+    <path d="M-82-47h156v14H-82zm0 33H74V0H-82zm0 33H23v14H-82z"/>
+    <path fill="#fff" stroke="#111" stroke-width="5" d="M94-154l15 45 45 15-45 14-15 46-15-46-45-14 45-15z"/>
+  </g>
+  <use href="#glint" x="201" y="50"/><use href="#glint" x="431" y="291"/><use href="#glint" transform="translate(221 279) scale(.7)"/>
+</svg>

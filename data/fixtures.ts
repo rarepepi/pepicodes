@@ -248,6 +248,8 @@ function build(): Partial<Record<string, Fixture>> {
           },
         ],
         image: "/projects/solanavanity.png",
+        cover: "/covers/solana-vanity.webp",
+        illustration: "/covers/solana-vanity.svg",
         video: "",
       },
       {
@@ -259,6 +261,8 @@ function build(): Partial<Record<string, Fixture>> {
         technologies: ["Typescript"],
         links: [],
         image: "/projects/northwind.png",
+        cover: "/covers/northwind.webp",
+        illustration: "/covers/northwind.svg",
         video: "",
       },
       {
@@ -270,6 +274,8 @@ function build(): Partial<Record<string, Fixture>> {
         technologies: [],
         links: [],
         image: "",
+        cover: "",
+        illustration: "",
         video: "",
       },
       {
@@ -281,6 +287,8 @@ function build(): Partial<Record<string, Fixture>> {
         technologies: ["TanStack Start", "Cloudflare Workers"],
         links: [{ type: "Source", href: "https://example.com/portfolio/src" }],
         image: "/projects/modality.png",
+        cover: "/covers/modality.webp",
+        illustration: "/covers/modality.svg",
         video: "/projects/portfolio-demo.mp4",
       },
       {
@@ -297,6 +305,8 @@ function build(): Partial<Record<string, Fixture>> {
           },
         ],
         image: "/projects/arbx.png",
+        cover: "/covers/arbx.webp",
+        illustration: "/covers/arbx.svg",
         video: "",
       },
       ...DATA.projects.slice(1, 4),

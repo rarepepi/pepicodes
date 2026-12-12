@@ -1,4 +1,5 @@
 import { AsciiImage } from "./ascii-image";
+import { ProjectCover } from "./project-cover";
 
 interface Props {
   title: string;
@@ -6,15 +7,15 @@ interface Props {
   description: string;
   dates: string;
   tags: readonly string[];
-  link?: string;
+  ascii: boolean;
+  compact: boolean;
   image?: string;
   video?: string;
-  priority?: boolean;
+  priority: boolean;
   links?: readonly {
     type: string;
     href: string;
   }[];
-  className?: string;
 }
 
 const FOCUS =
@@ -33,13 +34,14 @@ export function ProjectCard({
   description,
   dates,
   tags,
-  link,
+  ascii,
+  compact,
   image,
   video,
-  priority = false,
+  priority,
   links,
-  className = "",
 }: Props) {
+  const Heading = compact ? "h3" : "h2";
   const media = video ? (
     <video
       src={video}
@@ -49,13 +51,20 @@ export function ProjectCard({
       playsInline
       className="pointer-events-none aspect-video w-full object-cover object-top grayscale"
     />
-  ) : image ? (
+  ) : image && ascii ? (
     <AsciiImage
       src={image}
       avifSrc={avifCopy(image)}
       alt={title}
       priority={priority}
-      className="aspect-video w-full"
+      className={compact ? "aspect-[2/1] w-full" : "aspect-video w-full"}
+    />
+  ) : image ? (
+    <ProjectCover
+      src={image}
+      alt={title}
+      avifSrc={avifCopy(image)}
+      priority={priority}
     />
   ) : null;
 
@@ -67,16 +76,18 @@ export function ProjectCard({
             href={href}
             aria-label={title}
             tabIndex={-1}
-            className={`block border-b ${className}`}
+            className="block border-b"
           >
             {media}
           </a>
         ) : (
-          <div className={`border-b ${className}`}>{media}</div>
+          <div className="border-b">{media}</div>
         ))}
       <div className="flex flex-1 flex-col gap-2 p-4">
         <div className="space-y-0.5">
-          <h3 className="font-mono text-sm font-semibold [overflow-wrap:anywhere]">
+          <Heading
+            className={`font-mono font-semibold tracking-tight [overflow-wrap:anywhere] ${compact ? "text-sm" : "text-base"}`}
+          >
             {href ? (
               <a href={href} className={FOCUS}>
                 {title}
@@ -84,16 +95,15 @@ export function ProjectCard({
             ) : (
               title
             )}
-          </h3>
-          <time className="block font-mono text-[11px] text-faint">
+          </Heading>
+          <time className="block font-mono text-xs text-faint">
             {/* "March 2025 - March 2025" reads as "March 2025". */}
             {dates.replace(/^(.+) - \1$/, "$1")}
           </time>
         </div>
-        <div className="hidden text-xs underline print:visible">
-          {link?.replace("https://", "").replace("www.", "").replace("/", "")}
-        </div>
-        <div className="prose max-w-full text-pretty text-xs leading-5 text-muted-foreground [overflow-wrap:anywhere] dark:prose-invert">
+        <div
+          className={`text-pretty leading-relaxed text-muted-foreground [overflow-wrap:anywhere] ${compact ? "text-[13px]" : "text-sm"}`}
+        >
           <p>{description}</p>
         </div>
         <div className="mt-auto space-y-3 pt-2">
@@ -102,7 +112,7 @@ export function ProjectCard({
               {tags.map((tag) => (
                 <li
                   key={tag}
-                  className="rounded-sm border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground"
+                  className="rounded-sm border px-1.5 py-0.5 font-mono text-xs text-muted-foreground"
                 >
                   {tag.toLowerCase()}
                 </li>

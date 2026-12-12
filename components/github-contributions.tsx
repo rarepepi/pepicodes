@@ -79,6 +79,8 @@ function Decode({ text, stage }: { text: string; stage: Stage }) {
 
 export function GitHubContributions() {
   const fixture = useFixture();
+  const [today] = useState(() => new Date().toISOString().slice(0, 10));
+  const [expanded, setExpanded] = useState(false);
   const [data, setData] = useState<ContributionData | null | undefined>(() =>
     fixture ? undefined : cache
   );
@@ -161,24 +163,26 @@ export function GitHubContributions() {
     </div>
   );
 
-  // Loading and failing keep the loaded card's shape and height, so nothing
-  // below it moves when the answer lands.
+  // Reserve the chart while loading, but collapse to a useful link on failure.
+  if (data === null) {
+    return (
+      <div ref={cardRef} className={CARD}>
+        <a
+          href={`https://github.com/${USERNAME}`}
+          target="_blank"
+          className="font-mono text-sm underline decoration-border underline-offset-4 hover:decoration-current"
+        >
+          view @{USERNAME}’s contributions on GitHub ↗
+        </a>
+      </div>
+    );
+  }
   if (!data) {
     return (
       <div ref={cardRef} className={CARD}>
         <div aria-hidden>{header("00,000", "0 chapters · 00 years")}</div>
-        <p className="h-[30rem] font-mono text-xs text-faint">
-          {data === null ? (
-            <a
-              href={`https://github.com/${USERNAME}`}
-              target="_blank"
-              className="rounded-sm text-muted-foreground transition-colors duration-150 hover:text-foreground active:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-            >
-              Contribution history is taking a break. View it on GitHub ↗
-            </a>
-          ) : (
-            "fetching contributions…"
-          )}
+        <p className="h-36 font-mono text-xs text-faint">
+          fetching contributions…
         </p>
         {legend}
       </div>
@@ -190,7 +194,6 @@ export function GitHubContributions() {
     (sum, count) => sum + count,
     0
   );
-  const today = new Date().toISOString().slice(0, 10);
   const currentYear = today.slice(0, 4);
   const eras = [
     {
@@ -219,106 +222,114 @@ export function GitHubContributions() {
         `${count(eras.length, "chapter")} · ${count(years.length, "year")}`
       )}
 
-      <div
-        tabIndex={0}
-        aria-label={`${count(total, "GitHub contribution")} from ${years.at(-1)} through ${years[0]}`}
-        className="max-h-[30rem] overflow-y-auto overscroll-contain pr-2 [scrollbar-gutter:stable] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        <div>
-          {eras.map((era) => {
-            const eraTotal = era.years.reduce(
-              (sum, year) => sum + data.total[year],
-              0
-            );
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        {years.length > 1 && (
+          <button
+            type="button"
+            className="press min-h-10 rounded-sm border px-3 font-mono text-xs hover:bg-muted"
+            aria-controls="contribution-history"
+            aria-expanded={expanded}
+            onClick={() => setExpanded(!expanded)}
+          >
+            {expanded
+              ? "latest year only −"
+              : `show all ${years.length} years +`}
+          </button>
+        )}
+        {legend}
+      </div>
+      <div id="contribution-history">
+        {(expanded ? eras : eras.slice(0, 1)).map((era) => {
+          const eraTotal = era.years.reduce(
+            (sum, year) => sum + data.total[year],
+            0
+          );
 
-            return (
-              <section
-                key={era.name}
-                className="grid gap-3 border-t border-dashed py-5 first:border-0 first:pt-0 last:pb-0 lg:grid-cols-[minmax(0,48rem)_minmax(10rem,1fr)] lg:gap-8"
-              >
-                <div className="relative border-l border-border pl-4 lg:order-2 lg:pl-6">
-                  <span className="absolute -left-1 top-1 size-2 rounded-full bg-foreground" />
-                  <div className="lg:sticky lg:top-3">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                      {era.range}
-                    </p>
-                    <h3 className="mt-1 font-mono text-sm">
-                      {era.name.toLowerCase()}
-                    </h3>
-                    <p className="mt-1 font-mono text-xs text-muted-foreground">
-                      {count(eraTotal, "contribution")}
-                    </p>
-                  </div>
+          return (
+            <section
+              key={era.name}
+              className="grid gap-3 border-t border-dashed py-5 first:border-0 first:pt-0 last:pb-0 lg:grid-cols-[minmax(0,48rem)_minmax(10rem,1fr)] lg:gap-8"
+            >
+              <div className="relative border-l border-border pl-4 lg:order-2 lg:pl-6">
+                <span className="absolute -left-1 top-1 size-2 rounded-full bg-foreground" />
+                <div className="lg:sticky lg:top-20">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                    {era.range}
+                  </p>
+                  <h3 className="mt-1 font-mono text-sm">
+                    {era.name.toLowerCase()}
+                  </h3>
+                  <p className="mt-1 font-mono text-xs text-muted-foreground">
+                    {count(eraTotal, "contribution")}
+                  </p>
                 </div>
+              </div>
 
-                <div className="divide-y divide-dashed lg:order-1">
-                  {era.years.map((year) => {
-                    const isCurrent = year === currentYear;
-                    const days = contributionsForYear(
-                      data,
-                      year,
-                      isCurrent ? today : undefined
-                    );
+              <div className="divide-y divide-dashed lg:order-1">
+                {(expanded ? era.years : era.years.slice(0, 1)).map((year) => {
+                  const isCurrent = year === currentYear;
+                  const days = contributionsForYear(
+                    data,
+                    year,
+                    isCurrent ? today : undefined
+                  );
 
-                    return (
-                      <div
-                        key={year}
-                        className="grid gap-2 py-3 first:pt-0 last:pb-0 sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-4"
-                      >
-                        <div className="flex items-baseline justify-between gap-3 font-mono text-xs sm:block">
-                          <div className="flex items-center gap-1.5">
-                            <span className="font-medium">{year}</span>
-                            {isCurrent && (
-                              <span className="text-[9px] uppercase tracking-wider text-muted-foreground">
-                                YTD
-                              </span>
-                            )}
-                          </div>
-                          <span className="text-muted-foreground sm:mt-1 sm:block">
-                            {data.total[year].toLocaleString()}
-                          </span>
+                  return (
+                    <div
+                      key={year}
+                      className="grid gap-2 py-3 first:pt-0 last:pb-0 sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-4"
+                    >
+                      <div className="flex items-baseline justify-between gap-3 font-mono text-xs sm:block">
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-medium">{year}</span>
+                          {isCurrent && (
+                            <span className="text-[9px] uppercase tracking-wider text-muted-foreground">
+                              YTD
+                            </span>
+                          )}
                         </div>
-                        {/* Dots are sized from this column's width (cqw), so
+                        <span className="text-muted-foreground sm:mt-1 sm:block">
+                          {data.total[year].toLocaleString()}
+                        </span>
+                      </div>
+                      {/* Dots are sized from this column's width (cqw), so
                             a full 54-week year always fits beside the timeline. */}
-                        <div className="[container-type:inline-size]">
-                          <div
-                            className="lawn-row grid w-max grid-flow-col grid-rows-7 gap-[min(3px,0.4cqw)] [grid-auto-columns:min(10px,1.4cqw)]"
-                            style={
-                              {
-                                "--row": Math.min(years.indexOf(year), 5),
-                              } as CSSProperties
-                            }
-                          >
-                            {days.map((day, index) => (
-                              <span
-                                key={day.date}
-                                title={`${day.date}: ${count(day.count, "contribution")}`}
-                                className={`aspect-square w-full rounded-full ${LEVELS[day.level]}`}
-                                style={
-                                  index === 0
-                                    ? {
-                                        gridRowStart:
-                                          new Date(
-                                            `${day.date}T00:00:00Z`
-                                          ).getUTCDay() + 1,
-                                      }
-                                    : undefined
-                                }
-                              />
-                            ))}
-                          </div>
+                      <div className="[container-type:inline-size]">
+                        <div
+                          className="lawn-row grid w-max grid-flow-col grid-rows-7 gap-[min(3px,0.4cqw)] [grid-auto-columns:min(10px,1.4cqw)]"
+                          style={
+                            {
+                              "--row": Math.min(years.indexOf(year), 5),
+                            } as CSSProperties
+                          }
+                        >
+                          {days.map((day, index) => (
+                            <span
+                              key={day.date}
+                              title={`${day.date}: ${count(day.count, "contribution")}`}
+                              className={`aspect-square w-full rounded-full ${LEVELS[day.level]}`}
+                              style={
+                                index === 0
+                                  ? {
+                                      gridRowStart:
+                                        new Date(
+                                          `${day.date}T00:00:00Z`
+                                        ).getUTCDay() + 1,
+                                    }
+                                  : undefined
+                              }
+                            />
+                          ))}
                         </div>
                       </div>
-                    );
-                  })}
-                </div>
-              </section>
-            );
-          })}
-        </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
       </div>
-
-      {legend}
     </div>
   );
 }

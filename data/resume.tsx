@@ -246,7 +246,8 @@ export const DATA = {
       logoUrl: "/work/noramp.png",
       start: "Jan 2023",
       end: "Jan 2025",
-      description: "",
+      description:
+        "Led a team of 5+ engineers building the payments layer for NoRamp.",
     },
     {
       company: "Blockchains",
@@ -257,7 +258,8 @@ export const DATA = {
       logoUrl: "/work/blockchains.jpeg",
       start: "Aug 2022",
       end: "Apr 2023",
-      description: "",
+      description:
+        "Led development of NFT APIs for minting, metadata retrieval, and proofs of ownership.",
     },
     {
       company: "Insomnia",
@@ -279,7 +281,8 @@ export const DATA = {
       logoUrl: "/work/ey.jpeg",
       start: "Jun 2021",
       end: "Aug 2021",
-      description: "",
+      description:
+        "Researched how cloud backups could keep an insurer’s systems online during outages.",
     },
   ],
   education: [
@@ -309,7 +312,7 @@ export const DATA = {
       dates: "Sep 2026 - Oct 2026",
       active: true,
       description:
-        "An open leaderboard of public Grok Bots, with full-text search and creator pages. Now a read-only archive.",
+        "A searchable archive of public Grok bots, with a leaderboard and a page for each creator.",
       technologies: ["Cloudflare Workers", "D1", "Hono"],
       links: [
         {
@@ -318,6 +321,8 @@ export const DATA = {
         },
       ],
       image: "/projects/grokbots.png",
+      cover: "/covers/grokbots.webp",
+      illustration: "/covers/grokbots.svg",
       video: "",
     },
     {
@@ -326,7 +331,7 @@ export const DATA = {
       dates: "Jul 2026",
       active: true,
       description:
-        "Frontier AI models play Mafia — a benchmark measuring how well LLMs deceive and detect deception.",
+        "Can one AI model tell when another is lying? MafiaBench puts them around a Mafia table to find out.",
       technologies: ["Next.js", "LLM APIs", "Cloudflare Workers"],
       links: [
         {
@@ -335,6 +340,8 @@ export const DATA = {
         },
       ],
       image: "/projects/mafiabench.png",
+      cover: "/covers/mafia.webp",
+      illustration: "/covers/mafia.svg",
       video: "",
     },
     {
@@ -346,6 +353,8 @@ export const DATA = {
       technologies: ["Bun", "Polymarket API", "OpenTUI"],
       links: [],
       image: "/projects/polymarketbot.png",
+      cover: "/covers/polymarket.webp",
+      illustration: "/covers/polymarket.svg",
       video: "",
     },
     {
@@ -354,7 +363,7 @@ export const DATA = {
       dates: "May 2024 - Present",
       active: true,
       description:
-        "Modality is an open source standard for verifiable contracts providing native formal verification.",
+        "An open source standard for writing contracts and proving that they follow their rules.",
       technologies: ["Typescript", "Rust"],
       links: [
         {
@@ -363,6 +372,8 @@ export const DATA = {
         },
       ],
       image: "/projects/modality.png",
+      cover: "/covers/modality.webp",
+      illustration: "/covers/modality.svg",
       video: "",
     },
     {
@@ -379,6 +390,8 @@ export const DATA = {
         },
       ],
       image: "/projects/solanavanity.png",
+      cover: "/covers/solana-vanity.webp",
+      illustration: "/covers/solana-vanity.svg",
       video: "",
     },
     {
@@ -395,6 +408,8 @@ export const DATA = {
         },
       ],
       image: "/projects/daosgg.png",
+      cover: "/covers/daos.webp",
+      illustration: "/covers/daos.svg",
       video: "",
     },
     {
@@ -412,6 +427,8 @@ export const DATA = {
         },
       ],
       image: "/projects/arbx.png",
+      cover: "/covers/arbx.webp",
+      illustration: "/covers/arbx.svg",
       video: "",
     },
     {
@@ -434,6 +451,8 @@ export const DATA = {
         },
       ],
       image: "/projects/journal.png",
+      cover: "/covers/journal.webp",
+      illustration: "/covers/journal.svg",
       video: "",
     },
     {
@@ -450,6 +469,8 @@ export const DATA = {
         },
       ],
       image: "/projects/summify.png",
+      cover: "/covers/summify.webp",
+      illustration: "/covers/summify.svg",
       video: "",
     },
     {
@@ -466,6 +487,8 @@ export const DATA = {
         },
       ],
       image: "/projects/genarts.png",
+      cover: "/covers/genarts.webp",
+      illustration: "/covers/genarts.svg",
       video: "",
     },
     {
@@ -489,6 +512,8 @@ export const DATA = {
         },
       ],
       image: "/projects/artgobblers.png",
+      cover: "/covers/art-gobblers.webp",
+      illustration: "/covers/art-gobblers.svg",
       video: "",
     },
     {
@@ -505,6 +530,8 @@ export const DATA = {
         },
       ],
       image: "/projects/biorxiv.png",
+      cover: "/covers/biorxiv.webp",
+      illustration: "/covers/biorxiv.svg",
       video: "",
     },
     {
@@ -521,6 +548,8 @@ export const DATA = {
         },
       ],
       image: "/projects/blockery.png",
+      cover: "/covers/blockery.webp",
+      illustration: "/covers/blockery.svg",
       video: "",
     },
     {
@@ -537,6 +566,8 @@ export const DATA = {
         },
       ],
       image: "/projects/langugagehelp.png",
+      cover: "/covers/language.webp",
+      illustration: "/covers/language.svg",
       video: "",
     },
     {
@@ -553,6 +584,8 @@ export const DATA = {
         },
       ],
       image: "/projects/wutfloor.png",
+      cover: "/covers/wutfloor.webp",
+      illustration: "/covers/wutfloor.svg",
       video: "",
     },
     {
@@ -569,6 +602,8 @@ export const DATA = {
         },
       ],
       image: "/projects/colorsonchain.png",
+      cover: "/covers/colors-on-chain.webp",
+      illustration: "/covers/colors-on-chain.svg",
       video: "",
     },
     {
@@ -586,6 +621,8 @@ export const DATA = {
         },
       ],
       image: "/projects/alfred.png",
+      cover: "/covers/alfred.webp",
+      illustration: "/covers/alfred.svg",
       video: "",
     },
   ],

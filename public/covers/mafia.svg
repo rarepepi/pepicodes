@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" fill="#090909">
+  <defs>
+    <pattern id="dust" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 0h1v1H0zm2 2h1v1H2z" />
+    </pattern>
+    <pattern id="windows" width="21" height="29" patternUnits="userSpaceOnUse">
+      <path fill="#d6d6d6" d="M0 0h2v4H0zm6 6h2v4H6zm9 1h2v3h-2zm0 14h2v4h-2zM3 23h2v3H3z"/>
+      <path fill="#717171" d="M0 15h2v4H0zm12-1h2v3h-2zM10 0h2v4h-2z"/>
+    </pattern>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <path fill="#fff" d="M0 0h1v4H0z"/>
+    </pattern>
+    <pattern id="rain" width="151" height="137" patternUnits="userSpaceOnUse" patternTransform="skewX(-21)">
+      <path stroke="#fff" stroke-width=".7" d="M2 10v39m14 27v16m13-64v6m15 76v20M56 51v22m7-62v7m12 73v25m11-57v6m12 31v21m10-101v33m13 57v8m15-48v24m6-72v4"/>
+    </pattern>
+    <path id="city" d="M0 115h18v15h16v52h7V99h7V81h3v18h11v6h8v49h10v52h9v-32h10v-19h8v-25h19v15h5v70h12V101h8V86h6V74h5V55h3V28h2v27h3v19h6v12h5v15h8v77h14v-8h9v-16h20v45h11v-6h18v61h115v-54h24v-27h29v21h12v-63h9v-13h17v13h5v38h8v-63h9V87h5V75h3V52h2v23h4v12h4v19h7v106h12v-60h24v-13h9v-27h4v27h9v54h9V87h9v-9h19v11h5v49h11v30h7v-42h20v234H0z"/>
+    <g id="agent">
+      <!-- Overcoat and raised lapels -->
+      <path d="M-39 12l-37 20 13 29-62 30-18 22-23 58h332l-23-61-18-18-62-32 14-28-39-20z"/>
+      <path fill="#ddd" d="M-76 32l34-19-17 17 31 66-42-62zm-65 80 16-21 61-30-2 5-52 29-21 20zm205-51 61 31 18 18-24-16-59-27z"/>
+      <path fill="#ebebeb" d="M-37 43l33 32-19 20-6-16zm73 0L4 75l19 20 7-17zM-17 91l6-4 3 13-1 24zm34-1-6-3-3 13 1 24z"/>
+      <path fill="url(#hatch)" d="M-69 66l15 1 42 92-51-62 12-5-25-9zm142 1-17 3-40 84 47-60-13-4 25-10z"/>
+      <path fill="#686868" d="M75 32L56 49l-21 40 27-52zM-118 100l10 31-2-23 27-22z"/>
+      <!-- Face cut by the brim -->
+      <path d="M-52-36h105L40 24 29 49 6 66H-7L-36 41z"/>
+      <path fill="#eee" d="M-46-6l15 12 6 18 17 18-13-4 15 18-20-12-14-20zm84 7L24 11l-5 15 9-4-11 20-10 10 18-10 12-23zM-3 9l-7 15 10 3-5-4zm-9 25 15 2 8-2-10 5z"/>
+      <path fill="#888" d="M-27 7l15 4-8 1zm38 4 13-3-7 5z"/>
+      <!-- Fedora -->
+      <g transform="rotate(-7)">
+        <path d="M-104-18l42-15 12-51 13-8 34 5 38-6 13 9 11 50 45 14-5 6-84 10-91-5z"/>
+        <path fill="#ddd" d="M-59-44l10-40 12-8 34 5 37-6 13 9-16-5-32 8-34-6-10 6zm-45 26 42-15 3-6 3 9zm60-12 48 4 52-5-23 7-47 1z"/>
+        <path fill="url(#hatch)" d="M-44-76l18-7-11 33-15 10z"/>
+        <path fill="#777" d="M39-85l8 5 9 42-20-24zM-83-9l99 5 78-9-81 14z"/>
+      </g>
+    </g>
+  </defs>
+  <path fill="#242424" d="M0 0h640v360H0z"/>
+  <path fill="#484848" d="M0 63l172 20-73 1 187 45 110-12L640 38v250H0z"/>
+  <path fill="url(#dust)" d="M0 0h640v360H0z"/>
+  <circle cx="320" cy="172" r="144" fill="#e9e9e9"/>
+  <circle cx="320" cy="172" r="144" fill="url(#dust)" opacity=".42"/>
+  <path fill="#8a8a8a" d="M0 107l145-2 86 11-52-1 73 9-117-5zm640-39-170 14-79 15 64-5-39 8 149-16zM0 144l225 3 36 5H0z"/>
+  <use href="#city"/>
+  <use href="#city" fill="url(#windows)" opacity=".65"/>
+  <path fill="url(#windows)" opacity=".65" d="M2 138h30v129H2zm44-28h20v150H46zm48 77h33v50H94zm54-80h36v140h-36zm298 29h23v89h-23zm39-24h24v129h-24zm44 45h24v70h-24zm50-62h25v177h-25zm39 90h19v98h-19z"/>
+  <path fill="url(#rain)" opacity=".55" d="M0 0h640v360H0z"/>
+  <use href="#agent" transform="translate(139 238) rotate(9) scale(.82)"/>
+  <use href="#agent" transform="translate(501 233) rotate(-6) scale(-.88 .88)"/>
+  <use href="#agent" transform="translate(319 201) scale(1.27)"/>
+  <path fill="url(#rain)" opacity=".22" d="M0 0h640v360H0z"/>
+</svg>

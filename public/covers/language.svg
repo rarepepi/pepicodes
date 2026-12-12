@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" fill="#0b0b0b">
+  <defs>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path fill="#eee" d="M0 0h1.5v5H0z"/>
+    </pattern>
+    <pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="#070707" d="M0 0h1.5v1.5H0zm2 2h1.5v1.5H2z"/>
+    </pattern>
+    <g id="profile">
+      <path fill="#0a0a0a" stroke="#ddd" stroke-width="3" d="M-20 360V22Q83-19 136 59 156 89 156 126l-6 19 31 44q9 11-3 15l-20 4 2 15-12 7 11 7-6 16q12 33-38 26l-16-1-2 37 69 45z"/>
+      <path fill="#aaa" d="M55 14q76 6 96 87l-23-27-3-18-16 22 1-17-38 32 7-26-51 43zM150 118l-7 29 32 48-23-7-10-23-10-14zM47 242l51 31-13 25z"/>
+      <path fill="url(#hatch)" d="M-9 20Q78-1 122 50L79 37 5 115v69l-14 44zM-4 279l54 21 87 60H0z"/>
+      <path fill="#eee" d="M100 111l40 12 5 9-39-12zm13 28 28-4-2 10-12 3zM116 221l41 2-14 6z"/>
+      <path fill="#777" d="M143 236l-22 1 16 7zM45 138q-14-31-23-4l15 39 4-13-12-24z"/>
+    </g>
+  </defs>
+  <path fill="#222" d="M0 0h640v360H0z"/>
+  <g stroke="#777" fill="none" transform="translate(320 192)">
+    <circle r="204"/><ellipse rx="147" ry="204"/><ellipse rx="56" ry="204"/>
+    <path d="M-204 0h408M0-204v408M-187-82h374M-187 82h374M-137-151h274M-137 151h274"/>
+  </g>
+  <path fill="url(#shade)" d="M0 0h640v360H0z"/>
+  <use href="#profile"/><use href="#profile" transform="translate(640) scale(-1 1)"/>
+  <path fill="#eee" stroke="#111" stroke-width="6" d="M194 37h155v126H245l-39 34v-34h-12z"/>
+  <path fill-rule="evenodd" d="M224 141l32-82h29l32 82h-22l-6-18h-37l-6 18zm34-35h25l-13-34z"/>
+  <path stroke="#eee" stroke-width="4" d="M294 185h143v105h-14v30l-34-30h-95z"/>
+  <!-- 文 -->
+  <path fill="none" stroke="#eee" stroke-width="9" d="M358 199l10 12m-45 7h85m-20 0q-14 45-62 57m15-57q16 42 63 57"/>
+  <path fill="none" stroke="#eee" stroke-width="3" d="M367 102h37v47l-10-10m10 10 10-10M272 253h-40v-36l-10 10m10-10 10 10"/>
+</svg>

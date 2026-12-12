@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" fill="#0b0b0b">
+  <defs>
+    <pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="#070707" d="M0 0h1.5v1.5H0zm2 2h1.5v1.5H2z"/>
+    </pattern>
+    <path id="glint" fill="#fff" d="M0-20L3-4 17 0 3 3 0 20-3 3-17 0-3-4z"/>
+    <pattern id="stars" width="183" height="121" patternUnits="userSpaceOnUse">
+      <path fill="#bbb" d="M11 33h2v2h-2zm84 23h2v2h-2zm62 39h3v3h-3zM42 95h2v2h-2zM131 14h2v2h-2zM61 28h1v1h-1zm29 78h2v2h-2zm63-56h1v1h-1z"/>
+    </pattern>
+    <g id="page">
+      <path stroke="#eee" stroke-width="3" d="M0 132Q-76 93-234 138L-195-72Q-86-112 0-68z"/>
+      <path fill="#eee" d="M0 112Q-82 73-223 116l42-203Q-71-124 0-74z"/>
+      <path fill="url(#shade)" d="M0 112Q-82 73-223 116l6-26q107-46 217 6z"/>
+      <path fill="#fff" d="M0 99Q-75 53-217 100l42-206Q-69-139 0-83z"/>
+      <path fill="none" stroke="#555" stroke-width="2" d="M-214 106Q-81 62-8 106M-226 124Q-79 85-6 119"/>
+      <path fill="none" stroke="#333" stroke-width="4" d="M-157-75Q-79-94-24-63M-161-58Q-79-77-24-46M-165-41Q-79-60-24-29M-169-24q59-12 94-4M-177 10Q-81-15-24 16M-181 27Q-82 2-24 33M-184 45Q-82 19-24 50M-188 62q49-12 91-10"/>
+    </g>
+  </defs>
+  <path fill="#202020" d="M0 0h640v360H0z"/>
+  <path fill="url(#stars)" d="M0 0h640v360H0z"/>
+  <circle cx="124" cy="86" r="54" fill="#eee"/><circle cx="146" cy="69" r="50" fill="#202020"/>
+  <path fill="#494949" d="M0 149l54-45 58 50 58-69 61 55 53-28 49 25 89-71 78 93 74-71 66 43v229H0z"/>
+  <path fill="url(#shade)" d="M0 149l54-45 58 50 58-69 61 55 53-28 49 25 89-71 78 93 74-71 66 43v229H0z"/>
+  <path d="M0 121l90 70 47-39 79 38 275 2 64-27 85-54v249H0z"/>
+  <g transform="translate(310 210) rotate(-4)">
+    <use href="#page"/><use href="#page" transform="scale(-1 1)"/>
+    <path d="M-2-84h4v195h-4zM-43-106l20 9-12 90-11-13-10 6z"/>
+  </g>
+  <!-- Quill -->
+  <g transform="translate(365 240) rotate(35)">
+    <path fill="#eee" stroke="#111" stroke-width="6" d="M0 0l-7-65q-33-33-34-79l17 11-18-25q-2-34 16-69l9 24-6-37q13-36 52-66l13 57-16 36 19-16 3 34-23 46 21-20q-4 62-42 103z"/>
+    <path d="M0 0Q-7-170 22-274Q3-159 5-72z"/>
+    <path fill="url(#shade)" d="M5-76q-2-84 20-209l12 45-10 28 14-10 2 28-21 48 18-12Q27-101 5-76z"/>
+  </g>
+  <use href="#glint" x="262" y="55"/><use href="#glint" x="570" y="81"/>
+</svg>

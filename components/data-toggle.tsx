@@ -17,6 +17,9 @@ export function DataToggle() {
     select: (state) => (state.location.search as { data?: string }).data,
   });
 
+  // Keep the portfolio unobstructed unless a fixture is requested.
+  if (!current) return null;
+
   return (
     <div
       style={{
@@ -37,6 +40,9 @@ export function DataToggle() {
     >
       {STATES.map(([key, label]) => {
         const active = (current ?? "demo") === key;
+        // Keep the portfolio unobstructed unless a fixture is requested.
+        if (!current) return null;
+
         return (
           <button
             key={key}
@@ -44,7 +50,7 @@ export function DataToggle() {
             onClick={() =>
               navigate({
                 to: ".",
-                search: (key === "demo" ? {} : { data: key }) as never,
+                search: { data: key } as never,
                 hash: (hash) => hash ?? "",
                 replace: true,
                 resetScroll: false,

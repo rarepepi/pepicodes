@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" fill="#0b0b0b">
+  <defs>
+    <pattern id="iso" width="60" height="34" patternUnits="userSpaceOnUse">
+      <path d="M0 0l60 34M0 34L60 0" fill="none" stroke="#4e4e4e"/>
+    </pattern>
+    <pattern id="floors" width="13" height="10" patternUnits="userSpaceOnUse" patternTransform="skewY(-29)">
+      <path d="M0 0h10v4H0z" fill="#aaa"/>
+    </pattern>
+    <g id="bar" stroke="#eee" stroke-width="2">
+      <path d="M-47 0L0-26 47 0v212l-47 26-47-26z"/>
+      <path fill="url(#floors)" d="M0 26L47 0v212l-47 26z"/>
+      <path fill="#eee" d="M-47 0L0-26 47 0 0 26z"/>
+      <path fill="none" stroke="#444" d="M-30 0L0-16 30 0 0 16z"/>
+      <path stroke="#777" d="M-39 12L-7 30m-32-9 32 18m-32-9 32 18"/>
+    </g>
+  </defs>
+  <path fill="#121212" d="M0 0h640v360H0z"/>
+  <path fill="url(#iso)" d="M0 0h640v360H0z"/>
+  <path fill="none" stroke="#aaa" stroke-width="2" stroke-dasharray="5 7" d="M0 238L420 0M280 360L640 156M0 102l420 238M360 0l280 159"/>
+  <path fill="none" stroke="#aaa" d="M0 127l45 27 145-82 45 27 77-43M640 88l-61 34-55-32-103 58M0 283l160-91 66 36M640 229l-144 81"/>
+  <g fill="#eee"><circle cx="190" cy="72" r="5"/><circle cx="579" cy="122" r="5"/><circle cx="45" cy="154" r="5"/><circle cx="524" cy="90" r="5"/></g>
+  <use href="#bar" x="162" y="170"/><use href="#bar" x="267" y="116"/>
+  <use href="#bar" x="372" y="53"/><use href="#bar" x="478" y="172"/>
+  <use href="#bar" x="214" y="267"/><use href="#bar" x="320" y="186"/>
+  <use href="#bar" x="425" y="247"/><use href="#bar" x="320" y="335"/>
+  <path fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" d="M0 322l69-38 74 11 72-68 56 16 93-108 54 12L558 34"/>
+  <path fill="#fff" d="M524 37l48-13-16 46-4-28z"/>
+  <g fill="#fff" stroke="#111" stroke-width="3"><circle cx="143" cy="295" r="8"/><circle cx="215" cy="227" r="8"/><circle cx="364" cy="135" r="8"/><circle cx="418" cy="147" r="8"/></g>
+</svg>

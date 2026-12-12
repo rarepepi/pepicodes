@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" fill="#0b0b0b">
+  <defs>
+    <pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="#070707" d="M0 0h1.5v1.5H0zm2 2h1.5v1.5H2z"/>
+    </pattern>
+    <path id="glint" fill="#fff" d="M0-20L3-4 17 0 3 3 0 20-3 3-17 0-3-4z"/>
+    <pattern id="stream" width="146" height="167" patternUnits="userSpaceOnUse">
+      <g font-family="monospace" font-size="16" fill="#777">
+        <text y="16">o6p9    Xw4P</text><text x="24" y="37">1Yzk87rY</text>
+        <text y="58">H2V wXB    6</text><text x="42" y="79">Ue4 J6LzA</text>
+        <text y="100">nXysHE BV38</text><text x="9" y="121">78  5u    b</text>
+        <text x="28" y="142">3XG2wbo</text><text y="163">Q  5PazJ79x</text>
+      </g>
+    </pattern>
+    <g id="key">
+      <path fill="#eee" stroke="#090909" stroke-width="12" paint-order="stroke" d="M-208-59h18v-24h24v-14h95v14h25v24h14v33h217v14h17v56h-24V18h-22v43h-28V17h-21v21H80V16H-32v36h-14v24h-25v16h-96V76h-24V53h-17z"/>
+      <path fill="#929292" d="M-191 53h25v15h95V53h25V17h14v35h-14v24h-25v16h-96V76h-24zM-33 3h217v13h-217z"/>
+      <path d="M-185-42h14v-21h104v21h14v82h-14v17h-104V40h-14zM-29-11h213v6H-29z"/>
+      <path fill="#eee" d="M-153-41h80l-15 19h-80zm-15 28h80l15 19h-80zm15 28h80l-15 19h-80z"/>
+      <path fill="url(#shade)" d="M-103-95h30v12h23v27h14v64h-15v-52h-14v-21h-38zm80 70h50L0 15h-27zm113 0h26L89 15H63z"/>
+    </g>
+  </defs>
+  <path d="M0 0h640v360H0z"/>
+  <path fill="url(#stream)" opacity=".53" d="M0 0h640v360H0z"/>
+  <path fill="url(#shade)" d="M0 0h640v360H0z"/>
+  <circle cx="320" cy="180" r="161" opacity=".8"/>
+  <circle cx="320" cy="180" r="149" fill="none" stroke="#aaa" stroke-dasharray="1 7" stroke-width="10"/>
+  <g transform="translate(323 174) rotate(-28)">
+    <use href="#key" y="14" opacity=".6"/>
+    <use href="#key"/>
+  </g>
+  <use href="#glint" transform="translate(131 149) scale(1.5)"/>
+  <use href="#glint" x="464" y="68"/><use href="#glint" x="500" y="199"/>
+  <use href="#glint" transform="translate(421 253) scale(.6)"/>
+</svg>
