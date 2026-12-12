@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" fill="#eee">
+  <defs>
+    <pattern id="windows" width="30" height="36" patternUnits="userSpaceOnUse">
+      <path fill="#232323" d="M0 0h30v36H0z"/>
+      <path d="M4 3h2v3H4zm5 6h2v3H9zm10 0h2v3h-2zm5 12h2v3h-2zM9 27h2v3H9zm5-6h2v3h-2zM4 33h2v3H4z"/>
+      <path fill="#888" d="M4 21h2v3H4zm20 12h2v3h-2zM14 3h2v3h-2zm5 12h2v3h-2zm-10 0h2v3H9zm5 12h2v3h-2z"/>
+    </pattern>
+    <pattern id="steel" width="4" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 0h1v4H0z"/>
+    </pattern>
+    <pattern id="screen" width="3" height="3" patternUnits="userSpaceOnUse">
+      <path d="M0 0h2v2H0z"/>
+    </pattern>
+    <path id="star" d="M0-4V4M-4 0H4" stroke="#eee"/>
+  </defs>
+  <circle cx="364" cy="121" r="68" fill="url(#screen)"/>
+  <use href="#star" x="188" y="87"/><use href="#star" x="439" y="32"/><use href="#star" x="87" y="159"/>
+  <path d="M147 101h2v2h-2zm60-52h2v2h-2zm117 3h2v2h-2zM105 130h2v2h-2zm308-58h2v2h-2zM30 198h2v2h-2zm245-141h2v2h-2z"/>
+  <path fill="url(#windows)" opacity=".5" d="M92 240v-43h22v-18h11v-35h14v-29h10v62h27v-24h30v30h15v-58h40v16h25v-18h12v-12h8v11h11v-7h21v36h22v-18h15v-21h41v20h22v-7h43v115z"/>
+  <path fill="#111" stroke="#ccc" d="M208 228v-76h6V92h5V74h5V60h5V44h3V19h1v25h3v16h5v14h5v18h5v60h6v76z"/>
+  <path fill="url(#steel)" d="M217 203V97h5V80h5V64h11v16h5v17h5v106z"/>
+  <path fill="#171717" stroke="#ccc" d="M324 225V126l4-7v-7l6-8V91l2 13 6 8v7l4 7v99z"/>
+  <path fill="url(#steel)" d="M327 132h16v83h-16z"/>
+  <path fill="url(#windows)" stroke="#676767" d="M30 240v-7h15v-9h8v-12h21v7h15v-18h21v-13h11v-18h12v27h13v-11h8v-49h23v14h6v63h14v-28h18v17h13v-31h26v-16h25v38h9v-42h13v-16h8v11h10v46h34v-50h8v-11h17v51h10v-79h17v66h16v-14h8V99h6V85h3V68h2v17h3v14h5v49h21v-29h25v121z"/>
+  <path fill="#111" d="M150 240v-21h21v-15h20v16h33v-5h29v-14h22v17h26v-42h16v29h35v-40h21v28h17v-8h25v25h22v-29h14v-8h29v67z"/>
+  <path fill="url(#steel)" opacity=".5" d="M301 176h16v64h-16zm52-10h19v74h-19zm38 20h24v54h-24zm61-12h28v66h-28z"/>
+</svg>

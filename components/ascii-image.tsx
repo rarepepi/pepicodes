@@ -236,8 +236,8 @@ export function AsciiImage({
   );
 
   return (
-    <div
-      className={`relative select-none overflow-hidden [-webkit-touch-callout:none] ${className}`}
+    <span
+      className={`relative block select-none overflow-hidden [-webkit-touch-callout:none] ${className}`}
     >
       {/* The photo sits under the canvas, never clipped, so lazy loading
           still sees it on screen. */}
@@ -254,6 +254,6 @@ export function AsciiImage({
         aria-hidden
         className="scan absolute inset-0 size-full bg-background"
       />
-    </div>
+    </span>
   );
 }

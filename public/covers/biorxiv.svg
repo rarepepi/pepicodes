@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" fill="#0b0b0b">
+  <defs>
+    <pattern id="dot" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path fill="#eee" d="M0 0h2v2H0zm3 3h2v2H3z"/>
+    </pattern>
+    <pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="#070707" d="M0 0h1.5v1.5H0zm2 2h1.5v1.5H2z"/>
+    </pattern>
+    <pattern id="stars" width="183" height="121" patternUnits="userSpaceOnUse">
+      <path fill="#bbb" d="M11 33h2v2h-2zm84 23h2v2h-2zm62 39h3v3h-3zM42 95h2v2h-2zM131 14h2v2h-2zM61 28h1v1h-1zm29 78h2v2h-2zm63-56h1v1h-1z"/>
+    </pattern>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0H0v30" fill="none" stroke="#454545"/>
+    </pattern>
+    <g id="cell">
+      <circle r="64" fill="#242424" stroke="#999" stroke-width="2"/>
+      <circle r="56" fill="url(#dot)" stroke="#777" stroke-width="5" stroke-dasharray="1 7"/>
+      <path d="M-11-24C21-40 44 14 12 26S-42-9-11-24"/>
+      <circle cx="-4" cy="5" r="9" fill="#777"/>
+    </g>
+    <g id="turn">
+      <path stroke="#bbb" stroke-width="5" d="M-93-69V69m21-131V62m20-57V51m20-85v68m19-49v30M13-15v30m19-49v68m20-85V51m20-113V62m21-131V69"/>
+      <path fill="none" stroke="#777" stroke-width="25" d="M-100 70C-10 70 10-70 100-70"/>
+      <path fill="none" stroke="url(#shade)" stroke-width="23" d="M-100 70C-10 70 10-70 100-70"/>
+      <path fill="none" stroke="#111" stroke-width="36" d="M-100-70C-10-70 10 70 100 70"/>
+      <path fill="none" stroke="#eee" stroke-width="24" d="M-100-70C-10-70 10 70 100 70"/>
+    </g>
+  </defs>
+  <path fill="#101010" d="M0 0h640v360H0z"/>
+  <path fill="url(#grid)" d="M0 0h640v360H0z"/>
+  <g opacity=".6">
+    <use href="#cell" transform="translate(91 72) scale(1.23)"/>
+    <use href="#cell" transform="translate(224 29) scale(.49)"/>
+    <use href="#cell" transform="translate(542 344) scale(1.52)"/>
+    <use href="#cell" transform="translate(604 204) scale(.42)"/>
+    <use href="#cell" transform="translate(54 197) scale(.36)"/>
+  </g>
+  <path fill="url(#stars)" d="M0 0h640v360H0z"/>
+  <g transform="translate(320 180) rotate(-28)">
+    <path fill="none" stroke="#777" stroke-dasharray="3 7" d="M-400-105H400M-400 105H400"/>
+    <use href="#turn" x="-400"/>
+    <use href="#turn" transform="translate(-200) scale(1 -1)"/>
+    <use href="#turn"/>
+    <use href="#turn" transform="translate(200) scale(1 -1)"/>
+    <use href="#turn" x="400"/>
+  </g>
+  <path fill="none" stroke="#eee" stroke-width="3" d="M176 146h24m-12-12v24M388 277h27m-14-13v26M426 29h17m-8-8v16"/>
+</svg>

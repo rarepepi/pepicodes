@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" fill="#0b0b0b">
+  <defs>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path fill="#eee" d="M0 0h1.5v5H0z"/>
+    </pattern>
+    <pattern id="dot" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path fill="#eee" d="M0 0h2v2H0zm3 3h2v2H3z"/>
+    </pattern>
+    <pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="#070707" d="M0 0h1.5v1.5H0zm2 2h1.5v1.5H2z"/>
+    </pattern>
+    <path id="glint" fill="#fff" d="M0-20L3-4 17 0 3 3 0 20-3 3-17 0-3-4z"/>
+    <pattern id="stars" width="183" height="121" patternUnits="userSpaceOnUse">
+      <path fill="#bbb" d="M11 33h2v2h-2zm84 23h2v2h-2zm62 39h3v3h-3zM42 95h2v2h-2zM131 14h2v2h-2zM61 28h1v1h-1zm29 78h2v2h-2zm63-56h1v1h-1z"/>
+    </pattern>
+    <pattern id="tiles" width="100" height="60" patternUnits="userSpaceOnUse">
+      <path fill="#ddd" d="M0 0h100L0 60h100z"/>
+    </pattern>
+    <g id="step" stroke="#aaa" stroke-width="1.5">
+      <path fill="#eee" d="M-74 0L0-28 74 0 0 28z"/>
+      <path d="M-74 0L0 28 74 0v18L0 46-74 18z"/>
+      <path fill="url(#hatch)" d="M0 28L74 0v18L0 46z"/>
+    </g>
+    <g id="flight">
+      <use href="#step"/><use href="#step" x="-31" y="28"/>
+      <use href="#step" x="-62" y="56"/><use href="#step" x="-93" y="84"/>
+      <use href="#step" x="-124" y="112"/>
+    </g>
+  </defs>
+  <path fill="#171717" d="M0 0h640v360H0z"/>
+  <path fill="url(#stars)" d="M0 0h640v360H0z"/>
+  <circle cx="115" cy="97" r="55" fill="#bbb"/><circle cx="115" cy="97" r="55" fill="url(#shade)"/>
+  <path fill="url(#dot)" opacity=".5" d="M0 171l61-19 38 26 108-55 92 44 169-45 172 71v167H0z"/>
+  <path d="M0 248h640v112H0z"/>
+  <path fill="url(#tiles)" opacity=".52" d="M0 248h640v112H0z"/>
+  <use href="#flight" transform="translate(29 160) scale(-.65 .65)"/>
+  <use href="#flight" transform="translate(657 116) scale(.82)"/>
+  <path fill="#fff" stroke="#888" stroke-width="2" d="M356 127V27l97 30v100z"/>
+  <path d="M356 127V27l-40 24v101z" stroke="#eee" stroke-width="2"/>
+  <circle cx="325" cy="100" r="3" fill="#eee"/>
+  <use href="#flight" x="395" y="143"/>
+  <use href="#flight" x="240" y="283"/>
+  <g transform="translate(310 219)">
+    <circle cy="-61" r="8"/>
+    <path stroke="#eee" stroke-width="1" d="M-4-54l-9 6-5 25 4 2 6-18-1 17-5 24h7L1-18 7 1h6L9-25 7-43l6 18 5-2-6-22-8-5z"/>
+  </g>
+  <use href="#glint" x="227" y="70"/><use href="#glint" x="541" y="114"/>
+</svg>

@@ -1,5 +1,3 @@
-import React from "react";
-
 interface ResumeCardProps {
   logoUrl: string;
   altText: string;
@@ -8,7 +6,6 @@ interface ResumeCardProps {
   href?: string;
   badges?: readonly string[];
   period: string;
-  description?: string;
 }
 
 // A logo that fails to load (even before hydration) is hidden, and the
@@ -25,24 +22,14 @@ export const ResumeCard = ({
   href,
   badges,
   period,
-  description,
 }: ResumeCardProps) => {
-  const [isExpanded, setIsExpanded] = React.useState(false);
-
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
-    // With no link, a click only toggles the description, if there is one.
-    if (description || !href) e.preventDefault();
-    if (description) setIsExpanded(!isExpanded);
-  };
-
   return (
     <a
-      href={href || "#"}
-      className="group flex items-start gap-3 py-3 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-      onClick={handleClick}
+      href={href}
+      className="group flex items-start gap-3.5 py-4 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
       target="_blank"
     >
-      <span className="relative grid size-8 flex-none place-items-center rounded-sm border bg-muted font-mono text-xs text-muted-foreground">
+      <span className="relative grid size-9 flex-none place-items-center rounded-sm border bg-muted font-mono text-xs text-muted-foreground">
         <span aria-hidden>{[...altText][0]}</span>
         <img
           ref={hideIfBroken}
@@ -56,7 +43,7 @@ export const ResumeCard = ({
       </span>
       <div className="min-w-0 flex-grow">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-          <h3 className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 text-sm font-medium decoration-border underline-offset-4 group-hover:underline group-active:underline sm:text-base">
+          <h3 className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 text-base font-medium tracking-tight decoration-border underline-offset-4 group-hover:underline group-active:underline">
             <span className="[overflow-wrap:anywhere]">{title}</span>
             {badges?.map((badge) => (
               <span
@@ -68,27 +55,18 @@ export const ResumeCard = ({
             ))}
             <span
               aria-hidden
-              className={`font-mono text-xs text-faint ${description ? "" : "transition-transform duration-150 ease-out group-hover:translate-x-0.5"}`}
+              className="font-mono text-sm text-faint transition-transform duration-150 ease-out motion-safe:group-hover:translate-x-0.5"
             >
-              {description ? (isExpanded ? "−" : "+") : href ? "↗" : null}
+              {href && "↗"}
             </span>
           </h3>
-          <div className="shrink-0 text-right font-mono text-[11px] text-faint sm:text-xs">
+          <div className="font-mono text-xs text-faint">
             {period.toLowerCase()}
           </div>
         </div>
         {subtitle && (
-          <div className="mt-0.5 line-clamp-2 font-mono text-xs leading-5 text-muted-foreground">
+          <div className="mt-0.5 font-mono text-[13px] leading-5 text-muted-foreground">
             {subtitle.toLowerCase()}
-          </div>
-        )}
-        {description && (
-          <div
-            className={`grid text-xs text-muted-foreground transition-[grid-template-rows,opacity,margin] duration-200 ease-out motion-reduce:transition-opacity sm:text-sm ${isExpanded ? "mt-2 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
-          >
-            <div className="overflow-hidden [overflow-wrap:anywhere]">
-              {description}
-            </div>
           </div>
         )}
       </div>

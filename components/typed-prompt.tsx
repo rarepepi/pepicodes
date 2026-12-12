@@ -52,7 +52,7 @@ export function TypedPrompt({ phrases }: { phrases: readonly string[] }) {
   return (
     <p
       aria-hidden
-      className="grid font-mono text-sm [overflow-wrap:anywhere] min-[360px]:text-base sm:text-lg"
+      className="grid font-mono text-sm [overflow-wrap:anywhere] sm:text-base"
     >
       <span className="invisible col-start-1 row-start-1">
         $ {longest}

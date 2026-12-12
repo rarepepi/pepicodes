@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" fill="#0b0b0b">
+  <defs>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path fill="#eee" d="M0 0h1.5v5H0z"/>
+    </pattern>
+    <pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="#070707" d="M0 0h1.5v1.5H0zm2 2h1.5v1.5H2z"/>
+    </pattern>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0H0v30" fill="none" stroke="#454545"/>
+    </pattern>
+    <pattern id="scan" width="4" height="5" patternUnits="userSpaceOnUse">
+      <path fill="#060606" d="M0 0h4v2H0z"/>
+    </pattern>
+    <g id="candles" stroke-width="3" stroke="#999">
+      <path d="M0 265v84M33 184v132M66 126v121M99 107v155M132 22v157M165 74v108"/>
+      <path d="M-8 280H8v54H-8zM58 155h16v50H58zm66-92h16v84h-16z"/>
+      <path fill="#888" d="M25 215h16v56H25zm66-77h16v91H91zm66-42h16v50h-16z"/>
+    </g>
+  </defs>
+  <path fill="#151515" d="M0 0h640v360H0z"/>
+  <path fill="url(#grid)" d="M0 0h640v360H0z"/>
+  <use href="#candles" x="13" y="-35"/><use href="#candles" x="474" y="19"/>
+  <path fill="url(#shade)" d="M0 0h640v360H0z"/>
+  <!-- The terminal and its vented case -->
+  <path d="M0 360l242-51 398 33v18z"/>
+  <g transform="translate(316 173) rotate(-6)">
+    <path fill="#333" stroke="#eee" stroke-width="3" d="M88-140l117 36 11 15V89l-55 43H26z"/>
+    <path fill="url(#hatch)" d="M128-127l75 26 10 13V87l-53 39z"/>
+    <path d="M151-69l54 12v54l-54-4z"/>
+    <path stroke="#888" stroke-width="5" d="M160-62v49m10-47v48m10-46v47m10-45v46m10-44v45"/>
+    <rect x="-201" y="-142" width="362" height="278" rx="22" fill="#ddd" stroke="#080808" stroke-width="7"/>
+    <rect x="-187" y="-129" width="334" height="220" rx="21" fill="#686868"/>
+    <rect x="-182" y="-125" width="325" height="210" rx="20"/>
+    <rect x="-170" y="-114" width="301" height="187" rx="24" fill="#222"/>
+    <rect x="-170" y="-114" width="301" height="187" rx="24" fill="url(#grid)"/>
+    <path fill="none" stroke="#888" stroke-width="5" stroke-dasharray="9 5" d="M-159-76l45 56 38-17 34 14 41-24 38 77 26-13 53 37"/>
+    <path fill="none" stroke="#fff" stroke-width="7" d="M-157 43l36-38 18 19 32-66 31 28 42-61 34 43 69-54"/>
+    <path fill="#fff" d="M71-91l46-6-16 44z"/>
+    <circle cx="-40" cy="-14" r="10" fill="#fff"/><circle cx="-40" cy="-14" r="21" fill="none" stroke="#fff" stroke-dasharray="3 4"/>
+    <rect x="-170" y="-114" width="301" height="187" rx="24" opacity=".4" fill="url(#scan)"/>
+    <path d="M-180 104H-65v12h-115zm241-1h46v14H61z"/>
+    <path stroke="#eee" stroke-width="6" stroke-dasharray="2 4" d="M-177 110h108"/>
+    <circle cx="130" cy="110" r="10"/><circle cx="130" cy="110" r="4" fill="#fff"/>
+    <path stroke="#aaa" d="M-163 135h310v18h-310z"/>
+  </g>
+  <path fill="#ccc" d="M71 358l64-26 295-17 62 29-108 16z"/>
+  <path stroke="#111" stroke-width="7" stroke-dasharray="15 3" d="M128 339l301-17m-331 28 347-19m-355 29 374-21"/>
+</svg>

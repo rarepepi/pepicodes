@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" fill="#eee">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #headlights { animation: cross 14s linear infinite }
+      @keyframes cross { to { stroke-dashoffset: -748 } }
+    }
+  </style>
+  <defs>
+    <linearGradient id="edges">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".18" stop-color="white"/>
+      <stop offset=".84" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="fade"><path fill="url(#edges)" d="M0 0h720v430H0z"/></mask>
+    <pattern id="lights" width="35" height="36" patternUnits="userSpaceOnUse">
+      <path fill="#151515" d="M0 0h35v36H0z"/>
+      <path fill="#888" d="M0 0h2v3H0zM10 0h2v3h-2zM25 6h2v3h-2zM15 12h2v3h-2zM0 18h2v3H0zM5 18h2v3H5zM20 24h2v3h-2zM30 30h2v3h-2zM25 30h2v3h-2z"/>
+      <path d="M5 6h2v3H5zM20 0h2v3h-2zM25 0h2v3h-2zM30 12h2v3h-2zM20 18h2v3h-2zM10 24h2v3h-2zM0 30h2v3H0zM15 30h2v3h-2z"/>
+    </pattern>
+    <pattern id="glass" width="4" height="6" patternUnits="userSpaceOnUse">
+      <path fill="#181818" d="M0 0h4v6H0z"/>
+      <path d="M0 0h1v4H0z"/>
+    </pattern>
+    <pattern id="brick" width="12" height="8" patternUnits="userSpaceOnUse">
+      <path fill="#101010" d="M0 0h12v8H0z"/>
+      <path d="M0 1h8m1 0h2M2 5h7m1 0h2" stroke="#454545"/>
+    </pattern>
+    <pattern id="cables" width="9" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 0h1v10H0z"/>
+    </pattern>
+    <pattern id="river" width="85" height="23" patternUnits="userSpaceOnUse">
+      <path stroke="#ccc" d="M0 1h6m14 0h12m6 0h14m11 0h3M8 5h4m17 0h9m34 0h13M1 8h14m26 0h3m10 0h9m5 0h4M21 13h5m26 0h7M3 17h5m23 0h5m22 0h13m-53 4h25m34 0h4"/>
+    </pattern>
+    <path id="star" d="M0-4V4M-4 0H4" stroke="#ddd"/>
+    <g id="tower">
+      <path fill="#0a0a0a" d="M-4 248V0H85v248H-4zM10 180h22V78Q32 52 21 38Q10 52 10 78zM49 180h22V78Q71 52 60 38Q49 52 49 78z" fill-rule="evenodd"/>
+      <path fill="url(#brick)" fill-rule="evenodd" stroke="#aaa" d="M0 232V1h81v231zM10 180h22V78Q32 52 21 38Q10 52 10 78zM49 180h22V78Q71 52 60 38Q49 52 49 78z"/>
+      <path fill="#161616" stroke="#777" d="M81 1l10 5v222l-10 4z"/>
+      <path fill="none" stroke="#eee" d="M1 182V2h79M7 179V77Q7 50 21 34Q35 50 35 77v102m11 0V77Q46 50 60 34Q74 50 74 77v102"/>
+      <path fill="#171717" stroke="#aaa" d="M-2 8V1H1V-4h10V1h24v-5h11V1h24v-5h10V1h3v7zM-2 26h85v4H-2zM-3 215h87v5H-3zM-5 229h91v17H-5z"/>
+      <path fill="none" stroke="#888" d="M3 31v137m35-137v137M78 31v137M0 13h81M40-4v-28m-3 48v6m3-6v6m3-6v6"/>
+      <path d="M41-31h7v1h8v7h-8v-1h-7z"/>
+      <path stroke="#111" d="M41-28h7v1h8m-15 1h7v1h8"/>
+    </g>
+  </defs>
+  <g mask="url(#fade)">
+    <!-- Night sky -->
+    <use href="#star" x="134" y="119"/><use href="#star" x="204" y="48"/>
+    <use href="#star" x="459" y="95"/><use href="#star" x="610" y="62"/>
+    <use href="#star" x="407" y="225"/><use href="#star" x="645" y="152"/>
+    <path d="M104 80h2v2h-2zM80 169h2v2h-2zM161 185h2v2h-2zM168 93h2v2h-2zM258 29h2v2h-2zM377 39h2v2h-2zM427 67h2v2h-2zM484 36h2v2h-2zM466 188h2v2h-2zM501 74h2v2h-2zM598 119h2v2h-2zM648 89h2v2h-2zM612 196h2v2h-2zM111 224h2v2h-2zM190 239h2v2h-2z"/>
+    <!-- Lower Manhattan, in three depths -->
+    <path fill="url(#lights)" opacity=".35" d="M0 377v-46h31v-18h9v-32h20v20h26v-58h19v52h40v-36h22v37h15v-52h14v44h22v-26h11v-7h15v18h17v26h13v-15h13v-6h22v44h50v-29h24v8h37v-28h22v10h57v10h56v-30h16v29h40v-34h23v24h62v100z"/>
+    <g stroke="#999" stroke-width=".8">
+      <path fill="url(#glass)" d="M106 352l9-140h19l9 140z"/>
+      <path fill="#0a0a0a" d="M115 212l25 140h-34z" opacity=".65"/>
+      <path d="M118 211v-7h4v-9h2v-39h1v39h2v9h4v7z"/>
+      <path fill="url(#glass)" d="M153 352V238h17v114zM207 332v-90h5v-8h8v8h4v90zM264 366V266h17v100z"/>
+    </g>
+    <path fill="url(#lights)" stroke="#666" d="M0 375v-19h12v-22h15v-19h23v-9h12v-34h14v43h15v-23h7v-8h17v34h12v-41h23v46h7v-40h15v15h8v-30h23v15h8v46h15v-34h12v-19h17v56h15v-23h12v-14h15v-11h14v53h25v-21h17v-12h9v-6h22v37h30v-10h16v-58h17v49h15v-28h30v21h47v-8h37v-21h29v-26h8v-6h15v38h25v-19h20v-27h32v45h32v66z"/>
+    <path fill="#0a0a0a" d="M0 380v-20h38v-11h14v-19h12v8h32v-13h25v24h29v-26h22v7h17v15h74v-11h43v19h21v-8h55v19h65v-20h31v-11h107v-12h34v22h15v-12h28v-26h58v85z"/>
+    <path fill="url(#glass)" opacity=".55" d="M55 359v-24h6v24zm43 0v-30h19v30zm56 0v-31h8v31zm123 0v-21h12v21zm351 0v-15h22v15z"/>
+    <!-- Waterfront and reflections -->
+    <path stroke="#aaa" stroke-dasharray="9 3 2 4 17 6" d="M0 372h720M0 376h720"/>
+    <path fill="url(#river)" opacity=".35" d="M0 378h720v52H0z"/>
+    <path fill="url(#river)" d="M55 378h29l-11 27H57zm54 0h46l-15 52h-21zm66 0h45l-9 36h-29zm52 0h22l-5 22h-13zm80 0h18l-6 41h-10zm68 0h27l-5 14h-19zm89 0h36l-8 50h-20zm147 0h38l-10 40h-21z"/>
+    <!-- Brooklyn Bridge -->
+    <use href="#tower" transform="translate(185 281) scale(.37)"/>
+    <path fill="url(#cables)" opacity=".44" d="M10 352Q142 339 189 283L190 351zM190 283Q351 345 495 134L495 302L190 351zM580 137Q628 201 720 207V269L580 294z"/>
+    <path fill="none" stroke="#ccc" d="M-10 356Q129 346 188 282Q348 347 494 132M-10 360Q128 351 215 282Q372 337 562 132M560 132Q643 224 720 214M494 132Q627 222 720 240"/>
+    <path fill="none" stroke="#888" d="M215 282Q365 344 530 133M188 286Q348 352 494 136M562 137Q643 228 720 218"/>
+    <use href="#tower" x="490" y="133"/>
+    <path fill="none" stroke="#aaa" stroke-width=".8" d="M494 136L338 325M494 136L371 322M494 136L401 319M494 136L431 312M494 136L461 311M563 136L611 280M563 136L636 277M563 136L665 273M563 136L698 267M563 136L729 258"/>
+    <path fill="#0a0a0a" stroke="#999" d="M0 359L213 342L720 250V286L213 354L0 365z"/>
+    <path fill="none" stroke="#888" stroke-width="4" stroke-dasharray="1 5" d="M0 362L213 346L720 258"/>
+    <path id="headlights" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 62 4 146 6 57 4 176 4 24 5 84 4 167" d="M0 357L213 339L720 246"/>
+    <path fill="none" stroke="#999" d="M210 350L720 267M210 354L720 279"/>
+    <path fill="none" stroke="#888" d="M218 349l8 3 9-6 10 4 10-7 10 4 10-7 11 4 11-8 11 5 11-8 12 4 12-9 12 5 12-9 13 6 13-10 13 6 13-10 14 5 14-10 14 6 14-11 15 6 15-11 15 7 15-12 16 7 16-13 16 8 16-13 17 8 17-13 17 8 17-14 18 9 18-14 18 9"/>
+    <path fill="#0a0a0a" d="M485 380h94l-12 50h-67z"/>
+    <path fill="url(#river)" opacity=".25" d="M485 380h94l-12 50h-67z"/>
+  </g>
+</svg>

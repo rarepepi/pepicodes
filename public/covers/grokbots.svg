@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="#101010">
+  <defs>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 0h2v2H0zm3 3h2v2H3z"/>
+    </pattern>
+    <pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 0h1v4H0z"/>
+    </pattern>
+    <g id="bot" shape-rendering="crispEdges">
+      <path fill="#111" d="M-3-20h6v5H1v4h12v3h3v4h3v10h-3v5h-3v3H6v3h5v2h5v3h4v9h-40v-9h4v-3h5v-2h5v-3h-7v-3h-3V6h-3V-4h3v-4h3v-3h12v-4h-2z"/>
+      <path fill="#fff" d="M-2-19h4v3h-4zM-12-10h24v2h3v18h-3v3h-24v-3h-3V-8h3zM-18-3h2v8h-2zM16-3h2v8h-2zM-5 14H5v3H-5zm-5 4h20v2h5v3h4v8h-38v-8h4v-3h5z"/>
+      <path fill="#999" d="M9-9h3v2h2V9h-3v3H-9V9H9zM-4 14h8v2h-8zm5 5h8v2h5v3h4v6H9v-6H6z"/>
+      <path d="M-12-6h22v2h2v10h-2v2h-22V6h-1V-4h1zM-6 18H6v2H-6zM-10 24H8v5h-18z"/>
+      <path fill="#fff" d="M-8-2h3v6h-3zM4-2h3v6H4zM-8 25h2v2h-2zm4 0h2v2h-2z"/>
+    </g>
+    <path id="star" fill="#fff" d="M-2-12h4v7h3v3h7v4H5v3H2v7h-4V5h-3V2h-7v-4h7v-3h3z"/>
+  </defs>
+  <path fill="#303030" d="M0 0h640v300H0z"/>
+  <path fill="url(#dots)" d="M0 0h640v300H0z"/>
+  <circle fill="#bcbcbc" cx="320" cy="174" r="144"/>
+  <circle fill="url(#lines)" cx="320" cy="174" r="144"/>
+  <use href="#star" x="108" y="86"/><use href="#star" x="496" y="63"/>
+  <use href="#star" transform="translate(158 53) scale(.5)"/><use href="#star" transform="translate(533 118) scale(.5)"/>
+  <use href="#bot" transform="translate(126 252) scale(4.5)" opacity=".7"/>
+  <use href="#bot" transform="translate(514 252) scale(4.5)" opacity=".7"/>
+  <use href="#bot" transform="translate(320 163) scale(6)"/>
+</svg>

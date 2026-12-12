@@ -36,7 +36,7 @@
     --card: 0 0% 100%;
     --muted: 0 0% 93%;
     --muted-foreground: 0 0% 36%;
-    --faint: 0 0% 55%;
+    --faint: 0 0% 43%;
     --border: 0 0% 87%;
     --ring: 0 0% 7%;
 
@@ -50,9 +50,9 @@
     --foreground: 0 0% 93%;
     --card: 0 0% 6%;
     --muted: 0 0% 11%;
-    --muted-foreground: 0 0% 64%;
-    --faint: 0 0% 42%;
-    --border: 0 0% 15%;
+    --muted-foreground: 0 0% 70%;
+    --faint: 0 0% 55%;
+    --border: 0 0% 18%;
     --ring: 0 0% 93%;
   }
 }
@@ -86,6 +86,13 @@
     user-select: none;
     -webkit-user-select: none;
   }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 4px;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
   body {
     @apply bg-background text-foreground;
   }
@@ -96,6 +103,10 @@
 }
 
 @layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[69rem] px-5 sm:px-8 lg:px-10;
+  }
+
   .experience-details {
     interpolate-size: allow-keywords;
   }
@@ -140,6 +151,8 @@
     transition: clip-path 180ms var(--ease-out);
   }
 
+  [data-photo="true"] .scan,
+  .group:has(:focus-visible) .scan,
   .scan[data-revealed] {
     clip-path: inset(100% 0 0 0);
     transition-duration: 280ms;
@@ -336,6 +349,8 @@ code[data-line-numbers-max-digits="3"] > [data-line]::before {
     transition: opacity 200ms ease;
   }
 
+  [data-photo="true"] .scan,
+  .group:has(:focus-visible) .scan,
   .scan[data-revealed] {
     opacity: 0;
   }

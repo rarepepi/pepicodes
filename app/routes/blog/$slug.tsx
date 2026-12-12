@@ -46,7 +46,7 @@ function Blog() {
     >
       <div
         aria-hidden
-        className="read-progress fixed inset-x-0 top-12 z-40 h-px bg-foreground"
+        className="read-progress fixed inset-x-0 top-16 z-40 h-px bg-foreground"
       />
       <Link
         to="/blog"

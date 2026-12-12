@@ -40,7 +40,7 @@ function noise(x: number, y: number) {
 }
 
 // A slowly drifting field of dim characters that brightens around the pointer.
-export function AsciiField({ className = "" }: { className?: string }) {
+export function AsciiField({ className }: { className: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -87,7 +87,7 @@ export function AsciiField({ className = "" }: { className?: string }) {
           value += boost * 0.6;
           if (value <= 0) continue;
           value = Math.min(value, 1);
-          ctx.globalAlpha = 0.07 + value * 0.22 + boost * 0.35;
+          ctx.globalAlpha = 0.085 + value * 0.23 + boost * 0.26;
           ctx.fillText(RAMP[Math.ceil(value * (RAMP.length - 1))], x, y);
         }
       }

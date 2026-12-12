@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none" stroke="#eee" stroke-linejoin="round">
+  <defs>
+    <pattern id="grid" width="52" height="30" patternUnits="userSpaceOnUse">
+      <path opacity=".16" d="M0 0l52 30M52 0L0 30M26 0v30" stroke-width=".7"/>
+    </pattern>
+    <pattern id="stripes" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 0v4" stroke-width="1.5"/>
+    </pattern>
+    <g id="cube">
+      <path fill="#111" d="M0 0l60 34.64v69.28l-60 34.64-60-34.64V34.64z"/>
+      <path fill="url(#stripes)" d="M0 69.28l60-34.64v69.28L0 138.56z"/>
+      <path fill="#ddd" d="M0 0l60 34.64L0 69.28l-60-34.64z"/>
+      <path stroke="#171717" d="M-36 34.64l36-21 36 21-36 21zM0 14v20.64l-18 10.5m18-10.5 18 10.5"/>
+      <path stroke-dasharray="2 3" d="M-50 51l40 23v48l-40-23z"/>
+    </g>
+    <path id="mark" d="M-5 0H5M0-5V5"/>
+  </defs>
+  <path fill="#101010" stroke="none" d="M0 0h640v300H0z"/>
+  <path fill="url(#grid)" stroke="none" d="M0 0h640v300H0z"/>
+  <path stroke-dasharray="4 5" opacity=".75" d="M0 265L460 0M180 300L640 35M0 35l460 265M180 0l460 265"/>
+  <g transform="translate(320 150) scale(.94)">
+    <path d="M-320-46l107 62 147-85m-63 184-95-55-139 80m683-186L213 16 66-69m63 184 95-55 139 80"/>
+    <use href="#cube" y="-142"/>
+    <use href="#cube" x="-90" y="-30"/>
+    <use href="#cube" x="90" y="-30"/>
+    <path stroke-dasharray="3 4" d="M0-4v140m-90-166v-73M90-30v-73m-180 212 90 52 90-52"/>
+    <g fill="#fff"><circle cx="-213" cy="16" r="3"/><circle cx="213" cy="16" r="3"/><circle cy="136" r="3"/></g>
+    <use href="#mark" x="-90" y="-103"/><use href="#mark" x="90" y="-103"/>
+  </g>
+</svg>

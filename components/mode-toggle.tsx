@@ -3,7 +3,7 @@ import { flushSync } from "react-dom";
 
 // The label comes from the html element's class, which next-themes sets
 // before the page paints, so it is right on first render.
-export function ModeToggle({ className = "" }: { className?: string }) {
+export function ModeToggle({ className }: { className: string }) {
   const { resolvedTheme, setTheme } = useTheme();
 
   // The new theme scans in from the top of the screen (see globals.css). With

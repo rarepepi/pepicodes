@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" fill="#0b0b0b">
+  <defs>
+    <pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="#070707" d="M0 0h1.5v1.5H0zm2 2h1.5v1.5H2z"/>
+    </pattern>
+    <path id="glint" fill="#fff" d="M0-20L3-4 17 0 3 3 0 20-3 3-17 0-3-4z"/>
+    <g id="die" stroke="#101010" stroke-width="5" stroke-linejoin="round">
+      <path fill="#fff" stroke="#eee" stroke-width="10" d="M0-114L102-58V58L0 114-102 58V-58z"/>
+      <path fill="#bbb" d="M-102-58L0-114 102-58 0 0z"/>
+      <path fill="url(#shade)" d="M-102-58L0-114 102-58 0 0z"/>
+      <path fill="#111" d="M0 0l102-58V58L0 114z"/>
+      <path fill="#eee" d="M0 0l-102-58V58L0 114z"/>
+      <g stroke="none">
+        <ellipse cy="-57" rx="22" ry="12"/>
+        <g transform="translate(-51 28) skewY(29)">
+          <circle cx="-26" cy="-27" r="12"/><circle cx="26" cy="-27" r="12"/>
+          <circle r="12"/><circle cx="-26" cy="27" r="12"/><circle cx="26" cy="27" r="12"/>
+        </g>
+        <g transform="translate(51 28) skewY(-29)" fill="#eee">
+          <circle cx="-26" cy="26" r="12"/><circle r="12"/><circle cx="26" cy="-26" r="12"/>
+        </g>
+      </g>
+    </g>
+    <pattern id="checks" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)">
+      <path fill="#555" d="M0 0h23v23H0zm23 23h23v23H23z"/>
+    </pattern>
+  </defs>
+  <path fill="#171717" d="M0 0h640v360H0z"/>
+  <path fill="url(#checks)" d="M0 219L640 57v82L0 301z"/>
+  <path fill="url(#shade)" d="M0 0h640v360H0z"/>
+  <path fill="#999" d="M0 68l410 30L0 83zM0 330l415-95L0 343zM640 12L131 183 640 31zM640 348L130 219l510 98z"/>
+  <path fill="none" stroke="#eee" stroke-width="2" d="M0 104l346 12M0 115l159 5M0 47l195 22M640 43L0 269m0 41 640-180M0 318l201-54M640 295l-162-24M640 203l-99 2M640 156l-92 16"/>
+  <use href="#die" transform="translate(435 128) rotate(20) scale(.84)"/>
+  <use href="#die" transform="translate(218 202) rotate(-16) scale(1.18)"/>
+  <path fill="#eee" d="M0 305l383-103L0 314zM640 62l-222 61 222-52z"/>
+  <use href="#glint" x="72" y="167"/><use href="#glint" x="546" y="224"/><use href="#glint" transform="translate(308 48) scale(.62)"/>
+</svg>

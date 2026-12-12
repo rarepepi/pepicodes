@@ -22,9 +22,8 @@ export const Route = createFileRoute("/")({
 });
 
 const BUTTON =
-  "press inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-sm border px-3.5 font-mono text-[13px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring";
-const PRIMARY_BUTTON = `${BUTTON} border-foreground/25 bg-muted hover:bg-foreground hover:text-background`;
-const GHOST_BUTTON = `${BUTTON} bg-background/60 text-muted-foreground hover:border-foreground/25 active:border-foreground/25 hover:text-foreground active:text-foreground`;
+  "press inline-flex min-h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border px-2 font-mono text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring min-[360px]:px-3 sm:gap-2 sm:px-3.5 sm:text-[13px]";
+const SECONDARY_BUTTON = `${BUTTON} bg-background/75 text-muted-foreground hover:border-foreground/30 hover:text-foreground active:text-foreground`;
 const TEXT_LINK =
   "rounded-sm transition-colors duration-150 hover:text-foreground active:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring";
 
@@ -36,16 +35,21 @@ function SectionHeading({
   children: string;
 }) {
   return (
-    <h2 className="flex items-center gap-3 font-mono text-sm">
-      <span>
-        <span className="text-faint"># </span>
-        <span className="font-semibold">{children}</span>
-      </span>
-      <span aria-hidden className="h-px flex-1 border-t border-dashed" />
+    <div className="flex items-center gap-4 font-mono">
+      <h2 className="flex items-baseline gap-2 text-[15px] font-semibold">
+        <span aria-hidden className="font-normal text-faint">
+          #
+        </span>
+        {children}
+      </h2>
+      <span
+        aria-hidden
+        className="min-w-3 flex-1 border-t border-dashed border-foreground/20"
+      />
       <span aria-hidden className="text-xs text-faint">
         {index}
       </span>
-    </h2>
+    </div>
   );
 }
 
@@ -113,6 +117,8 @@ function Page() {
     { label: "résumé", href: "/resume.pdf" },
   ];
   const current = DATA.work.at(0);
+  const [year] = useState(() => new Date().getFullYear());
+  const [showPhoto, setShowPhoto] = useState(false);
   const [intro] = useState(() => !introPlayed);
   useEffect(() => {
     introPlayed = true;
@@ -133,95 +139,105 @@ function Page() {
   }, []);
 
   return (
-    <main id="top" className="scroll-mt-12">
+    <main id="top" className="scroll-mt-16">
       <section id="hero" className="relative overflow-hidden border-b">
-        <AsciiField className="absolute inset-0 size-full [mask-image:linear-gradient(to_bottom,black_55%,transparent)]" />
-        <div className="relative mx-auto grid max-w-5xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[minmax(0,1fr)_22rem]">
-          <div className="space-y-7">
-            <p className="font-mono text-xs text-muted-foreground">
-              <span className="text-faint">~</span> whoami
+        <AsciiField className="pointer-events-none absolute inset-0 size-full opacity-55 md:opacity-70 [mask-image:linear-gradient(to_bottom,black_65%,transparent)]" />
+        <div className="shell relative pt-10 sm:pt-12 md:py-[clamp(4rem,8vw,5.75rem)]">
+          <div className="relative z-10 space-y-6 md:w-[49%]">
+            <p className="flex flex-wrap items-center gap-2.5 font-mono text-xs text-muted-foreground">
+              <span aria-hidden className="size-1.5 bg-foreground" />
+              {DATA.location.toLowerCase()}
+              <span aria-hidden className="text-faint">
+                /
+              </span>
+              <LocalTime />
             </p>
-            <h1 className="text-5xl font-semibold tracking-[-0.045em] [overflow-wrap:anywhere] sm:text-7xl">
-              {DATA.name.toLowerCase()}
+            <h1 className="text-balance text-[clamp(2.5rem,12vw,4.5rem)] font-semibold lowercase leading-[1.04] tracking-[-0.05em] [word-spacing:0.04em] [overflow-wrap:anywhere] md:text-[clamp(3.25rem,6.6vw,4.5rem)]">
+              {DATA.name}
             </h1>
-            <p className="sr-only">{DATA.description}</p>
             <div className={intro ? "boot-in" : undefined} style={boot(80, 8)}>
-              <p className="mb-2 font-mono text-xs text-faint">
-                software engineer, currently
-              </p>
-              <TypedPrompt phrases={DATA.prompts} />
-            </div>
-            <div
-              className={`flex flex-wrap gap-2 pt-1 ${intro ? "boot-in" : ""}`}
-              style={boot(200, 6)}
-            >
-              <a href="#projects" className={PRIMARY_BUTTON}>
-                view projects <span aria-hidden>↓</span>
-              </a>
-              <a
-                href={DATA.contact.social.GitHub.url}
-                target="_blank"
-                className={GHOST_BUTTON}
-              >
-                github <span aria-hidden>↗</span>
-              </a>
-              <a href={`mailto:${DATA.contact.email}`} className={GHOST_BUTTON}>
-                email <span aria-hidden>↗</span>
-              </a>
-            </div>
-          </div>
-
-          <div
-            className={`mx-auto w-full max-w-[22rem] overflow-hidden rounded-sm border bg-background/85 ${intro ? "boot-in" : ""}`}
-            style={boot(140, 14)}
-          >
-            <div className="flex items-center justify-between border-b px-3 py-1.5 font-mono text-[11px] text-faint">
-              <span>40.71°n 74.01°w</span>
-              <span>drag to spin</span>
-            </div>
-            <HexGlobe className="aspect-square w-full" />
-            <dl className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-y-1.5 border-t border-dashed p-4 font-mono text-xs">
-              <dt className="text-faint">based in</dt>
-              <dd>{DATA.location.toLowerCase()}</dd>
-              <dt className="text-faint">local time</dt>
-              <dd>
-                <LocalTime />
-              </dd>
-              {current && (
-                <>
-                  <dt className="text-faint">currently</dt>
-                  <dd>
+              <p className="mb-2 font-mono text-[13px] text-muted-foreground [overflow-wrap:anywhere]">
+                {current ? (
+                  <>
                     {current.title.toLowerCase()} @{" "}
                     <a
                       href={current.href}
                       target="_blank"
-                      className={`underline decoration-border underline-offset-4 ${TEXT_LINK}`}
+                      className={`text-foreground underline decoration-foreground/30 underline-offset-4 ${TEXT_LINK}`}
                     >
                       {current.company}
                     </a>
-                  </dd>
-                </>
+                  </>
+                ) : (
+                  "software engineer"
+                )}
+              </p>
+              <p className="sr-only">{DATA.description}</p>
+              {DATA.prompts.length > 0 && (
+                <TypedPrompt phrases={DATA.prompts} />
               )}
-            </dl>
+            </div>
+            <div
+              className={`flex flex-wrap items-center gap-2 pt-1 ${intro ? "boot-in" : ""}`}
+              style={boot(200, 6)}
+            >
+              <a
+                href="#projects"
+                className={`${BUTTON} border-foreground/25 bg-muted hover:border-foreground/50 hover:bg-foreground/15 active:bg-foreground/20`}
+              >
+                projects <span aria-hidden>↓</span>
+              </a>
+              <a
+                href={DATA.contact.social.GitHub.url}
+                target="_blank"
+                className={SECONDARY_BUTTON}
+              >
+                github <span aria-hidden>↗</span>
+              </a>
+              <a
+                href={`mailto:${DATA.contact.email}`}
+                className={SECONDARY_BUTTON}
+              >
+                email <span aria-hidden>↗</span>
+              </a>
+            </div>
           </div>
+          <figure className="relative left-1/2 mt-4 aspect-[720/430] w-[min(132vw,36rem)] -translate-x-1/2 md:absolute md:bottom-0 md:left-[41%] md:mt-0 md:w-[66%] md:translate-x-0">
+            <div
+              className={`absolute inset-0 ${intro ? "boot-in" : ""}`}
+              style={boot(140, 14)}
+            >
+              <HexGlobe className="absolute left-[20%] top-[4%] aspect-[6/5] w-[46%]" />
+              <img
+                src="/covers/east-river.svg"
+                alt=""
+                width={720}
+                height={430}
+                className="pointer-events-none absolute inset-0 size-full invert dark:invert-0"
+              />
+            </div>
+          </figure>
         </div>
       </section>
 
-      <div className="mx-auto max-w-5xl space-y-20 px-5 py-16 sm:space-y-24 sm:px-8 sm:py-20">
-        <section id="about" className="scroll-mt-20 space-y-8">
+      <div className="shell space-y-16 pb-16 pt-10 sm:space-y-20 sm:pt-12">
+        <section id="about" className="scroll-mt-24 space-y-7">
           <SectionHeading index="01">about</SectionHeading>
-          <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_15rem]">
-            <div className="space-y-8">
-              <div className="prose max-w-none text-pretty leading-7 text-foreground dark:prose-invert">
-                <p>{DATA.summary}</p>
-              </div>
+          <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_13.5rem] lg:gap-16">
+            <div className="min-w-0 space-y-6">
+              <p className="max-w-[70ch] text-pretty text-base leading-7">
+                {DATA.summary}
+              </p>
               <div className="space-y-3">
                 <p className="font-mono text-xs text-faint">favorite tools</p>
-                <ul className="flex flex-wrap gap-1.5">
+                <ul
+                  aria-label="Favorite tools"
+                  className="flex flex-wrap gap-1.5"
+                >
                   {DATA.skills.map((skill) => (
                     <li
                       key={skill.name}
-                      className="inline-flex items-center gap-1.5 rounded-sm border px-2 py-1 font-mono text-xs [&_svg]:size-3.5 [&_svg]:text-muted-foreground"
+                      className="inline-flex items-center gap-1.5 rounded-sm border bg-card/40 px-2 py-1 font-mono text-xs [overflow-wrap:anywhere] [&_svg]:size-3.5 [&_svg]:text-muted-foreground"
                     >
                       {skill.icon}
                       {skill.name.toLowerCase()}
@@ -261,26 +277,30 @@ function Page() {
                 </div>
               </details>
             </div>
-            <figure className="group h-fit overflow-hidden rounded-sm border bg-card">
+            <figure className="mx-auto h-fit w-full max-w-[13.5rem] overflow-hidden rounded-sm border bg-card">
               <figcaption className="flex items-center justify-between border-b px-3 py-1.5 font-mono text-[11px] text-faint">
                 ~/me.jpeg
-                <span className="hidden [@media(hover:hover)_and_(pointer:fine)]:inline">
-                  hover
-                </span>
-                <span className="[@media(hover:hover)_and_(pointer:fine)]:hidden">
-                  hold
-                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowPhoto(!showPhoto)}
+                  className="min-h-6 text-foreground hover:underline"
+                  aria-controls="portrait"
+                >
+                  {showPhoto ? "show ascii" : "show photo"}
+                </button>
               </figcaption>
-              <AsciiImage
-                src={DATA.avatarUrl}
-                alt={DATA.name}
-                className="aspect-[4/5] w-full"
-              />
+              <div id="portrait" className="group" data-photo={showPhoto}>
+                <AsciiImage
+                  src={DATA.avatarUrl}
+                  alt={DATA.name}
+                  className="aspect-[4/5] w-full"
+                />
+              </div>
             </figure>
           </div>
         </section>
 
-        <section id="work" className="scroll-mt-20 space-y-8">
+        <section id="work" className="scroll-mt-24 space-y-4">
           <SectionHeading index="02">experience</SectionHeading>
           <div className="divide-y divide-dashed">
             {DATA.work.map((work) => (
@@ -293,7 +313,6 @@ function Page() {
                 href={work.href}
                 badges={work.badges}
                 period={`${work.start} — ${work.end ?? "Present"}`}
-                description={work.description}
               />
             ))}
           </div>
@@ -329,25 +348,18 @@ function Page() {
           </div>
         </section>
 
-        <section id="activity" className="scroll-mt-20 space-y-8">
-          <SectionHeading index="03">activity</SectionHeading>
-          <GitHubContributions />
-        </section>
-
-        <section id="projects" className="scroll-mt-20 space-y-8">
-          <SectionHeading index="04">projects</SectionHeading>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <section id="projects" className="scroll-mt-24 space-y-6">
+          <SectionHeading index="03">projects</SectionHeading>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {DATA.projects.slice(0, 6).map((project) => (
               <ProjectCard
-                href={project.href}
                 key={`${project.title}-${project.dates}`}
-                title={project.title}
-                description={project.description}
-                dates={project.dates}
+                {...project}
+                image={project.cover}
                 tags={project.technologies}
-                image={project.image}
-                video={project.video}
-                links={project.links}
+                ascii={false}
+                compact
+                priority={false}
               />
             ))}
           </div>
@@ -359,8 +371,8 @@ function Page() {
           </Link>
         </section>
 
-        <section id="blogs" className="scroll-mt-20 space-y-8">
-          <SectionHeading index="05">writing</SectionHeading>
+        <section id="blogs" className="scroll-mt-24 space-y-4">
+          <SectionHeading index="04">writing</SectionHeading>
           <ul className="divide-y divide-dashed">
             {DATA.blog.map((blog) => (
               <li key={blog.slug}>
@@ -372,7 +384,7 @@ function Page() {
                   <time className="font-mono text-xs text-faint">
                     {blog.publishedAt}
                   </time>
-                  <span className="text-pretty font-medium decoration-border underline-offset-4 [overflow-wrap:anywhere] group-hover:underline group-active:underline">
+                  <span className="text-pretty text-base font-medium tracking-tight decoration-border underline-offset-4 [overflow-wrap:anywhere] group-hover:underline group-active:underline">
                     {blog.title}
                   </span>
                   <span
@@ -387,7 +399,12 @@ function Page() {
           </ul>
         </section>
 
-        <section id="contact" className="scroll-mt-20 space-y-8">
+        <section id="activity" className="scroll-mt-24 space-y-6">
+          <SectionHeading index="05">activity</SectionHeading>
+          <GitHubContributions />
+        </section>
+
+        <section id="contact" className="scroll-mt-24 space-y-6">
           <SectionHeading index="06">contact</SectionHeading>
           <div className="overflow-hidden rounded-sm border bg-card">
             <div className="flex items-center gap-1.5 border-b px-3 py-2">
@@ -398,60 +415,75 @@ function Page() {
                 pepi@nyc: ~
               </span>
             </div>
-            <div
-              ref={contactRef}
-              className={`space-y-4 p-5 font-mono text-[13px] sm:p-6 ${contactStage}`}
-            >
-              <p>
-                <span className="text-faint">$</span> cat contact.txt
-              </p>
-              <p
-                className="tty-line max-w-xl text-pretty leading-6 text-muted-foreground"
-                style={line(1)}
+            <div className="relative">
+              <div
+                ref={contactRef}
+                className={`space-y-4 p-5 font-mono text-[13px] sm:p-7 lg:w-3/5 ${contactStage}`}
               >
-                Questions, collaborations, or just want to compare notes? My
-                inbox is open.
-              </p>
-              <dl className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-y-1.5">
-                {CONTACT.map((row, index) => (
-                  <div key={row.label} className="contents">
-                    <dt className="tty-line text-faint" style={line(index + 2)}>
-                      {row.label}
-                    </dt>
-                    <dd
-                      className="tty-line [overflow-wrap:anywhere]"
-                      style={line(index + 2)}
-                    >
-                      <a
-                        href={row.href}
-                        target={
-                          row.href.startsWith("mailto:") ? undefined : "_blank"
-                        }
-                        className={`underline decoration-border underline-offset-4 ${TEXT_LINK}`}
+                <p>
+                  <span className="text-faint">$</span> cat contact.txt
+                </p>
+                <p
+                  className="tty-line max-w-[52ch] text-pretty leading-6 text-muted-foreground"
+                  style={line(1)}
+                >
+                  Questions, collaborations, or just want to compare notes? My
+                  inbox is open.
+                </p>
+                <dl className="grid gap-y-1 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-y-2">
+                  {CONTACT.map((row, index) => (
+                    <div key={row.label} className="contents">
+                      <dt
+                        className="tty-line mt-2 text-faint sm:mt-0"
+                        style={line(index + 2)}
                       >
-                        {displayUrl(row.href)}
-                      </a>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <p
-                aria-hidden
-                className="tty-line"
-                style={line(CONTACT.length + 2)}
-              >
-                <span className="text-faint">$</span>{" "}
-                <span className="inline-block h-[1.1em] w-[0.55em] translate-y-[0.2em] animate-blink bg-foreground motion-reduce:animate-none" />
-              </p>
+                        {row.label}
+                      </dt>
+                      <dd
+                        className="tty-line [overflow-wrap:anywhere]"
+                        style={line(index + 2)}
+                      >
+                        <a
+                          href={row.href}
+                          target={
+                            row.href.startsWith("mailto:")
+                              ? undefined
+                              : "_blank"
+                          }
+                          className={`underline decoration-border underline-offset-4 ${TEXT_LINK}`}
+                        >
+                          {displayUrl(row.href)}
+                        </a>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <p
+                  aria-hidden
+                  className="tty-line"
+                  style={line(CONTACT.length + 2)}
+                >
+                  <span className="text-faint">$</span>{" "}
+                  <span className="inline-block h-[1.1em] w-[0.55em] translate-y-[0.2em] animate-blink bg-foreground motion-reduce:animate-none" />
+                </p>
+              </div>
+              <img
+                src="/covers/nyc.svg"
+                alt=""
+                loading="lazy"
+                width={480}
+                height={240}
+                className="pointer-events-none ml-auto -mt-8 w-[85%] max-w-80 opacity-80 invert lg:absolute lg:bottom-0 lg:right-0 lg:mt-0 lg:w-[45%] lg:max-w-none dark:invert-0"
+              />
             </div>
           </div>
         </section>
       </div>
 
       <footer className="border-t">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-5 py-6 font-mono text-xs text-faint sm:px-8">
+        <div className="shell flex flex-wrap items-center justify-between gap-4 py-6 font-mono text-xs text-faint">
           <p>
-            © {new Date().getFullYear()} {DATA.name.toLowerCase()}
+            © {year} {DATA.name.toLowerCase()}
           </p>
           <div className="flex gap-5">
             <a

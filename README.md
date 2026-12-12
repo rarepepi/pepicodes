@@ -6,7 +6,8 @@ Built with [TanStack Start](https://tanstack.com/start) and [Tailwind CSS](https
 
 - Setup only takes a few minutes by editing the [single config file](./data/resume.tsx)
 - Built using TanStack Start, React, TypeScript, and Tailwind CSS, with no component library
-- ASCII visuals (hero field, hex globe, project thumbnails) are drawn on canvas
+- Projects use shaded ASCII covers with small, scene-specific animations that pause offscreen and respect reduced motion. The archive's optional live ASCII mode draws from each project's original SVG illustration.
+- Canvas visuals include the live ASCII field, draggable globe, and portrait. The globe samples [Natural Earth land polygons](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/).
 - The brand, theme and motion rules are written down in [`DESIGN.md`](./DESIGN.md)
 - Includes a blog: posts are Markdown files in [`content/`](./content)
 - Responsive for different devices
@@ -40,6 +41,8 @@ Built with [TanStack Start](https://tanstack.com/start) and [Tailwind CSS](https
    ```
 
 5. Open the [config file](./data/resume.tsx) and make changes
+
+The local site shows the real portfolio by default. Add `?data=demo` to show the fixture switch for testing long, empty, and large datasets.
 
 # Scripts
 
